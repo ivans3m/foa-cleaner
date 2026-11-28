@@ -235,8 +235,8 @@ body.admin-bar .foa-site-header {
 		order: 2;
 	}
 
-	.foa-header-actions:not(:has(.foa-theme-toggle)),
-	body.foa-vibetiles-active .foa-header-actions {
+	.foa-header-actions:not(:has(.foa-theme-toggle)):not(:has(.foa-wc-header-cart)),
+	body.foa-vibetiles-active .foa-header-actions:not(:has(.foa-wc-header-cart)) {
 		display: none;
 	}
 
