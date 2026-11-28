@@ -2003,3 +2003,16 @@ msgstr "Индекс"
 #: patterns/yearly-archive.php:25
 msgid "All writing by year."
 msgstr "Все публикации по годам."
+
+#. translators: %d: number of items in the shopping cart.
+#: inc/woocommerce.php:185
+#, php-format
+msgid "Shopping cart, %d item"
+msgid_plural "Shopping cart, %d items"
+msgstr[0] "Корзина, %d товар"
+msgstr[1] "Корзина, %d товара"
+msgstr[2] "Корзина, %d товаров"
+
+#: inc/woocommerce.php:188
+msgid "Shopping cart"
+msgstr "Корзина"

@@ -137,3 +137,115 @@ function foa_cleaner_woocommerce_related_products_args( array $args ): array {
 	return $args;
 }
 add_filter( 'woocommerce_output_related_products_args', 'foa_cleaner_woocommerce_related_products_args' );
+
+/**
+ * Use FoA Cleaner's full sticky site header on the WooCommerce Checkout template
+ * instead of WooCommerce's stripped-down `checkout-header` template part.
+ *
+ * @since 1.1.0
+ *
+ * @param array<string, mixed> $parsed_block Block data prior to rendering.
+ * @return array<string, mixed> Modified block data.
+ */
+function foa_cleaner_woocommerce_checkout_header( array $parsed_block ): array {
+	if ( ! foa_cleaner_is_woocommerce_active() ) {
+		return $parsed_block;
+	}
+
+	if (
+		isset( $parsed_block['blockName'], $parsed_block['attrs']['slug'] )
+		&& 'core/template-part' === $parsed_block['blockName']
+		&& 'checkout-header' === $parsed_block['attrs']['slug']
+	) {
+		$parsed_block['attrs']['slug']      = 'header';
+		$parsed_block['attrs']['className'] = 'foa-site-header';
+		$parsed_block['attrs']['tagName']   = 'header';
+		unset( $parsed_block['attrs']['theme'] );
+	}
+
+	return $parsed_block;
+}
+add_filter( 'render_block_data', 'foa_cleaner_woocommerce_checkout_header', 10, 1 );
+
+/**
+ * Build the Clean Design header cart link with live item-count badge.
+ *
+ * @since 1.1.0
+ *
+ * @return string Cart link HTML, or empty string when WooCommerce is inactive.
+ */
+function foa_cleaner_woocommerce_header_cart_markup(): string {
+	if ( ! foa_cleaner_is_woocommerce_active() || ! function_exists( 'wc_get_cart_url' ) ) {
+		return '';
+	}
+
+	$count = ( function_exists( 'WC' ) && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+	$url   = wc_get_cart_url();
+	$label = $count > 0
+		? sprintf(
+			/* translators: %d: number of items in the shopping cart. */
+			_n( 'Shopping cart, %d item', 'Shopping cart, %d items', $count, 'foa-cleaner' ),
+			$count
+		)
+		: __( 'Shopping cart', 'foa-cleaner' );
+
+	$badge_class = $count > 0 ? 'foa-wc-header-cart__count' : 'foa-wc-header-cart__count is-empty';
+
+	return sprintf(
+		'<a class="foa-wc-header-cart" href="%1$s" aria-label="%2$s">%3$s<span class="%4$s" aria-hidden="true">%5$d</span></a>',
+		esc_url( $url ),
+		esc_attr( $label ),
+		foa_cleaner_icon( 'shopping-bag', array( 'width' => '17', 'height' => '17' ) ),
+		esc_attr( $badge_class ),
+		$count
+	);
+}
+
+/**
+ * Inject the conditional WooCommerce cart icon into FoA Cleaner's header actions.
+ *
+ * @since 1.1.0
+ *
+ * @param string $block_content Rendered `core/group` HTML.
+ * @return string Filtered block HTML.
+ */
+function foa_cleaner_woocommerce_inject_header_cart( string $block_content ): string {
+	if (
+		is_admin()
+		|| ! foa_cleaner_is_woocommerce_active()
+		|| false === strpos( $block_content, 'foa-header-actions' )
+		|| false !== strpos( $block_content, 'foa-wc-header-cart' )
+	) {
+		return $block_content;
+	}
+
+	$cart_html = foa_cleaner_woocommerce_header_cart_markup();
+	if ( '' === $cart_html ) {
+		return $block_content;
+	}
+
+	return (string) preg_replace(
+		'/(<div\b[^>]*\bfoa-header-actions\b[^>]*>)/i',
+		'$1' . $cart_html,
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/group', 'foa_cleaner_woocommerce_inject_header_cart', 12, 1 );
+
+/**
+ * Keep the header cart badge count synchronized on classic AJAX add-to-cart.
+ *
+ * @since 1.1.0
+ *
+ * @param array<string, string> $fragments Cart HTML fragments.
+ * @return array<string, string> Updated fragments.
+ */
+function foa_cleaner_woocommerce_cart_fragments( array $fragments ): array {
+	$markup = foa_cleaner_woocommerce_header_cart_markup();
+	if ( '' !== $markup ) {
+		$fragments['a.foa-wc-header-cart'] = $markup;
+	}
+	return $fragments;
+}
+add_filter( 'woocommerce_add_to_cart_fragments', 'foa_cleaner_woocommerce_cart_fragments' );

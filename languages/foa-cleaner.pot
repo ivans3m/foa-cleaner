@@ -2145,3 +2145,15 @@ msgstr ""
 #: patterns/yearly-archive.php:25
 msgid "All writing by year."
 msgstr ""
+
+#. translators: %d: number of items in the shopping cart.
+#: inc/woocommerce.php:185
+#, php-format
+msgid "Shopping cart, %d item"
+msgid_plural "Shopping cart, %d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/woocommerce.php:188
+msgid "Shopping cart"
+msgstr ""

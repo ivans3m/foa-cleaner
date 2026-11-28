@@ -1999,3 +1999,15 @@ msgstr "Dizin"
 #: patterns/yearly-archive.php:25
 msgid "All writing by year."
 msgstr "Yıla göre tüm yazılar."
+
+#. translators: %d: number of items in the shopping cart.
+#: inc/woocommerce.php:185
+#, php-format
+msgid "Shopping cart, %d item"
+msgid_plural "Shopping cart, %d items"
+msgstr[0] "Alışveriş sepeti, %d ürün"
+msgstr[1] "Alışveriş sepeti, %d ürün"
+
+#: inc/woocommerce.php:188
+msgid "Shopping cart"
+msgstr "Alışveriş sepeti"

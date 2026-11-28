@@ -2015,3 +2015,19 @@ msgstr "الفهرس"
 #: patterns/yearly-archive.php:25
 msgid "All writing by year."
 msgstr "جميع المقالات حسب السنة."
+
+#. translators: %d: number of items in the shopping cart.
+#: inc/woocommerce.php:185
+#, php-format
+msgid "Shopping cart, %d item"
+msgid_plural "Shopping cart, %d items"
+msgstr[0] "سلة التسوق، عنصر واحد (%d)"
+msgstr[1] "سلة التسوق، %d عناصر"
+msgstr[2] "سلة التسوق، %d عناصر"
+msgstr[3] "سلة التسوق، %d عناصر"
+msgstr[4] "سلة التسوق، %d عناصر"
+msgstr[5] "سلة التسوق، %d عناصر"
+
+#: inc/woocommerce.php:188
+msgid "Shopping cart"
+msgstr "سلة التسوق"
