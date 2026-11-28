@@ -66,7 +66,34 @@ function foa_cleaner_woocommerce_setup(): void {
 add_action( 'after_setup_theme', 'foa_cleaner_woocommerce_setup', 20 );
 
 /**
- * Enqueue the Clean Design WooCommerce stylesheet when WooCommerce is active.
+ * Check whether FoA Cleaner's built-in header cart icon should be rendered.
+ *
+ * @since 1.1.0
+ *
+ * @return bool True to inject the conditional header cart link.
+ */
+function foa_cleaner_should_show_header_cart(): bool {
+	if ( ! foa_cleaner_is_woocommerce_active() ) {
+		return false;
+	}
+
+	/**
+	 * Filter whether FoA Cleaner renders its built-in header cart icon when
+	 * WooCommerce is active.
+	 *
+	 * Return `false` if you prefer placing WooCommerce's Mini-Cart block in
+	 * the Site Editor header instead.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param bool $show Default true.
+	 */
+	return (bool) apply_filters( 'foa_cleaner_show_header_cart', true );
+}
+
+/**
+ * Enqueue the Clean Design WooCommerce stylesheet and live cart badge script
+ * when WooCommerce is active.
  *
  * Loaded at priority 20 so theme tokens and layout rules cascade cleanly over
  * WooCommerce's base stylesheets without excessive specificity.
@@ -79,16 +106,45 @@ function foa_cleaner_enqueue_woocommerce_assets(): void {
 	}
 
 	$rel = 'assets/css/woocommerce.css';
-	if ( ! file_exists( get_theme_file_path( $rel ) ) ) {
-		return;
+	if ( file_exists( get_theme_file_path( $rel ) ) ) {
+		wp_enqueue_style(
+			'foa-cleaner-woocommerce',
+			get_theme_file_uri( $rel ),
+			array( 'foa-cleaner-style' ),
+			foa_cleaner_asset_version( $rel )
+		);
 	}
 
-	wp_enqueue_style(
-		'foa-cleaner-woocommerce',
-		get_theme_file_uri( $rel ),
-		array( 'foa-cleaner-style' ),
-		foa_cleaner_asset_version( $rel )
-	);
+	$js_rel = 'assets/js/woocommerce-cart.js';
+	if ( foa_cleaner_should_show_header_cart() && file_exists( get_theme_file_path( $js_rel ) ) ) {
+		wp_enqueue_script(
+			'foa-cleaner-woocommerce-cart',
+			get_theme_file_uri( $js_rel ),
+			array(),
+			foa_cleaner_asset_version( $js_rel ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		wp_add_inline_script(
+			'foa-cleaner-woocommerce-cart',
+			'window.foaCleanerWcCart = ' . wp_json_encode(
+				array(
+					'cartEndpoint' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
+					'labels'       => array(
+						'empty'    => __( 'Shopping cart', 'foa-cleaner' ),
+						/* translators: %d: number of items in the shopping cart. */
+						'singular' => __( 'Shopping cart, %d item', 'foa-cleaner' ),
+						/* translators: %d: number of items in the shopping cart. */
+						'plural'   => __( 'Shopping cart, %d items', 'foa-cleaner' ),
+					),
+				)
+			) . ';',
+			'before'
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'foa_cleaner_enqueue_woocommerce_assets', 20 );
 
@@ -204,6 +260,9 @@ function foa_cleaner_woocommerce_header_cart_markup(): string {
 /**
  * Inject the conditional WooCommerce cart icon into FoA Cleaner's header actions.
  *
+ * Automatically yields if `foa_cleaner_show_header_cart` returns false or if
+ * the site owner placed WooCommerce's native Mini-Cart block in the header.
+ *
  * @since 1.1.0
  *
  * @param string $block_content Rendered `core/group` HTML.
@@ -212,9 +271,10 @@ function foa_cleaner_woocommerce_header_cart_markup(): string {
 function foa_cleaner_woocommerce_inject_header_cart( string $block_content ): string {
 	if (
 		is_admin()
-		|| ! foa_cleaner_is_woocommerce_active()
+		|| ! foa_cleaner_should_show_header_cart()
 		|| false === strpos( $block_content, 'foa-header-actions' )
 		|| false !== strpos( $block_content, 'foa-wc-header-cart' )
+		|| false !== strpos( $block_content, 'wp-block-woocommerce-mini-cart' )
 	) {
 		return $block_content;
 	}
@@ -232,6 +292,49 @@ function foa_cleaner_woocommerce_inject_header_cart( string $block_content ): st
 	);
 }
 add_filter( 'render_block_core/group', 'foa_cleaner_woocommerce_inject_header_cart', 12, 1 );
+
+/**
+ * Append FoA Cleaner's site footer on the WooCommerce Checkout template
+ * (which omits a footer by default) unless a footer template part is already
+ * present in the active template.
+ *
+ * @since 1.1.0
+ *
+ * @param string               $block_content Rendered `core/group` HTML.
+ * @param array<string, mixed> $block         Parsed block array.
+ * @return string Block HTML with site footer appended on Checkout when absent.
+ */
+function foa_cleaner_woocommerce_checkout_footer( string $block_content, array $block ): string {
+	static $injected = false;
+
+	if (
+		$injected
+		|| is_admin()
+		|| ! foa_cleaner_is_woocommerce_active()
+		|| ! function_exists( 'is_checkout' )
+		|| ! is_checkout()
+		|| ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'order-received' ) )
+	) {
+		return $block_content;
+	}
+
+	$tag_name = isset( $block['attrs']['tagName'] ) ? (string) $block['attrs']['tagName'] : '';
+	if ( 'main' !== $tag_name ) {
+		return $block_content;
+	}
+
+	// Skip if the user customized the Checkout template in Site Editor to include a footer.
+	global $_wp_current_template_content;
+	if ( is_string( $_wp_current_template_content ) && false !== strpos( $_wp_current_template_content, '"slug":"footer"' ) ) {
+		return $block_content;
+	}
+
+	$injected = true;
+	$footer   = do_blocks( '<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"foa-site-footer"} /-->' );
+
+	return $block_content . $footer;
+}
+add_filter( 'render_block_core/group', 'foa_cleaner_woocommerce_checkout_footer', 15, 2 );
 
 /**
  * Keep the header cart badge count synchronized on classic AJAX add-to-cart.
