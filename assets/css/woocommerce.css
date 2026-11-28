@@ -144,23 +144,32 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 .woocommerce-message,
 .woocommerce-info,
 .woocommerce-error,
-.wc-block-components-notice-banner {
+.wc-block-components-notice-banner,
+.wc-block-components-notice-banner.is-success,
+.wc-block-components-notice-banner.is-info,
+.wc-block-components-notice-banner.is-error {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem 1.25rem;
 	margin: 0 0 var(--wp--preset--spacing--lg);
-	padding: 1rem 1.25rem;
+	padding: 0.875rem 1.25rem;
 	background-color: var(--foa-surface);
 	color: var(--foa-text);
 	border: 1px solid var(--foa-border);
-	border-top: 1px solid var(--foa-border);
 	border-inline-start: 3px solid var(--foa-accent);
 	border-radius: var(--foa-radius-control);
 	font-size: var(--wp--preset--font-size--sm);
 	line-height: 1.5;
 	list-style: none;
+}
+
+/* Suppress jarring focus ring when WooCommerce programmatically focuses a banner (tabindex="-1") */
+.wc-block-components-notice-banner:focus,
+.wc-block-components-notice-banner:focus-visible {
+	outline: none;
+	box-shadow: none;
 }
 
 .woocommerce-message::before,
@@ -171,17 +180,20 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 
 .woocommerce-message,
 .wc-block-components-notice-banner.is-success {
-	border-inline-start-color: var(--foa-wc-success);
+	border-color: var(--foa-border);
+	border-inline-start: 3px solid var(--foa-wc-success);
 }
 
 .woocommerce-info,
 .wc-block-components-notice-banner.is-info {
-	border-inline-start-color: var(--foa-accent);
+	border-color: var(--foa-border);
+	border-inline-start: 3px solid var(--foa-accent);
 }
 
 .woocommerce-error,
 .wc-block-components-notice-banner.is-error {
-	border-inline-start-color: var(--foa-wc-danger);
+	border-color: var(--foa-border);
+	border-inline-start: 3px solid var(--foa-wc-danger);
 }
 
 .woocommerce-error {
@@ -200,12 +212,59 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 
 .wc-block-components-notice-banner > svg {
 	flex-shrink: 0;
+	width: 1.125rem;
+	height: 1.125rem;
+	padding: 0;
+	background-color: transparent !important;
+	border-radius: 0;
 	fill: currentColor;
 }
 
+.wc-block-components-notice-banner.is-success > svg {
+	fill: var(--foa-wc-success);
+}
+
+.wc-block-components-notice-banner.is-info > svg {
+	fill: var(--foa-accent);
+}
+
+.wc-block-components-notice-banner.is-error > svg {
+	fill: var(--foa-wc-danger);
+}
+
 .wc-block-components-notice-banner .wc-block-components-notice-banner__content {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
 	flex: 1 1 auto;
+	padding: 0;
 	color: var(--foa-text);
+}
+
+.wc-block-components-notice-banner > .wc-block-components-notice-banner__content .wc-forward {
+	display: inline-flex;
+	align-items: center;
+	float: none;
+	margin-inline-start: auto;
+	padding: 0.4375rem 0.875rem;
+	border: 1px solid var(--foa-border-strong);
+	border-radius: var(--foa-radius-control);
+	background-color: var(--foa-bg);
+	color: var(--foa-text);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none;
+	opacity: 1;
+	transition: background-color var(--foa-transition), border-color var(--foa-transition), color var(--foa-transition);
+}
+
+.wc-block-components-notice-banner > .wc-block-components-notice-banner__content .wc-forward:hover {
+	background-color: var(--foa-text);
+	border-color: var(--foa-text);
+	color: var(--foa-bg);
 }
 
 /* Sale Badges (minimal Clean Design pill) */
