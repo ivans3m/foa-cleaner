@@ -1343,14 +1343,52 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	color: var(--foa-text-secondary);
 }
 
-.wc-block-components-radio-control .wc-block-components-radio-control__option {
+/* Checkout distraction-free header polish */
+body.woocommerce-checkout > .wp-site-blocks > header.wp-block-template-part {
+	border-bottom: 1px solid var(--foa-border);
+	padding-block: 0.75rem;
+}
+
+/* Radio Control Accordion Options (Payment Methods) */
+.wc-block-components-radio-control .wc-block-components-radio-control-accordion-option {
+	border: 1px solid var(--foa-border);
+	border-radius: var(--foa-radius-control);
+	background-color: var(--foa-bg);
+	overflow: hidden;
+	transition: border-color var(--foa-transition), background-color var(--foa-transition);
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control-accordion-option::after {
+	display: none;
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control-accordion-option--checked-option-highlighted {
+	border-color: var(--foa-text);
+	background-color: var(--foa-surface);
+	box-shadow: none;
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control-accordion-option .wc-block-components-radio-control__option,
+.wc-block-components-radio-control .wc-block-components-radio-control-accordion-option .wc-block-components-radio-control__option-checked {
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control-accordion-content {
+	color: var(--foa-text-secondary);
+	font-size: var(--wp--preset--font-size--sm);
+}
+
+/* Standalone Radio Options (e.g., Shipping Methods) */
+.wc-block-components-radio-control > .wc-block-components-radio-control__option {
 	border: 1px solid var(--foa-border);
 	border-radius: var(--foa-radius-control);
 	background-color: var(--foa-bg);
 	transition: border-color var(--foa-transition), background-color var(--foa-transition);
 }
 
-.wc-block-components-radio-control .wc-block-components-radio-control__option-checked {
+.wc-block-components-radio-control > .wc-block-components-radio-control__option-checked {
 	border-color: var(--foa-text);
 	background-color: var(--foa-surface);
 }
