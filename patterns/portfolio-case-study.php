@@ -106,13 +106,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 <!-- /wp:group -->
 
-<!-- wp:group {"align":"wide","className":"is-style-card foa-reveal","style":{"spacing":{"padding":{"top":"var:preset|spacing|xl","right":"var:preset|spacing|xl","bottom":"var:preset|spacing|xl","left":"var:preset|spacing|xl"}}},"layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide is-style-card foa-reveal" style="padding-top:var(--wp--preset--spacing--xl);padding-right:var(--wp--preset--spacing--xl);padding-bottom:var(--wp--preset--spacing--xl);padding-left:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"align":"wide","className":"is-style-hairline-top foa-case-study-outcomes foa-reveal","layout":{"type":"default"}} -->
+<div class="wp-block-group alignwide is-style-hairline-top foa-case-study-outcomes foa-reveal">
 	<!-- wp:paragraph {"className":"is-style-overline"} -->
 	<p class="is-style-overline"><?php esc_html_e( '03 · Outcomes', 'foa-cleaner' ); ?></p>
 	<!-- /wp:paragraph -->
-	<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|md"},"blockGap":{"top":"var:preset|spacing|lg","left":"var:preset|spacing|xl"}}}} -->
-	<div class="wp-block-columns" style="margin-top:var(--wp--preset--spacing--md)">
+	<!-- wp:columns {"style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"},"blockGap":{"top":"var:preset|spacing|lg","left":"var:preset|spacing|2-xl"}}}} -->
+	<div class="wp-block-columns" style="margin-top:var(--wp--preset--spacing--lg)">
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:paragraph {"className":"foa-stat-number"} -->

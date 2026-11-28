@@ -568,6 +568,10 @@ body.admin-bar .foa-site-header {
 	background-color: var(--foa-surface);
 }
 
+.foa-author-box:not(:has(.wp-block-post-author)) {
+	display: none;
+}
+
 .foa-author-box .wp-block-post-author__avatar img {
 	border-radius: var(--foa-radius-pill);
 }

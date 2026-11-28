@@ -14,25 +14,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<!-- wp:group {"align":"full","backgroundColor":"surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|3-xl","right":"var:preset|spacing|md","bottom":"var:preset|spacing|3-xl","left":"var:preset|spacing|md"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--3-xl);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--3-xl);padding-left:var(--wp--preset--spacing--md)">
-	<!-- wp:group {"align":"wide","className":"foa-reveal","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|xl"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"default"}} -->
-	<div class="wp-block-group alignwide foa-reveal" style="margin-bottom:var(--wp--preset--spacing--xl)">
+<!-- wp:group {"align":"full","backgroundColor":"surface","style":{"spacing":{"padding":{"top":"var:preset|spacing|4-xl","right":"var:preset|spacing|md","bottom":"var:preset|spacing|4-xl","left":"var:preset|spacing|md"}}},"layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull has-surface-background-color has-background" style="padding-top:var(--wp--preset--spacing--4-xl);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--4-xl);padding-left:var(--wp--preset--spacing--md)">
+	<!-- wp:group {"align":"wide","className":"foa-reveal","style":{"spacing":{"margin":{"bottom":"var:preset|spacing|3-xl"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"default"}} -->
+	<div class="wp-block-group alignwide foa-reveal" style="margin-bottom:var(--wp--preset--spacing--3-xl)">
 		<!-- wp:paragraph {"className":"is-style-overline"} -->
 		<p class="is-style-overline"><?php esc_html_e( 'Testimonials', 'foa-cleaner' ); ?></p>
 		<!-- /wp:paragraph -->
-		<!-- wp:heading {"level":2,"fontSize":"2-xl"} -->
-		<h2 class="wp-block-heading has-2-xl-font-size"><?php esc_html_e( 'Trusted by studios and writers.', 'foa-cleaner' ); ?></h2>
+		<!-- wp:heading {"level":2,"className":"foa-display-heading"} -->
+		<h2 class="wp-block-heading foa-display-heading"><?php esc_html_e( 'Trusted by studios and writers.', 'foa-cleaner' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:columns {"align":"wide","className":"foa-reveal-stagger","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|lg","left":"var:preset|spacing|lg"}}}} -->
-	<div class="wp-block-columns alignwide foa-reveal-stagger">
+	<!-- wp:columns {"align":"wide","className":"foa-hairline-columns foa-reveal-stagger"} -->
+	<div class="wp-block-columns alignwide foa-hairline-columns foa-reveal-stagger">
 		<!-- wp:column -->
 		<div class="wp-block-column">
-			<!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"default"}} -->
-			<div class="wp-block-group is-style-card">
+			<!-- wp:group {"className":"foa-testimonial-item","layout":{"type":"default"}} -->
+			<div class="wp-block-group foa-testimonial-item">
 				<!-- wp:paragraph {"className":"foa-testimonial-quote"} -->
 				<p class="foa-testimonial-quote"><?php esc_html_e( '“We migrated our entire product site off a heavy page builder in an afternoon. Lighthouse jumped to 100 and our editorial team loves the Site Editor.”', 'foa-cleaner' ); ?></p>
 				<!-- /wp:paragraph -->
@@ -53,8 +53,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<!-- wp:column -->
 		<div class="wp-block-column">
-			<!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"default"}} -->
-			<div class="wp-block-group is-style-card">
+			<!-- wp:group {"className":"foa-testimonial-item","layout":{"type":"default"}} -->
+			<div class="wp-block-group foa-testimonial-item">
 				<!-- wp:paragraph {"className":"foa-testimonial-quote"} -->
 				<p class="foa-testimonial-quote"><?php esc_html_e( '“Finally a WordPress theme that treats long-form reading and SaaS landing pages with the same level of typographic restraint.”', 'foa-cleaner' ); ?></p>
 				<!-- /wp:paragraph -->
@@ -75,8 +75,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<!-- wp:column -->
 		<div class="wp-block-column">
-			<!-- wp:group {"className":"is-style-card","style":{"spacing":{"blockGap":"var:preset|spacing|md"}},"layout":{"type":"default"}} -->
-			<div class="wp-block-group is-style-card">
+			<!-- wp:group {"className":"foa-testimonial-item","layout":{"type":"default"}} -->
+			<div class="wp-block-group foa-testimonial-item">
 				<!-- wp:paragraph {"className":"foa-testimonial-quote"} -->
 				<p class="foa-testimonial-quote"><?php esc_html_e( '“The dark mode is cohesive, the yearly archive is effortless, and pairing it with Vibetiles made client approvals ten times faster.”', 'foa-cleaner' ); ?></p>
 				<!-- /wp:paragraph -->
