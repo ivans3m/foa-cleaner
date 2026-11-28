@@ -73,6 +73,7 @@ function foa_cleaner_setup(): void {
 			'assets/css/blocks.css',
 			'assets/css/patterns.css',
 			'assets/css/cv.css',
+			'rtl.css',
 		)
 	);
 }

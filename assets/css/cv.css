@@ -28,12 +28,12 @@
 
 .foa-cv-header__top > .wp-block-buttons {
 	flex: 0 0 auto;
-	margin-left: auto;
+	margin-inline-start: auto;
 }
 
 .foa-cv-header__top > .wp-block-group.foa-cv-header__actions {
 	flex: 0 0 auto;
-	margin-left: auto;
+	margin-inline-start: auto;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -160,7 +160,7 @@
 	font-style: normal;
 	letter-spacing: 0.02em;
 	color: var(--foa-text-muted);
-	margin-left: 0.25rem;
+	margin-inline-start: 0.25rem;
 }
 
 /* Date Range & Location Line (*YYYY-MM – Present | City, Country*) */
@@ -206,7 +206,7 @@
 :is(.foa-cv, .is-style-cv) ul {
 	margin-top: 0.375rem;
 	margin-bottom: 1rem;
-	padding-left: 1.15rem;
+	padding-inline-start: 1.15rem;
 }
 
 :is(.foa-cv, .is-style-cv) li {

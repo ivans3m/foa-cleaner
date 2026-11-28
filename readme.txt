@@ -56,9 +56,9 @@ Enable Jetpack and turn on "Jetpack Markdown (for CV)" under Appearance > FoA Cl
 
 No. Geist, DM Sans, and Geist Mono are self-hosted directly inside `assets/fonts/webfonts/` under the SIL Open Font License 1.1.
 
-= Is FoA Cleaner translation-ready? =
+= Is FoA Cleaner translation-ready and RTL-ready? =
 
-Yes. All user-facing strings use the `foa-cleaner` text domain and are cataloged in `languages/foa-cleaner.pot`.
+Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in `languages/foa-cleaner.pot` (485 strings), and ship with 12 complete precompiled `.po`/`.mo` translations (`ar`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja`, `nl_NL`, `pl_PL`, `pt_BR`, `ru_RU`, `sv_SE`, `tr_TR`). All directional layout rules use CSS Logical Properties alongside a dedicated `rtl.css` stylesheet loaded automatically on both frontend and editor for right-to-left locales.
 
 == Changelog ==
 

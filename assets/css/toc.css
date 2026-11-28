@@ -49,7 +49,7 @@
 }
 
 .foa-toc__count {
-	margin-left: auto;
+	margin-inline-start: auto;
 	font-family: var(--wp--preset--font-family--mono);
 	font-size: var(--wp--preset--font-size--xs);
 	color: var(--foa-text-muted);
@@ -87,7 +87,7 @@
 }
 
 .foa-toc__item.is-level-3 {
-	padding-left: 0.875rem;
+	padding-inline-start: 0.875rem;
 }
 
 .foa-toc__link {
@@ -118,7 +118,7 @@
 	.foa-toc {
 		position: fixed;
 		top: 7.5rem;
-		left: calc(50% + 22.5rem + 2.5rem);
+		inset-inline-start: calc(50% + 22.5rem + 2.5rem);
 		width: clamp(12rem, calc(50vw - 22.5rem - 4rem), 15rem);
 		max-height: calc(100vh - 10rem);
 		overflow-y: auto;
@@ -138,7 +138,8 @@
 	}
 
 	.foa-toc__summary {
-		padding: 0 0 0.625rem 0.875rem;
+		padding-block: 0 0.625rem;
+		padding-inline: 0.875rem 0;
 		pointer-events: none;
 		cursor: default;
 	}
@@ -154,32 +155,33 @@
 
 	.foa-toc__list {
 		border-top: none;
-		border-left: 1px solid var(--foa-border);
+		border-inline-start: 1px solid var(--foa-border);
 		padding: 0;
 		gap: 0.125rem;
 	}
 
 	.foa-toc__item.is-level-3 {
-		padding-left: 0;
+		padding-inline-start: 0;
 	}
 
 	.foa-toc__link {
 		position: relative;
-		padding: 0.25rem 0 0.25rem 0.875rem;
+		padding-block: 0.25rem;
+		padding-inline: 0.875rem 0;
 		font-size: 0.8125rem;
 		line-height: 1.4;
 		color: var(--foa-text-muted);
 	}
 
 	.foa-toc__item.is-level-3 .foa-toc__link {
-		padding-left: 1.5rem;
+		padding-inline-start: 1.5rem;
 		font-size: 0.78125rem;
 	}
 
 	.foa-toc__link::before {
 		content: "";
 		position: absolute;
-		left: -1px;
+		inset-inline-start: -1px;
 		top: 0.2rem;
 		bottom: 0.2rem;
 		width: 2px;

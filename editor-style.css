@@ -176,22 +176,22 @@
 
 .editor-styles-wrapper .wp-block-columns.is-style-hairline-grid > .wp-block-column {
 	padding: var(--wp--preset--spacing--md);
-	border-right: 1px solid var(--foa-border);
+	border-inline-end: 1px solid var(--foa-border);
 }
 
 .editor-styles-wrapper .wp-block-columns.is-style-hairline-grid > .wp-block-column:last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 /* Checklist */
 .editor-styles-wrapper ul.is-style-checklist {
 	list-style: none;
-	padding-left: 0;
+	padding-inline-start: 0;
 }
 
 .editor-styles-wrapper ul.is-style-checklist li {
 	position: relative;
-	padding-left: 1.625rem;
+	padding-inline-start: 1.625rem;
 	margin-bottom: 0.5rem;
 	color: var(--foa-text-secondary);
 }
@@ -199,7 +199,7 @@
 .editor-styles-wrapper ul.is-style-checklist li::before {
 	content: "";
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0.38em;
 	width: 0.95rem;
 	height: 0.95rem;
@@ -227,13 +227,13 @@
 	padding: 1.375rem 1.75rem;
 	border: none;
 	border-bottom: 1px solid var(--foa-border);
-	border-right: 1px solid var(--foa-border);
-	text-align: left;
+	border-inline-end: 1px solid var(--foa-border);
+	text-align: start;
 	vertical-align: middle;
 }
 
 .editor-styles-wrapper .wp-block-table.is-style-comparison :is(th, td):last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 .editor-styles-wrapper .wp-block-table.is-style-comparison tbody tr:last-child td {

@@ -11,7 +11,7 @@ Requires PHP: 8.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: foa-cleaner
-Tags: block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, one-column, blog, portfolio, style-variations, template-editing, threaded-comments, translation-ready, wide-blocks
+Tags: block-patterns, block-styles, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, one-column, blog, portfolio, rtl-language-support, style-variations, template-editing, threaded-comments, translation-ready, wide-blocks
 GitHub Theme URI: https://github.com/ivans3m/foa-cleaner
 Primary Branch: main
 */
@@ -159,7 +159,7 @@ a {
 .skip-link.screen-reader-text:focus {
 	position: fixed;
 	top: 1rem;
-	left: 1rem;
+	inset-inline-start: 1rem;
 	z-index: 100000;
 	padding: 0.75rem 1.25rem;
 	background-color: var(--foa-text);
@@ -473,16 +473,16 @@ body.foa-vibetiles-active .foa-theme-toggle,
 
 .wp-block-columns.is-style-hairline-grid > .wp-block-column {
 	padding: var(--wp--preset--spacing--md);
-	border-right: 1px solid var(--foa-border);
+	border-inline-end: 1px solid var(--foa-border);
 }
 
 .wp-block-columns.is-style-hairline-grid > .wp-block-column:last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 @media (max-width: 781px) {
 	.wp-block-columns.is-style-hairline-grid > .wp-block-column {
-		border-right: none;
+		border-inline-end: none;
 		border-bottom: 1px solid var(--foa-border);
 	}
 
@@ -494,12 +494,12 @@ body.foa-vibetiles-active .foa-theme-toggle,
 /* List Style: Checklist */
 ul.is-style-checklist {
 	list-style: none;
-	padding-left: 0;
+	padding-inline-start: 0;
 }
 
 ul.is-style-checklist li {
 	position: relative;
-	padding-left: 1.625rem;
+	padding-inline-start: 1.625rem;
 	margin-bottom: 0.5rem;
 	color: var(--foa-text-secondary);
 }
@@ -507,7 +507,7 @@ ul.is-style-checklist li {
 ul.is-style-checklist li::before {
 	content: "";
 	position: absolute;
-	left: 0;
+	inset-inline-start: 0;
 	top: 0.38em;
 	width: 0.95rem;
 	height: 0.95rem;
@@ -575,15 +575,15 @@ ul.is-style-checklist li::before {
 	padding: 1.375rem 1.75rem;
 	border: none;
 	border-bottom: 1px solid var(--foa-border);
-	border-right: 1px solid var(--foa-border);
-	text-align: left;
+	border-inline-end: 1px solid var(--foa-border);
+	text-align: start;
 	vertical-align: middle;
 	font-size: 0.9375rem;
 	line-height: 1.45;
 }
 
 .wp-block-table.is-style-comparison :is(th, td):last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 .wp-block-table.is-style-comparison tbody tr:last-child td {

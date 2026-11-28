@@ -1,0 +1,1991 @@
+# Portuguese (Brazil) translations for the FoA Cleaner theme.
+# Copyright (C) 2026 Ivan Diuldia
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: FoA Cleaner 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ivans3m/foa-cleaner/issues\n"
+"POT-Creation-Date: 2026-11-28 21:58+0100\n"
+"PO-Revision-Date: 2026-11-28 22:05+0100\n"
+"Last-Translator: Ivan Diuldia <https://ivan.diuldia.com>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: foa-cleaner\n"
+
+#: functions.php:180
+msgid "Switch to dark mode"
+msgstr "Mudar para o modo escuro"
+
+#: functions.php:181
+msgid "Switch to light mode"
+msgstr "Mudar para o modo claro"
+
+#: inc/block-styles.php:30
+msgid "FoA Blue"
+msgstr "FoA Blue"
+
+#: inc/block-styles.php:34
+msgid "Ghost"
+msgstr "Fantasma"
+
+#: inc/block-styles.php:38
+msgid "Light (On Dark)"
+msgstr "Claro (sobre escuro)"
+
+#: inc/block-styles.php:44
+msgid "Overline"
+msgstr "Sobrelinha"
+
+#: inc/block-styles.php:48
+msgid "Pill Badge"
+msgstr "Selo em pílula"
+
+#: inc/block-styles.php:52
+msgid "Lead Text"
+msgstr "Texto de destaque"
+
+#: inc/block-styles.php:58
+msgid "Clean Card"
+msgstr "Cartão limpo"
+
+#: inc/block-styles.php:62
+msgid "Elevated Card"
+msgstr "Cartão elevado"
+
+#: inc/block-styles.php:66
+msgid "Dark Band"
+msgstr "Faixa escura"
+
+#: inc/block-styles.php:70
+msgid "Hairline Top"
+msgstr "Linha fina superior"
+
+#: inc/block-styles.php:74
+msgid "CV Document"
+msgstr "Documento de CV"
+
+#: inc/block-styles.php:80
+msgid "Hairline Grid"
+msgstr "Grade de linhas finas"
+
+#: inc/block-styles.php:86
+msgid "Checklist"
+msgstr "Lista de verificação"
+
+#: inc/block-styles.php:92
+msgid "Clean Accordion"
+msgstr "Acordeão limpo"
+
+#: inc/block-styles.php:98
+msgid "Comparison Table"
+msgstr "Tabela comparativa"
+
+#: inc/cv-importer.php:117
+msgid "The uploaded Markdown file is empty."
+msgstr "O arquivo Markdown enviado está vazio."
+
+#: inc/cv-importer.php:121
+msgid "Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md) file."
+msgstr "Arquivos binários não são permitidos. Envie um arquivo Markdown (.md) em texto simples UTF-8."
+
+#: inc/cv-importer.php:130
+msgid "The uploaded file is not valid UTF-8 text."
+msgstr "O arquivo enviado não é um texto UTF-8 válido."
+
+#: inc/cv-importer.php:152
+msgid "Malformed YAML frontmatter: found opening \"---\" without a matching closing \"---\" delimiter."
+msgstr "Frontmatter YAML malformado: foi encontrado um delimitador de abertura \"---\" sem um delimitador de fechamento \"---\" correspondente."
+
+#: inc/cv-importer.php:280
+msgid "No CV body content found after the frontmatter. Include at least one Markdown section (e.g. ## Experience)."
+msgstr "Nenhum conteúdo de corpo do CV foi encontrado após o frontmatter. Inclua pelo menos uma seção Markdown (ex.: ## Experiência)."
+
+#: inc/cv-importer.php:544
+msgid "You do not have permission to upload files."
+msgstr "Você não tem permissão para enviar arquivos."
+
+#: inc/cv-importer.php:572
+msgid "Could not save the Markdown file to the uploads directory."
+msgstr "Não foi possível salvar o arquivo Markdown no diretório de uploads."
+
+#: inc/cv-importer.php:625
+msgid "Curriculum Vitae"
+msgstr "Currículo"
+
+#: inc/cv-importer.php:669 inc/cv-importer.php:1063 patterns/cv-header.php:38
+msgid "Download PDF"
+msgstr "Baixar PDF"
+
+#: inc/cv-importer.php:683 patterns/cv-header.php:44
+msgid "Download CV.md"
+msgstr "Baixar CV.md"
+
+#: inc/cv-importer.php:731
+msgid "You do not have permission to upload PDF files."
+msgstr "Você não tem permissão para enviar arquivos PDF."
+
+#: inc/cv-importer.php:735
+msgid "PDF upload failed. Please try again."
+msgstr "Falha ao enviar o PDF. Tente novamente."
+
+#: inc/cv-importer.php:740
+msgid "PDF file must be smaller than 10 MB."
+msgstr "O arquivo PDF deve ter menos de 10 MB."
+
+#: inc/cv-importer.php:745
+msgid "Invalid PDF upload."
+msgstr "Envio de PDF inválido."
+
+#: inc/cv-importer.php:752
+msgid "The uploaded PDF file is not a valid PDF document."
+msgstr "O arquivo PDF enviado não é um documento PDF válido."
+
+#: inc/cv-importer.php:771
+msgid "Could not store PDF file."
+msgstr "Não foi possível armazenar o arquivo PDF."
+
+#: inc/cv-importer.php:816
+msgid "Edit CV Page"
+msgstr "Editar página de CV"
+
+#: inc/cv-importer.php:817
+msgid "Create CV Page"
+msgstr "Criar página de CV"
+
+#: inc/cv-importer.php:830
+msgid "Requires Jetpack Markdown"
+msgstr "Requer Jetpack Markdown"
+
+#: inc/cv-importer.php:833 inc/recommended-plugins.php:314
+msgid "Published"
+msgstr "Publicado"
+
+#: inc/cv-importer.php:835
+msgid "Draft"
+msgstr "Rascunho"
+
+#: inc/cv-importer.php:840
+msgid "Import a canonical Markdown CV (cv-md/1.1) to generate a print-ready CV page with structured header metadata and a Jetpack Markdown body."
+msgstr "Importe um CV em Markdown canônico (cv-md/1.1) para gerar uma página de CV pronta para impressão com metadados estruturados no cabeçalho e corpo em Jetpack Markdown."
+
+#: inc/cv-importer.php:841
+msgid "CV Markdown format reference →"
+msgstr "Referência do formato CV Markdown →"
+
+#: inc/cv-importer.php:847 inc/cv-importer.php:890
+msgid "Upload CV Markdown"
+msgstr "Enviar CV em Markdown"
+
+#: inc/cv-importer.php:848
+msgid "Activate Jetpack and enable \"Jetpack Markdown (for CV)\" above to unlock CV import."
+msgstr "Ative o Jetpack e habilite \"Jetpack Markdown (para CV)\" acima para desbloquear a importação de CV."
+
+#: inc/cv-importer.php:866 inc/recommended-plugins.php:313
+msgid "Publish"
+msgstr "Publicar"
+
+#: inc/cv-importer.php:871
+msgid "Preview"
+msgstr "Pré-visualizar"
+
+#: inc/cv-importer.php:871 inc/recommended-plugins.php:315
+msgid "View"
+msgstr "Ver"
+
+#: inc/cv-importer.php:876
+msgid "Edit"
+msgstr "Editar"
+
+#: inc/cv-importer.php:881 inc/recommended-plugins.php:319
+msgid "Delete"
+msgstr "Excluir"
+
+#: inc/cv-importer.php:892
+msgid "Creates a Draft page at /cv/ using the CV / Resume template."
+msgstr "Cria uma página de rascunho em /cv/ usando o modelo de CV / Currículo."
+
+#: inc/cv-importer.php:894
+msgid "You need permission to publish pages to create a CV page."
+msgstr "Você precisa de permissão para publicar páginas para criar uma página de CV."
+
+#: inc/cv-importer.php:919
+msgid "Create CV Page from Markdown"
+msgstr "Criar página de CV a partir de Markdown"
+
+#: inc/cv-importer.php:920
+msgid "Close modal"
+msgstr "Fechar modal"
+
+#: inc/cv-importer.php:926
+msgid "Upload a UTF-8 Markdown file following our cv-md/1.1 schema. Frontmatter fields populate the CV Header block; the Markdown body is inserted into a Jetpack Markdown block."
+msgstr "Envie um arquivo Markdown UTF-8 seguindo o esquema cv-md/1.1. Os campos do frontmatter preenchem o bloco Cabeçalho do CV; o corpo em Markdown é inserido em um bloco Jetpack Markdown."
+
+#: inc/cv-importer.php:927
+msgid "View format reference →"
+msgstr "Ver referência do formato →"
+
+#: inc/cv-importer.php:931
+msgid "CV Markdown File (.md)"
+msgstr "Arquivo CV Markdown (.md)"
+
+#: inc/cv-importer.php:933
+msgid "UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden automatically on the frontend."
+msgstr "Markdown em texto simples UTF-8, máx. 512 KB. Seções finais ## Facts são ocultadas automaticamente no frontend."
+
+#: inc/cv-importer.php:937
+msgid "Companion PDF File (optional)"
+msgstr "Arquivo PDF complementar (opcional)"
+
+#: inc/cv-importer.php:939
+msgid "Uploaded to the Media Library and linked to the \"Download PDF\" button in the CV Header, with a subtle \"Download CV.md\" link right beneath it. If left blank, the button becomes \"Download CV.MD\" linking to your uploaded Markdown file."
+msgstr "Enviado para a Biblioteca de mídia e vinculado ao botão \"Baixar PDF\" no Cabeçalho do CV, com um link discreto \"Baixar CV.md\" logo abaixo. Se deixado em branco, o botão passa a ser \"Baixar CV.MD\", apontando para o seu arquivo Markdown enviado."
+
+#: inc/cv-importer.php:943
+msgid "Page Slug"
+msgstr "Slug da página"
+
+#: inc/cv-importer.php:945
+msgid "Defaults to /cv/. The page is created as a Draft so you can preview it before publishing."
+msgstr "O padrão é /cv/. A página é criada como rascunho para que você possa pré-visualizá-la antes de publicar."
+
+#: inc/cv-importer.php:952
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: inc/cv-importer.php:953 inc/recommended-plugins.php:310
+msgid "Create Draft CV Page"
+msgstr "Criar rascunho da página de CV"
+
+#: inc/cv-importer.php:970
+msgid "You do not have permission to create CV pages."
+msgstr "Você não tem permissão para criar páginas de CV."
+
+#: inc/cv-importer.php:977
+msgid "Enable Jetpack and Jetpack Markdown (for CV) first."
+msgstr "Ative primeiro o Jetpack e o Jetpack Markdown (para CV)."
+
+#: inc/cv-importer.php:984
+msgid "A CV page already exists. Delete it first before uploading a new one."
+msgstr "Já existe uma página de CV. Exclua-a primeiro antes de enviar uma nova."
+
+#: inc/cv-importer.php:994
+msgid "Please select a Markdown (.md) file to upload."
+msgstr "Selecione um arquivo Markdown (.md) para enviar."
+
+#: inc/cv-importer.php:1001
+msgid "File upload failed. Please try again."
+msgstr "Falha no envio do arquivo. Tente novamente."
+
+#: inc/cv-importer.php:1009
+msgid "Markdown file must be between 1 byte and 512 KB."
+msgstr "O arquivo Markdown deve ter entre 1 byte e 512 KB."
+
+#: inc/cv-importer.php:1018
+msgid "Only .md, .markdown, or .txt files are allowed."
+msgstr "Apenas arquivos .md, .markdown ou .txt são permitidos."
+
+#: inc/cv-importer.php:1027
+msgid "Could not read the uploaded Markdown file."
+msgstr "Não foi possível ler o arquivo Markdown enviado."
+
+#: inc/cv-importer.php:1067
+msgid "Download CV.MD"
+msgstr "Baixar CV.MD"
+
+#. translators: %s: candidate name from CV frontmatter
+#: inc/cv-importer.php:1074
+#, php-format
+msgid "%s — CV"
+msgstr "%s — CV"
+
+#: inc/cv-importer.php:1077
+msgid "CV"
+msgstr "CV"
+
+#: inc/cv-importer.php:1129
+msgid "Managed CV page not found."
+msgstr "Página de CV gerenciada não encontrada."
+
+#: inc/cv-importer.php:1136
+msgid "You do not have permission to publish this page."
+msgstr "Você não tem permissão para publicar esta página."
+
+#: inc/cv-importer.php:1181
+msgid "You do not have permission to delete this page."
+msgstr "Você não tem permissão para excluir esta página."
+
+#: inc/cv-importer.php:1189 inc/recommended-plugins.php:320
+msgid "Could not move the CV page to Trash."
+msgstr "Não foi possível mover a página de CV para a Lixeira."
+
+#: inc/icons.php:138
+msgid "Switch color mode"
+msgstr "Alternar modo de cor"
+
+#: inc/options.php:421
+msgid "Appearance & Experience"
+msgstr "Aparência e experiência"
+
+#: inc/options.php:428
+msgid "Default Color Mode"
+msgstr "Modo de cor padrão"
+
+#: inc/options.php:437
+msgid "Micro-Animations"
+msgstr "Microanimações"
+
+#: inc/options.php:446
+msgid "Table of Contents"
+msgstr "Sumário"
+
+#: inc/options.php:455
+msgid "Optional Integrations"
+msgstr "Integrações opcionais"
+
+#: inc/options.php:462
+msgid "Jetpack Portfolio"
+msgstr "Jetpack Portfolio"
+
+#: inc/options.php:471
+msgid "Jetpack Markdown (for CV)"
+msgstr "Jetpack Markdown (para CV)"
+
+#: inc/options.php:487 inc/options.php:663
+msgid "FoA Cleaner Settings"
+msgstr "Configurações do FoA Cleaner"
+
+#: inc/options.php:488 patterns/comparison-table.php:37
+msgid "FoA Cleaner"
+msgstr "FoA Cleaner"
+
+#: inc/options.php:502
+msgid "Configure standalone appearance defaults and motion preferences. Typography, colors, and layouts are managed directly in the Site Editor."
+msgstr "Configure os padrões independentes de aparência e as preferências de movimento. Tipografia, cores e layouts são gerenciados diretamente no Editor do site."
+
+#: inc/options.php:513
+msgid "Light (Clean Design default)"
+msgstr "Claro (padrão Clean Design)"
+
+#: inc/options.php:514
+msgid "System (follow visitor OS preference)"
+msgstr "Sistema (seguir preferência do SO do visitante)"
+
+#: inc/options.php:515
+msgid "Dark"
+msgstr "Escuro"
+
+#: inc/options.php:530
+msgid "Vibetiles is currently active and manages live light/dark switching on the frontend."
+msgstr "O Vibetiles está ativo no momento e gerencia a alternância claro/escuro ao vivo no frontend."
+
+#: inc/options.php:532
+msgid "Applies to first-time visitors before they use the header light/dark switcher."
+msgstr "Aplica-se a novos visitantes antes de usarem o seletor claro/escuro no cabeçalho."
+
+#: inc/options.php:549
+msgid "Enable subtle scroll-reveal and interaction micro-animations"
+msgstr "Ativar microanimações sutis de revelação ao rolar e de interação"
+
+#: inc/options.php:551
+msgid "Always disabled automatically for visitors who prefer reduced motion in their OS settings."
+msgstr "Sempre desativado automaticamente para visitantes que preferem movimento reduzido nas configurações do sistema operacional."
+
+#: inc/options.php:562
+msgid "Long posts only (4+ headings or 2,500+ characters)"
+msgstr "Apenas posts longos (4+ títulos ou 2.500+ caracteres)"
+
+#: inc/options.php:563
+msgid "Always on (any post with 2+ headings)"
+msgstr "Sempre ativado (qualquer post com 2+ títulos)"
+
+#: inc/options.php:564
+msgid "Off"
+msgstr "Desativado"
+
+#: inc/options.php:577
+msgid "Automatically generates an H2/H3 Table of Contents on single blog posts: sticky margin rail on wide desktops (1280px+) and collapsible card on smaller screens."
+msgstr "Gera automaticamente um sumário H2/H3 em posts individuais do blog: barra lateral fixa na margem em telas largas (1280px+) e cartão recolhível em telas menores."
+
+#: inc/options.php:586
+msgid "FoA Cleaner has zero required plugins. Enable optional integrations below only if you use them on your site."
+msgstr "O FoA Cleaner não exige nenhum plugin obrigatório. Ative as integrações opcionais abaixo somente se você as utilizar no seu site."
+
+#: inc/options.php:605
+msgid "Enable Jetpack Portfolio projects (jetpack-portfolio custom post type)"
+msgstr "Ativar projetos do Jetpack Portfolio (tipo de post personalizado jetpack-portfolio)"
+
+#: inc/options.php:610
+msgid "Install and activate Jetpack to enable Portfolio Projects here, or build portfolios natively using Pages and FoA Cleaner portfolio patterns."
+msgstr "Instale e ative o Jetpack para habilitar Projetos de Portfólio aqui, ou crie portfólios nativamente usando Páginas e os padrões de portfólio do FoA Cleaner."
+
+#: inc/options.php:612
+msgid "Mirrored with Jetpack Settings → Writing. Restores Portfolio Projects in block themes and activates FoA Cleaner portfolio archive and single project templates."
+msgstr "Espelhado com Configurações do Jetpack → Escrita. Restaura Projetos de Portfólio em temas de blocos e ativa os modelos de arquivo de portfólio e projeto individual do FoA Cleaner."
+
+#: inc/options.php:632
+msgid "Enable Jetpack Markdown block & Markdown writing support (for CV pages)"
+msgstr "Ativar bloco Jetpack Markdown e suporte à escrita em Markdown (para páginas de CV)"
+
+#: inc/options.php:639
+msgid "Canonical cv-md/1.1 format on GitHub →"
+msgstr "Formato canônico cv-md/1.1 no GitHub →"
+
+#: inc/options.php:644
+msgid "Install and activate Jetpack to mirror Markdown support for CV and documentation pages."
+msgstr "Instale e ative o Jetpack para espelhar o suporte a Markdown em páginas de CV e documentação."
+
+#: inc/options.php:646
+msgid "Mirrored with Jetpack Settings → Writing (Markdown module). Enables the Jetpack Markdown block for pasting structured CV Markdown directly in the Block Editor."
+msgstr "Espelhado com Configurações do Jetpack → Escrita (módulo Markdown). Habilita o bloco Jetpack Markdown para colar CV estruturado em Markdown diretamente no Editor de blocos."
+
+#: inc/pattern-categories.php:25
+msgid "FoA Cleaner: Heroes"
+msgstr "FoA Cleaner: Seções hero"
+
+#: inc/pattern-categories.php:26
+msgid "Bold display and centered SaaS hero sections."
+msgstr "Seções hero marcantes e centralizadas para SaaS."
+
+#: inc/pattern-categories.php:29
+msgid "FoA Cleaner: Sections"
+msgstr "FoA Cleaner: Seções"
+
+#: inc/pattern-categories.php:30
+msgid "Feature grids, spec strips, metrics, comparison tables, pricing, and FAQs."
+msgstr "Grades de recursos, faixas de especificações, métricas, tabelas comparativas, preços e perguntas frequentes."
+
+#: inc/pattern-categories.php:33
+msgid "FoA Cleaner: Portfolio"
+msgstr "FoA Cleaner: Portfólio"
+
+#: inc/pattern-categories.php:34
+msgid "Minimal project grids, galleries, photo essays, video reels, and case-study showcases."
+msgstr "Grades minimalistas de projetos, galerias, ensaios fotográficos, reels de vídeo e estudos de caso."
+
+#: inc/pattern-categories.php:37
+msgid "FoA Cleaner: Social Proof"
+msgstr "FoA Cleaner: Prova social"
+
+#: inc/pattern-categories.php:38
+msgid "Pull quotes and clean editorial testimonial cards."
+msgstr "Citações em destaque e cartões editoriais limpos de depoimentos."
+
+#: inc/pattern-categories.php:41
+msgid "FoA Cleaner: Editorial"
+msgstr "FoA Cleaner: Editorial"
+
+#: inc/pattern-categories.php:42
+msgid "Blog streams, post grids, and chronological yearly archives."
+msgstr "Fluxos de blog, grades de posts e arquivos anuais cronológicos."
+
+#: inc/pattern-categories.php:45
+msgid "FoA Cleaner: Call to Action"
+msgstr "FoA Cleaner: Chamada para ação"
+
+#: inc/pattern-categories.php:46
+msgid "High-impact closing bands and newsletter prompts."
+msgstr "Faixas de encerramento de alto impacto e convites para newsletter."
+
+#: inc/reading-features.php:43
+msgid "Copy"
+msgstr "Copiar"
+
+#: inc/reading-features.php:44
+msgid "Copied"
+msgstr "Copiado"
+
+#: inc/reading-features.php:45
+msgid "Failed"
+msgstr "Falhou"
+
+#: inc/reading-features.php:79 inc/reading-features.php:210
+msgid "Enter focus mode"
+msgstr "Entrar no modo de foco"
+
+#: inc/reading-features.php:80 inc/reading-features.php:228
+msgid "Exit focus mode"
+msgstr "Sair do modo de foco"
+
+#: inc/reading-features.php:81 inc/reading-features.php:213
+msgid "Focus"
+msgstr "Foco"
+
+#: inc/reading-features.php:82 inc/reading-features.php:230
+msgid "Exit focus"
+msgstr "Sair do foco"
+
+#: inc/reading-features.php:144
+msgid "No posts published yet."
+msgstr "Nenhum post publicado ainda."
+
+#. translators: %s: number of posts in a given year.
+#: inc/reading-features.php:162
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] "%s post"
+msgstr[1] "%s posts"
+
+#: inc/reading-features.php:173
+msgctxt "yearly archive item date format"
+msgid "M j"
+msgstr "j M"
+
+#: inc/reading-features.php:178
+msgid "(Untitled)"
+msgstr "(Sem título)"
+
+#. translators: %d: estimated reading time in minutes.
+#: inc/reading-features.php:250
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d min de leitura"
+msgstr[1] "%d min de leitura"
+
+#: inc/reading-features.php:299
+msgid "Post navigation"
+msgstr "Navegação de posts"
+
+#: inc/reading-features.php:357
+msgid "Page navigation"
+msgstr "Navegação de páginas"
+
+#: inc/reading-features.php:357
+msgid "Pages:"
+msgstr "Páginas:"
+
+#: inc/recommended-plugins.php:31
+msgid "Vibetiles"
+msgstr "Vibetiles"
+
+#: inc/recommended-plugins.php:32
+msgid "Live color palettes, typography, and light/dark style exploration for visitors and site owners. FoA Cleaner automatically hands off color switching when active."
+msgstr "Paletas de cores ao vivo, tipografia e exploração de estilos claro/escuro para visitantes e proprietários de sites. O FoA Cleaner transfere automaticamente a alternância de cores quando ativo."
+
+#: inc/recommended-plugins.php:38
+msgid "Jetpack"
+msgstr "Jetpack"
+
+#: inc/recommended-plugins.php:39
+msgid "Optional companion for Portfolio Projects (jetpack-portfolio) and the Markdown block for structured CV and documentation pages."
+msgstr "Complemento opcional para Projetos de Portfólio (jetpack-portfolio) e o bloco Markdown para páginas estruturadas de CV e documentação."
+
+#: inc/recommended-plugins.php:166
+msgid "Install Jetpack"
+msgstr "Instalar Jetpack"
+
+#: inc/recommended-plugins.php:176 inc/recommended-plugins.php:302
+msgid "Activate Jetpack"
+msgstr "Ativar Jetpack"
+
+#: inc/recommended-plugins.php:181
+msgid "(Requires Jetpack)"
+msgstr "(Requer Jetpack)"
+
+#: inc/recommended-plugins.php:195
+msgid "Recommended Companion Plugins"
+msgstr "Plugins complementares recomendados"
+
+#: inc/recommended-plugins.php:196
+msgid "FoA Cleaner works completely standalone with zero required plugins. Install any optional companion below to unlock extra workflows."
+msgstr "O FoA Cleaner funciona de forma totalmente independente, sem exigir nenhum plugin. Instale qualquer complemento opcional abaixo para desbloquear fluxos de trabalho extras."
+
+#: inc/recommended-plugins.php:216 inc/recommended-plugins.php:303
+msgid "Active"
+msgstr "Ativo"
+
+#: inc/recommended-plugins.php:218 inc/recommended-plugins.php:304
+msgid "Installed"
+msgstr "Instalado"
+
+#: inc/recommended-plugins.php:220
+msgid "Optional"
+msgstr "Opcional"
+
+#: inc/recommended-plugins.php:228 inc/recommended-plugins.php:305
+msgid "Installed and active."
+msgstr "Instalado e ativo."
+
+#: inc/recommended-plugins.php:238 inc/recommended-plugins.php:301
+msgid "Activate"
+msgstr "Ativar"
+
+#: inc/recommended-plugins.php:249
+msgid "Install"
+msgstr "Instalar"
+
+#: inc/recommended-plugins.php:252
+msgid "Ask a site administrator to install or activate this plugin."
+msgstr "Peça a um administrador do site para instalar ou ativar este plugin."
+
+#: inc/recommended-plugins.php:299
+msgid "Installing…"
+msgstr "Instalando…"
+
+#: inc/recommended-plugins.php:300
+msgid "Activating…"
+msgstr "Ativando…"
+
+#: inc/recommended-plugins.php:306
+msgid "Activated. Reloading settings…"
+msgstr "Ativado. Recarregando configurações…"
+
+#: inc/recommended-plugins.php:307
+msgid "Installation failed. Try again from Plugins → Add New."
+msgstr "Falha na instalação. Tente novamente em Plugins → Adicionar novo."
+
+#: inc/recommended-plugins.php:308
+msgid "Activation failed. Try activating from the Plugins screen."
+msgstr "Falha na ativação. Tente ativar na tela Plugins."
+
+#: inc/recommended-plugins.php:309
+msgid "Creating Draft…"
+msgstr "Criando rascunho…"
+
+#: inc/recommended-plugins.php:311
+msgid "Could not create CV page. Check that your Markdown file is valid UTF-8."
+msgstr "Não foi possível criar a página de CV. Verifique se o arquivo Markdown é um UTF-8 válido."
+
+#: inc/recommended-plugins.php:312
+msgid "Publishing…"
+msgstr "Publicando…"
+
+#: inc/recommended-plugins.php:316
+msgid "Could not publish the CV page."
+msgstr "Não foi possível publicar a página de CV."
+
+#: inc/recommended-plugins.php:317
+msgid "Move this CV page to Trash? You can restore it from Pages → Trash or upload a new CV immediately."
+msgstr "Mover esta página de CV para a Lixeira? Você pode restaurá-la em Páginas → Lixeira ou enviar um novo CV imediatamente."
+
+#: inc/recommended-plugins.php:318
+msgid "Moving to Trash…"
+msgstr "Movendo para a Lixeira…"
+
+#: inc/recommended-plugins.php:321
+msgid "Restore FoA Cleaner’s original Clean Design Light default for all visitors? Your saved Vibetiles styles will be kept."
+msgstr "Restaurar o padrão original Clean Design Claro do FoA Cleaner para todos os visitantes? Seus estilos salvos do Vibetiles serão mantidos."
+
+#: inc/recommended-plugins.php:322
+msgid "Restoring…"
+msgstr "Restaurando…"
+
+#: inc/recommended-plugins.php:323 inc/vibetiles.php:195
+msgid "Restore FoA Cleaner Default"
+msgstr "Restaurar padrão do FoA Cleaner"
+
+#: inc/recommended-plugins.php:324 inc/vibetiles.php:177
+msgid "FoA Cleaner Default"
+msgstr "Padrão do FoA Cleaner"
+
+#: inc/recommended-plugins.php:325 inc/vibetiles.php:206
+msgid "Visitors currently see FoA Cleaner’s original Clean Design Light default."
+msgstr "Atualmente, os visitantes veem o padrão original Clean Design Claro do FoA Cleaner."
+
+#: inc/recommended-plugins.php:326
+msgid "Could not restore FoA Cleaner Default."
+msgstr "Não foi possível restaurar o padrão do FoA Cleaner."
+
+#: inc/recommended-plugins.php:345
+msgid "You do not have permission to activate plugins."
+msgstr "Você não tem permissão para ativar plugins."
+
+#: inc/recommended-plugins.php:355
+msgid "Unsupported plugin slug."
+msgstr "Slug de plugin não compatível."
+
+#: inc/recommended-plugins.php:364
+msgid "Plugin is not installed yet."
+msgstr "O plugin ainda não está instalado."
+
+#: inc/recommended-plugins.php:435
+msgid "Welcome to FoA Cleaner."
+msgstr "Boas-vindas ao FoA Cleaner."
+
+#: inc/recommended-plugins.php:436
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
+msgstr "Configure o modo claro/escuro padrão, as microanimações e os plugins complementares opcionais (Vibetiles, Jetpack) nas configurações do tema."
+
+#: inc/recommended-plugins.php:437
+msgid "Open FoA Cleaner Settings"
+msgstr "Abrir configurações do FoA Cleaner"
+
+#. translators: %d: number of headings in the table of contents
+#: inc/toc.php:166
+#, php-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%d seção"
+msgstr[1] "%d seções"
+
+#: inc/toc.php:192
+msgid "Table of contents"
+msgstr "Sumário"
+
+#: inc/toc.php:193
+msgid "On this page"
+msgstr "Nesta página"
+
+#: inc/vibetiles.php:165
+msgid "Vibetiles Site Default & Rollback"
+msgstr "Padrão do site no Vibetiles e restauração"
+
+#. translators: %s: active Vibetiles site default style label
+#: inc/vibetiles.php:171
+#, php-format
+msgid "Site Default: %s"
+msgstr "Padrão do site: %s"
+
+#: inc/vibetiles.php:181
+msgid "Open the Vibetiles panel on your live site as an administrator to design and publish a look as the site default for all visitors. Your theme files are never modified, and you can roll back to FoA Cleaner’s original Clean Design Light default here at any time while keeping your saved Vibetiles styles."
+msgstr "Abra o painel do Vibetiles no seu site publicado como administrador para criar e publicar um visual como padrão do site para todos os visitantes. Os arquivos do seu tema nunca são modificados, e você pode voltar ao padrão original Clean Design Claro do FoA Cleaner aqui a qualquer momento, mantendo seus estilos salvos do Vibetiles."
+
+#: inc/vibetiles.php:187
+msgid "Open Live Customizer"
+msgstr "Abrir personalizador ao vivo"
+
+#. translators: %d: number of saved Vibetiles styles kept on soft rollback
+#: inc/vibetiles.php:202
+#, php-format
+msgid "Keeps your %d saved Vibetiles style intact."
+msgid_plural "Keeps your %d saved Vibetiles styles intact."
+msgstr[0] "Mantém seu %d estilo salvo do Vibetiles intacto."
+msgstr[1] "Mantém seus %d estilos salvos do Vibetiles intactos."
+
+#: inc/vibetiles.php:227
+msgid "You do not have permission to change theme appearance settings."
+msgstr "Você não tem permissão para alterar as configurações de aparência do tema."
+
+#: inc/vibetiles.php:234
+msgid "Vibetiles is not currently active."
+msgstr "O Vibetiles não está ativo no momento."
+
+#: inc/vibetiles.php:264
+msgid "Restored FoA Cleaner Default for all visitors. Your saved Vibetiles styles remain intact."
+msgstr "Padrão do FoA Cleaner restaurado para todos os visitantes. Seus estilos salvos do Vibetiles permanecem intactos."
+
+#: patterns/blog-grid.php:24
+msgid "Latest Writing"
+msgstr "Últimos textos"
+
+#: patterns/blog-grid.php:27
+msgid "Notes from the journal."
+msgstr "Notas do diário."
+
+#: patterns/blog-grid.php:35
+msgid "All articles"
+msgstr "Todos os artigos"
+
+#: patterns/blog-grid.php:53
+msgid "Publish your first post to populate this writing grid."
+msgstr "Publique seu primeiro post para preencher esta grade de textos."
+
+#: patterns/comparison-table.php:22
+msgid "Comparison"
+msgstr "Comparativo"
+
+#: patterns/comparison-table.php:25
+msgid "How FoA Cleaner compares."
+msgstr "Como o FoA Cleaner se compara."
+
+#: patterns/comparison-table.php:35
+msgid "Dimension"
+msgstr "Dimensão"
+
+#: patterns/comparison-table.php:36
+msgid "Heavy Multipurpose Themes"
+msgstr "Temas multiuso pesados"
+
+#: patterns/comparison-table.php:42
+msgid "Block Portability"
+msgstr "Portabilidade de blocos"
+
+#: patterns/comparison-table.php:43
+msgid "Proprietary widgets & shortcodes"
+msgstr "Widgets e shortcodes proprietários"
+
+#: patterns/comparison-table.php:44
+msgid "100% native WordPress core blocks"
+msgstr "100% blocos nativos do WordPress"
+
+#: patterns/comparison-table.php:47
+msgid "Typography & Privacy"
+msgstr "Tipografia e privacidade"
+
+#: patterns/comparison-table.php:48
+msgid "External CDN font requests"
+msgstr "Requisições de fontes a CDNs externos"
+
+#: patterns/comparison-table.php:49
+msgid "Self-hosted SIL OFL variable .woff2 trio"
+msgstr "Trio variável .woff2 SIL OFL auto-hospedado"
+
+#: patterns/comparison-table.php:52
+msgid "Light & Dark Modes"
+msgstr "Modos claro e escuro"
+
+#: patterns/comparison-table.php:53
+msgid "Extra plugin or flash on load"
+msgstr "Plugin extra ou piscada ao carregar"
+
+#: patterns/comparison-table.php:54
+msgid "Built-in FOUC-free switcher + Vibetiles ready"
+msgstr "Seletor integrado sem FOUC + pronto para Vibetiles"
+
+#: patterns/comparison-table.php:57
+msgid "Frontend Footprint"
+msgstr "Peso no frontend"
+
+#: patterns/comparison-table.php:58
+msgid "Bundled CSS/JS loaded globally"
+msgstr "CSS/JS empacotados carregados globalmente"
+
+#: patterns/comparison-table.php:59
+msgid "Zero jQuery; scripts load conditionally only when needed"
+msgstr "Zero jQuery; scripts carregam condicionalmente apenas quando necessários"
+
+#: patterns/cta-dark.php:22
+msgid "Ready When You Are"
+msgstr "Pronto quando você estiver"
+
+#: patterns/cta-dark.php:26
+msgid "Publish cleaner pages."
+msgstr "Publique páginas mais limpas."
+
+#: patterns/cta-dark.php:30
+msgid "Install FoA Cleaner in under a minute. Free, open-source GPLv2+, and built for WordPress Site Editor."
+msgstr "Instale o FoA Cleaner em menos de um minuto. Gratuito, código aberto GPLv2+ e feito para o Editor do site do WordPress."
+
+#: patterns/cta-dark.php:36
+msgid "Download FoA Cleaner"
+msgstr "Baixar FoA Cleaner"
+
+#: patterns/cta-dark.php:40
+msgid "View on GitHub"
+msgstr "Ver no GitHub"
+
+#: patterns/cv-header.php:24
+msgid "Jane Doe"
+msgstr "Jane Doe"
+
+#: patterns/cv-header.php:28
+msgid "Senior Backend Engineer"
+msgstr "Engenheira Backend Sênior"
+
+#: patterns/cv-header.php:52
+msgid "Amsterdam, Netherlands · EU Citizen · 1 month notice · "
+msgstr "Amsterdã, Países Baixos · Cidadã da UE · Aviso prévio de 1 mês · "
+
+#: patterns/faq-accordion.php:24
+msgid "FAQ"
+msgstr "Perguntas frequentes"
+
+#: patterns/faq-accordion.php:27
+msgid "Common questions."
+msgstr "Dúvidas comuns."
+
+#: patterns/faq-accordion.php:30
+msgid "Built with native HTML details blocks so every answer is accessible without extra JavaScript."
+msgstr "Construído com blocos nativos HTML details para que cada resposta seja acessível sem JavaScript extra."
+
+#: patterns/faq-accordion.php:38
+msgid "Does FoA Cleaner require any third-party plugins?"
+msgstr "O FoA Cleaner exige algum plugin de terceiros?"
+
+#: patterns/faq-accordion.php:39
+msgid "No. Every template, pattern, dark-mode control, and editorial feature works completely standalone on WordPress 6.6+. Optional Vibetiles integration activates automatically if you install the plugin."
+msgstr "Não. Todos os modelos, padrões, controle de modo escuro e recursos editoriais funcionam de forma totalmente independente no WordPress 6.6+. A integração opcional com o Vibetiles é ativada automaticamente se você instalar o plugin."
+
+#: patterns/faq-accordion.php:44
+msgid "Are the bundled fonts self-hosted and GDPR friendly?"
+msgstr "As fontes incluídas são auto-hospedadas e compatíveis com a GDPR?"
+
+#: patterns/faq-accordion.php:45
+msgid "Yes. Geist, DM Sans, and Geist Mono are served directly from the theme folder as SIL OFL 1.1 variable .woff2 files with zero external CDN requests."
+msgstr "Sim. Geist, DM Sans e Geist Mono são servidas diretamente da pasta do tema como arquivos variáveis .woff2 SIL OFL 1.1, sem nenhuma requisição a CDNs externos."
+
+#: patterns/faq-accordion.php:50
+msgid "Can I turn off scroll-reveal animations?"
+msgstr "Posso desativar as animações de revelação ao rolar?"
+
+#: patterns/faq-accordion.php:51
+msgid "Yes. Toggle micro-animations off anytime under Appearance → FoA Cleaner, or via the foa_cleaner_enable_motion PHP filter. Visitors with OS reduced-motion enabled always get static rendering automatically."
+msgstr "Sim. Desative as microanimações a qualquer momento em Aparência → FoA Cleaner ou por meio do filtro PHP foa_cleaner_enable_motion. Visitantes com movimento reduzido ativado no sistema operacional sempre recebem renderização estática automaticamente."
+
+#: patterns/faq-accordion.php:56
+msgid "What happens to my content if I switch themes later?"
+msgstr "O que acontece com meu conteúdo se eu trocar de tema depois?"
+
+#: patterns/faq-accordion.php:57
+msgid "Every pattern uses standard WordPress core blocks with zero custom theme-locked blocks or shortcodes, so your pages remain intact wherever you move."
+msgstr "Cada padrão usa blocos nativos padrão do WordPress, sem blocos personalizados presos ao tema nem shortcodes, mantendo suas páginas intactas para onde quer que você vá."
+
+#: patterns/features-grid.php:24
+msgid "Capabilities"
+msgstr "Recursos"
+
+#: patterns/features-grid.php:27
+msgid "Everything essential, nothing extraneous."
+msgstr "Tudo o que é essencial, nada supérfluo."
+
+#: patterns/features-grid.php:35
+msgid "Six focused capabilities built directly on native WordPress architecture — no page builders, no runtime weight."
+msgstr "Seis recursos focados construídos diretamente sobre a arquitetura nativa do WordPress — sem construtores de página, sem peso extra em tempo de execução."
+
+#: patterns/features-grid.php:56
+msgid "Full Site Editing"
+msgstr "Edição completa do site"
+
+#: patterns/features-grid.php:59
+msgid "Edit headers, footers, templates, and typography visually without touching PHP."
+msgstr "Edite cabeçalhos, rodapés, modelos e tipografia visualmente, sem precisar mexer em PHP."
+
+#: patterns/features-grid.php:78
+msgid "Built-In Dark Mode"
+msgstr "Modo escuro integrado"
+
+#: patterns/features-grid.php:81
+msgid "Flash-free light and dark switching out of the box, with graceful Vibetiles handoff."
+msgstr "Alternância entre claro e escuro sem piscadas pronta para uso, com transição suave para o Vibetiles."
+
+#: patterns/features-grid.php:100
+msgid "Conditional Assets"
+msgstr "Recursos condicionais"
+
+#: patterns/features-grid.php:103
+msgid "Copy-code, Focus Mode, and motion scripts load only where they are actually used."
+msgstr "Os scripts de copiar código, Modo de foco e movimento carregam somente onde são realmente utilizados."
+
+#: patterns/features-grid.php:126
+msgid "Editorial Focus Mode"
+msgstr "Modo de foco editorial"
+
+#: patterns/features-grid.php:129
+msgid "Readers can step chrome back with one click while tracking progress via a 1px top bar."
+msgstr "Os leitores podem recolher a interface com um clique enquanto acompanham o progresso por uma barra superior de 1px."
+
+#: patterns/features-grid.php:148
+msgid "Vibetiles Harmony"
+msgstr "Harmonia com Vibetiles"
+
+#: patterns/features-grid.php:151
+msgid "Concrete hex tokens and standard landmarks let Vibetiles dial colors and fonts seamlessly."
+msgstr "Tokens hexadecimais concretos e marcos padrão permitem que o Vibetiles ajuste cores e fontes com perfeição."
+
+#: patterns/features-grid.php:170
+msgid "Accessible by Default"
+msgstr "Acessível por padrão"
+
+#: patterns/features-grid.php:173
+msgid "Semantic landmarks, crisp focus rings, keyboard flows, and reduced-motion safeguards."
+msgstr "Marcos semânticos, indicadores de foco nítidos, navegação por teclado e proteção para movimento reduzido."
+
+#: patterns/hero-centered.php:22
+msgid "Version 1.0 · WordPress 6.6+ Block Theme"
+msgstr "Versão 1.0 · Tema de blocos WordPress 6.6+"
+
+#: patterns/hero-centered.php:26
+msgid "Software crafted for teams that read between the lines."
+msgstr "Software criado para equipes que leem nas entrelinhas."
+
+#: patterns/hero-centered.php:30
+msgid "Replace bloated page builders with a restrained system of core block patterns, self-hosted variable fonts, and instant light and dark modes."
+msgstr "Substitua construtores de página pesados por um sistema enxuto de padrões com blocos nativos, fontes variáveis auto-hospedadas e modos claro e escuro instantâneos."
+
+#: patterns/hero-centered.php:36
+msgid "Start building"
+msgstr "Começar a construir"
+
+#: patterns/hero-centered.php:40
+msgid "Read documentation"
+msgstr "Ler documentação"
+
+#: patterns/hero-centered.php:48
+msgid "100% Core Blocks"
+msgstr "100% blocos nativos"
+
+#: patterns/hero-centered.php:51
+msgid "Self-Hosted OFL Fonts"
+msgstr "Fontes OFL auto-hospedadas"
+
+#: patterns/hero-centered.php:54
+msgid "Zero External Requests"
+msgstr "Zero requisições externas"
+
+#: patterns/hero-display.php:22
+msgid "Design System · WordPress Block Theme"
+msgstr "Sistema de design · Tema de blocos WordPress"
+
+#: patterns/hero-display.php:26
+msgid "Clarity scales. Clutter does not."
+msgstr "Clareza escala. Excesso, não."
+
+#: patterns/hero-display.php:34
+msgid "A quiet, typographically sharp foundation for product pages, editorial writing, and studio portfolios — engineered with zero runtime bloat."
+msgstr "Uma base silenciosa e tipograficamente precisa para páginas de produto, textos editoriais e portfólios de estúdio — projetada sem nenhum excesso em tempo de execução."
+
+#: patterns/hero-display.php:44
+msgid "Download Free"
+msgstr "Baixar grátis"
+
+#: patterns/hero-display.php:48
+msgid "Explore Patterns"
+msgstr "Explorar padrões"
+
+#: patterns/hidden-404.php:18
+msgid "Error 404"
+msgstr "Erro 404"
+
+#: patterns/hidden-404.php:22
+msgid "This page could not be found."
+msgstr "Esta página não foi encontrada."
+
+#: patterns/hidden-404.php:26
+msgid "The address may have moved, or the link might be outdated. Search the site or head back to the homepage."
+msgstr "O endereço pode ter mudado ou o link pode estar desatualizado. Pesquise no site ou volte para a página inicial."
+
+#: patterns/hidden-404.php:31 patterns/hidden-footer.php:40
+#: patterns/hidden-footer.php:42 patterns/hidden-search-results.php:17
+msgid "Search"
+msgstr "Pesquisar"
+
+#: patterns/hidden-404.php:31
+msgid "Search the site…"
+msgstr "Pesquisar no site…"
+
+#: patterns/hidden-404.php:38 patterns/hidden-search-results.php:57
+msgid "Back to home"
+msgstr "Voltar ao início"
+
+#: patterns/hidden-blog-header.php:21
+msgid "Writing"
+msgstr "Textos"
+
+#: patterns/hidden-blog-header.php:26 patterns/hidden-front-page.php:28
+msgid "Journal"
+msgstr "Diário"
+
+#: patterns/hidden-footer.php:31
+msgid "Navigation"
+msgstr "Navegação"
+
+#: patterns/hidden-footer.php:42
+msgid "Search articles…"
+msgstr "Pesquisar artigos…"
+
+#. translators: 1: current year, 2: site name.
+#: patterns/hidden-footer.php:55
+#, php-format
+msgid "© %1$s %2$s. All rights reserved."
+msgstr "© %1$s %2$s. Todos os direitos reservados."
+
+#. translators: %s: theme name link.
+#: patterns/hidden-footer.php:68
+#, php-format
+msgid "Built with %s"
+msgstr "Feito com %s"
+
+#: patterns/hidden-header.php:37
+msgid "Get in touch"
+msgstr "Entre em contato"
+
+#: patterns/hidden-portfolio-loop.php:33
+msgid "← Newer Projects"
+msgstr "← Projetos mais recentes"
+
+#: patterns/hidden-portfolio-loop.php:35
+msgid "Older Projects →"
+msgstr "Projetos mais antigos →"
+
+#: patterns/hidden-portfolio-loop.php:42
+msgid "No portfolio projects published yet."
+msgstr "Nenhum projeto de portfólio publicado ainda."
+
+#: patterns/hidden-portfolio-loop.php:45
+msgid "Publish your first project to populate this showcase grid automatically."
+msgstr "Publique seu primeiro projeto para preencher automaticamente esta grade de vitrine."
+
+#: patterns/hidden-post-loop.php:31
+msgid "Read article →"
+msgstr "Ler artigo →"
+
+#: patterns/hidden-post-loop.php:37
+msgid "← Newer"
+msgstr "← Mais recentes"
+
+#: patterns/hidden-post-loop.php:39
+msgid "Older →"
+msgstr "Mais antigos →"
+
+#: patterns/hidden-post-loop.php:46
+msgid "Nothing published here yet."
+msgstr "Nada publicado aqui ainda."
+
+#: patterns/hidden-post-loop.php:49
+msgid "Check back soon or try searching for another topic."
+msgstr "Volte em breve ou tente pesquisar outro assunto."
+
+#: patterns/hidden-post-navigation.php:17 patterns/hidden-search-results.php:40
+msgid "← Previous"
+msgstr "← Anterior"
+
+#: patterns/hidden-post-navigation.php:18 patterns/hidden-search-results.php:42
+msgid "Next →"
+msgstr "Próximo →"
+
+#: patterns/hidden-search-results.php:17
+msgid "Search posts and pages…"
+msgstr "Pesquisar posts e páginas…"
+
+#: patterns/hidden-search-results.php:34
+msgid "Read more →"
+msgstr "Ler mais →"
+
+#: patterns/hidden-search-results.php:49
+msgid "No results found."
+msgstr "Nenhum resultado encontrado."
+
+#: patterns/hidden-search-results.php:52
+msgid "Try a different keyword or return to the homepage to browse recent writing."
+msgstr "Tente uma palavra-chave diferente ou volte à página inicial para explorar os textos recentes."
+
+#: patterns/portfolio-case-study.php:24
+#: patterns/portfolio-video-case-study.php:46
+msgid "Client"
+msgstr "Cliente"
+
+#: patterns/portfolio-case-study.php:27
+msgid "Northwind Labs"
+msgstr "Northwind Labs"
+
+#: patterns/portfolio-case-study.php:35
+#: patterns/portfolio-video-case-study.php:57
+msgid "Role"
+msgstr "Função"
+
+#: patterns/portfolio-case-study.php:38
+msgid "Lead Product & Systems"
+msgstr "Liderança de Produto e Sistemas"
+
+#: patterns/portfolio-case-study.php:46
+msgid "Timeline"
+msgstr "Cronograma"
+
+#: patterns/portfolio-case-study.php:49
+msgid "Q1 – Q2 2026"
+msgstr "1º – 2º tri 2026"
+
+#: patterns/portfolio-case-study.php:57
+msgid "Deliverables"
+msgstr "Entregáveis"
+
+#: patterns/portfolio-case-study.php:60
+msgid "Tokens · UI · Docs"
+msgstr "Tokens · UI · Documentação"
+
+#: patterns/portfolio-case-study.php:74
+msgid "01 · Context & Problem"
+msgstr "01 · Contexto e problema"
+
+#: patterns/portfolio-case-study.php:77
+msgid "Unifying three fragmented product surfaces."
+msgstr "Unificando três superfícies fragmentadas do produto."
+
+#: patterns/portfolio-case-study.php:80
+msgid "Marketing pages, telemetry dashboards, and developer documentation had drifted into separate stylesheets, slowing releases and creating inconsistent reading hierarchy across devices."
+msgstr "Páginas de marketing, painéis de telemetria e documentação para desenvolvedores haviam se separado em folhas de estilo distintas, atrasando lançamentos e criando uma hierarquia de leitura inconsistente entre dispositivos."
+
+#: patterns/portfolio-case-study.php:88
+msgid "02 · Approach"
+msgstr "02 · Abordagem"
+
+#: patterns/portfolio-case-study.php:91
+msgid "One restrained token system, zero lock-in."
+msgstr "Um sistema de tokens enxuto, sem aprisionamento."
+
+#: patterns/portfolio-case-study.php:94
+msgid "We audited every typography role and surface contrast ratio, consolidated into a single semantic palette, and shipped reusable editorial patterns built strictly on native primitives."
+msgstr "Auditamos cada função tipográfica e taxa de contraste de superfície, consolidamos tudo em uma única paleta semântica e entregamos padrões editoriais reutilizáveis construídos estritamente sobre primitivas nativas."
+
+#: patterns/portfolio-case-study.php:104
+msgid "Replace with wide project visual or gallery"
+msgstr "Substitua por uma imagem ampla ou galeria do projeto"
+
+#: patterns/portfolio-case-study.php:112
+msgid "03 · Outcomes"
+msgstr "03 · Resultados"
+
+#: patterns/portfolio-case-study.php:119
+msgid "−62%"
+msgstr "−62%"
+
+#: patterns/portfolio-case-study.php:122
+msgid "CSS payload reduction after token consolidation"
+msgstr "Redução no tamanho do CSS após a consolidação dos tokens"
+
+#: patterns/portfolio-case-study.php:130 patterns/stats-grid.php:24
+msgid "100"
+msgstr "100"
+
+#: patterns/portfolio-case-study.php:133
+msgid "Lighthouse Performance & Accessibility score"
+msgstr "Pontuação de Desempenho e Acessibilidade no Lighthouse"
+
+#: patterns/portfolio-case-study.php:141
+msgid "3×"
+msgstr "3×"
+
+#: patterns/portfolio-case-study.php:144
+msgid "Faster page authoring using core block patterns"
+msgstr "Criação de páginas mais rápida usando padrões de blocos nativos"
+
+#: patterns/portfolio-gallery-masonry.php:24
+msgid "Visual Gallery"
+msgstr "Galeria visual"
+
+#: patterns/portfolio-gallery-masonry.php:27
+msgid "Editorial work & studies."
+msgstr "Trabalhos editoriais e estudos."
+
+#: patterns/portfolio-gallery-masonry.php:35
+msgid "Explore archive"
+msgstr "Explorar arquivo"
+
+#: patterns/portfolio-gallery-masonry.php:51
+msgid "16:10 Feature Frame"
+msgstr "Quadro de destaque 16:10"
+
+#: patterns/portfolio-gallery-masonry.php:58
+msgid "Kestrel Architectural Pavilion"
+msgstr "Pavilhão Arquitetônico Kestrel"
+
+#: patterns/portfolio-gallery-masonry.php:61
+msgid "01 · Architecture · 2026"
+msgstr "01 · Arquitetura · 2026"
+
+#: patterns/portfolio-gallery-masonry.php:77
+msgid "4:5 Portrait Frame"
+msgstr "Quadro retrato 4:5"
+
+#: patterns/portfolio-gallery-masonry.php:84
+msgid "Atelier Solis Print Series"
+msgstr "Série Impressa Atelier Solis"
+
+#: patterns/portfolio-gallery-masonry.php:87
+msgid "02 · Editorial · 2026"
+msgstr "02 · Editorial · 2026"
+
+#: patterns/portfolio-gallery-masonry.php:107
+#: patterns/portfolio-gallery-masonry.php:133
+#: patterns/portfolio-gallery-masonry.php:159
+msgid "4:3 Gallery Frame"
+msgstr "Quadro de galeria 4:3"
+
+#: patterns/portfolio-gallery-masonry.php:114
+msgid "Vespera Brand System"
+msgstr "Sistema de Marca Vespera"
+
+#: patterns/portfolio-gallery-masonry.php:117
+msgid "03 · Identity"
+msgstr "03 · Identidade"
+
+#: patterns/portfolio-gallery-masonry.php:140
+msgid "Meridian Audio Interface"
+msgstr "Interface de Áudio Meridian"
+
+#: patterns/portfolio-gallery-masonry.php:143
+msgid "04 · Product UI"
+msgstr "04 · UI de Produto"
+
+#: patterns/portfolio-gallery-masonry.php:166
+msgid "Nordic Ceramic Archive"
+msgstr "Arquivo de Cerâmica Nórdica"
+
+#: patterns/portfolio-gallery-masonry.php:169
+msgid "05 · Photography"
+msgstr "05 · Fotografia"
+
+#: patterns/portfolio-gallery-strip.php:24
+msgid "Visual Showcase"
+msgstr "Vitrine visual"
+
+#: patterns/portfolio-gallery-strip.php:27
+msgid "Selected frames & artifacts."
+msgstr "Quadros e artefatos selecionados."
+
+#: patterns/portfolio-gallery-strip.php:33
+msgid "04 Featured Plates · 2025–2026"
+msgstr "04 Pranchas em destaque · 2025–2026"
+
+#: patterns/portfolio-gallery-strip.php:47
+msgid "Plate 01 · 4:5"
+msgstr "Prancha 01 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:54
+msgid "Forma Type Specimen"
+msgstr "Espécime Tipográfico Forma"
+
+#: patterns/portfolio-gallery-strip.php:57 patterns/spec-strip.php:35
+msgid "Typography"
+msgstr "Tipografia"
+
+#: patterns/portfolio-gallery-strip.php:73
+msgid "Plate 02 · 4:5"
+msgstr "Prancha 02 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:80
+msgid "Kuro Hardware Packaging"
+msgstr "Embalagem de Hardware Kuro"
+
+#: patterns/portfolio-gallery-strip.php:83
+msgid "Industrial"
+msgstr "Industrial"
+
+#: patterns/portfolio-gallery-strip.php:99
+msgid "Plate 03 · 4:5"
+msgstr "Prancha 03 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:106
+msgid "Lumen Exhibition Catalog"
+msgstr "Catálogo da Exposição Lumen"
+
+#: patterns/portfolio-gallery-strip.php:109
+msgid "Print"
+msgstr "Impresso"
+
+#: patterns/portfolio-gallery-strip.php:125
+msgid "Plate 04 · 4:5"
+msgstr "Prancha 04 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:132
+msgid "Sora Spatial Interface"
+msgstr "Interface Espacial Sora"
+
+#: patterns/portfolio-gallery-strip.php:135
+msgid "Digital"
+msgstr "Digital"
+
+#: patterns/portfolio-grid.php:24
+msgid "Selected Work"
+msgstr "Trabalhos selecionados"
+
+#: patterns/portfolio-grid.php:27
+msgid "Recent projects & systems."
+msgstr "Projetos e sistemas recentes."
+
+#: patterns/portfolio-grid.php:35
+msgid "View all work"
+msgstr "Ver todos os trabalhos"
+
+#: patterns/portfolio-grid.php:51 patterns/portfolio-grid.php:83
+msgid "16:10 Project Preview"
+msgstr "Prévia do projeto 16:10"
+
+#: patterns/portfolio-grid.php:58
+msgid "Product Design · Systems"
+msgstr "Design de Produto · Sistemas"
+
+#: patterns/portfolio-grid.php:61 patterns/portfolio-grid.php:93
+#: patterns/portfolio-list.php:37 patterns/portfolio-list.php:73
+#: patterns/portfolio-video-case-study.php:82
+msgid "2026"
+msgstr "2026"
+
+#: patterns/portfolio-grid.php:66 patterns/portfolio-list.php:45
+msgid "Northwind Analytics Platform"
+msgstr "Plataforma Northwind Analytics"
+
+#: patterns/portfolio-grid.php:69
+msgid "Unified design tokens and documentation architecture across web, marketing, and telemetry dashboards."
+msgstr "Tokens de design unificados e arquitetura de documentação para web, marketing e painéis de telemetria."
+
+#: patterns/portfolio-grid.php:90
+msgid "Editorial · WordPress"
+msgstr "Editorial · WordPress"
+
+#: patterns/portfolio-grid.php:98 patterns/portfolio-list.php:81
+msgid "Monograph Publishing House"
+msgstr "Editora Monograph"
+
+#: patterns/portfolio-grid.php:101
+msgid "A distraction-free long-form journal with chronological archives, Focus Mode, and zero third-party scripts."
+msgstr "Um periódico de leitura longa sem distrações, com arquivos cronológicos, Modo de foco e zero scripts de terceiros."
+
+#: patterns/portfolio-image-series.php:24
+msgid "Series"
+msgstr "Série"
+
+#: patterns/portfolio-image-series.php:27
+msgid "Northern Light Studies"
+msgstr "Estudos de Luz do Norte"
+
+#: patterns/portfolio-image-series.php:35
+msgid "Location"
+msgstr "Localização"
+
+#: patterns/portfolio-image-series.php:38
+msgid "Reykjavik & Vik"
+msgstr "Reykjavik e Vik"
+
+#: patterns/portfolio-image-series.php:46
+msgid "Format"
+msgstr "Formato"
+
+#: patterns/portfolio-image-series.php:49
+msgid "Medium Format · 50mm"
+msgstr "Médio formato · 50mm"
+
+#: patterns/portfolio-image-series.php:57
+msgid "Sequence"
+msgstr "Sequência"
+
+#: patterns/portfolio-image-series.php:60
+msgid "07 Plates · 2026"
+msgstr "07 Pranchas · 2026"
+
+#: patterns/portfolio-image-series.php:72
+msgid "01 · Sequence Notes"
+msgstr "01 · Notas da sequência"
+
+#: patterns/portfolio-image-series.php:75
+msgid "Photographed over four winter mornings along the southern basalt coast. Each plate is sequenced from first light to overcast noon to preserve the tonal shift between sea mist, volcanic stone, and wet timber. Replace any frame below with a native Image block and enable Expand on click for built-in lightbox viewing."
+msgstr "Fotografado ao longo de quatro manhãs de inverno na costa sul de basalto. Cada prancha é sequenciada das primeiras luzes ao meio-dia nublado para preservar a transição tonal entre névoa marinha, pedra vulcânica e madeira molhada. Substitua qualquer quadro abaixo por um bloco nativo de Imagem e ative Expandir ao clicar para visualização em lightbox integrada."
+
+#: patterns/portfolio-image-series.php:85
+msgid "Plate 01 · 16:10 Lead Image (Enable Lightbox)"
+msgstr "Prancha 01 · Imagem principal 16:10 (Ativar Lightbox)"
+
+#: patterns/portfolio-image-series.php:92
+msgid "01 / 07 · Basalt Sea Stack, First Light"
+msgstr "01 / 07 · Rochas de Basalto, Primeira Luz"
+
+#: patterns/portfolio-image-series.php:95
+msgid "50mm · f/4 · 1/125s · ISO 200"
+msgstr "50mm · f/4 · 1/125s · ISO 200"
+
+#: patterns/portfolio-image-series.php:111
+msgid "Plate 02 · 4:5 Diptych Left"
+msgstr "Prancha 02 · Díptico 4:5 Esquerda"
+
+#: patterns/portfolio-image-series.php:118
+msgid "02 / 07 · Harbor Wall Study"
+msgstr "02 / 07 · Estudo do Muro do Porto"
+
+#: patterns/portfolio-image-series.php:121
+msgid "50mm · f/2.8"
+msgstr "50mm · f/2.8"
+
+#: patterns/portfolio-image-series.php:137
+msgid "Plate 03 · 4:5 Diptych Right"
+msgstr "Prancha 03 · Díptico 4:5 Direita"
+
+#: patterns/portfolio-image-series.php:144
+msgid "03 / 07 · Driftwood & Salt Frost"
+msgstr "03 / 07 · Madeira à Deriva e Geada Salina"
+
+#: patterns/portfolio-image-series.php:147
+msgid "80mm · f/4"
+msgstr "80mm · f/4"
+
+#: patterns/portfolio-image-series.php:163
+msgid "02 · Contact Filmstrip"
+msgstr "02 · Folha de contato"
+
+#: patterns/portfolio-image-series.php:166
+msgid "Frames 04–07 · Chronological Progression"
+msgstr "Quadros 04–07 · Progressão cronológica"
+
+#: patterns/portfolio-image-series.php:180
+msgid "Frame 04 · 4:3"
+msgstr "Quadro 04 · 4:3"
+
+#: patterns/portfolio-image-series.php:185
+msgid "04 · Tide Line"
+msgstr "04 · Linha da Maré"
+
+#: patterns/portfolio-image-series.php:199
+msgid "Frame 05 · 4:3"
+msgstr "Quadro 05 · 4:3"
+
+#: patterns/portfolio-image-series.php:204
+msgid "05 · Fog Bank"
+msgstr "05 · Banco de Névoa"
+
+#: patterns/portfolio-image-series.php:218
+msgid "Frame 06 · 4:3"
+msgstr "Quadro 06 · 4:3"
+
+#: patterns/portfolio-image-series.php:223
+msgid "06 · Boat Shed"
+msgstr "06 · Galpão de Barcos"
+
+#: patterns/portfolio-image-series.php:237
+msgid "Frame 07 · 4:3"
+msgstr "Quadro 07 · 4:3"
+
+#: patterns/portfolio-image-series.php:242
+msgid "07 · Horizon Break"
+msgstr "07 · Quebra do Horizonte"
+
+#: patterns/portfolio-image-series.php:256
+msgid "Photography & Sequencing · Archival Pigment Prints Available"
+msgstr "Fotografia e Sequenciamento · Impressões em Pigmento Mineral Disponíveis"
+
+#: patterns/portfolio-image-series.php:259
+msgid "Edition of 15 · Signed & Numbered"
+msgstr "Edição de 15 · Assinada e Numerada"
+
+#: patterns/portfolio-list.php:22
+msgid "Work Index"
+msgstr "Índice de trabalhos"
+
+#: patterns/portfolio-list.php:25
+msgid "Complete project archive."
+msgstr "Arquivo completo de projetos."
+
+#: patterns/portfolio-list.php:53
+msgid "Design Systems · Product UI"
+msgstr "Sistemas de Design · UI de Produto"
+
+#: patterns/portfolio-list.php:61 patterns/portfolio-list.php:97
+#: patterns/portfolio-list.php:133
+msgid "View →"
+msgstr "Ver →"
+
+#: patterns/portfolio-list.php:89
+msgid "Editorial · WordPress Architecture"
+msgstr "Editorial · Arquitetura WordPress"
+
+#: patterns/portfolio-list.php:109
+msgid "2025"
+msgstr "2025"
+
+#: patterns/portfolio-list.php:117
+msgid "Helios Telemetry CLI"
+msgstr "Helios Telemetry CLI"
+
+#: patterns/portfolio-list.php:125
+msgid "Developer Tools · Brand Identity"
+msgstr "Ferramentas para Desenvolvedores · Identidade Visual"
+
+#: patterns/portfolio-motion-reel.php:24
+msgid "Motion & Film"
+msgstr "Motion e Filme"
+
+#: patterns/portfolio-motion-reel.php:27
+msgid "Showreel & motion studies."
+msgstr "Showreel e estudos de movimento."
+
+#: patterns/portfolio-motion-reel.php:33
+msgid "03 Selected Reels · 2025–2026"
+msgstr "03 Reels selecionados · 2025–2026"
+
+#: patterns/portfolio-motion-reel.php:43
+msgid "21:9 Featured Showreel · Replace with core/video or core/embed"
+msgstr "Showreel em destaque 21:9 · Substitua por core/video ou core/embed"
+
+#: patterns/portfolio-motion-reel.php:50
+msgid "Studio Showreel 2026"
+msgstr "Showreel do Estúdio 2026"
+
+#: patterns/portfolio-motion-reel.php:53
+msgid "01 · Showreel · 01:45 · 4K"
+msgstr "01 · Showreel · 01:45 · 4K"
+
+#: patterns/portfolio-motion-reel.php:69 patterns/portfolio-motion-reel.php:95
+msgid "16:9 Clip · core/video or core/embed"
+msgstr "Clipe 16:9 · core/video ou core/embed"
+
+#: patterns/portfolio-motion-reel.php:76
+msgid "Kestrel Spatial Interface Demo"
+msgstr "Demonstração da Interface Espacial Kestrel"
+
+#: patterns/portfolio-motion-reel.php:79
+msgid "02 · Product Film · 00:54"
+msgstr "02 · Filme de Produto · 00:54"
+
+#: patterns/portfolio-motion-reel.php:102
+msgid "Forma Type Kinetic Identity"
+msgstr "Identidade Cinética Forma Type"
+
+#: patterns/portfolio-motion-reel.php:105
+msgid "03 · Brand Motion · 01:12"
+msgstr "03 · Motion de Marca · 01:12"
+
+#: patterns/portfolio-query-grid.php:27
+msgid "Portfolio"
+msgstr "Portfólio"
+
+#: patterns/portfolio-query-grid.php:30
+msgid "Selected projects."
+msgstr "Projetos selecionados."
+
+#: patterns/portfolio-query-grid.php:38
+msgid "All projects"
+msgstr "Todos os projetos"
+
+#: patterns/portfolio-query-grid.php:64
+msgid "No projects found yet. Adjust the Query Loop post type or publish a project to display items here."
+msgstr "Nenhum projeto encontrado ainda. Ajuste o tipo de post do Loop de consulta ou publique um projeto para exibir itens aqui."
+
+#: patterns/portfolio-video-case-study.php:22
+msgid "16:9 Video Stage · Replace with core/video or core/embed"
+msgstr "Palco de vídeo 16:9 · Substitua por core/video ou core/embed"
+
+#: patterns/portfolio-video-case-study.php:29
+msgid "01 · Main Film — Launch Cut"
+msgstr "01 · Filme Principal — Corte de Lançamento"
+
+#: patterns/portfolio-video-case-study.php:32
+msgid "02:18 · 4K 24fps · Stereo"
+msgstr "02:18 · 4K 24fps · Estéreo"
+
+#: patterns/portfolio-video-case-study.php:49
+msgid "Aether Acoustics"
+msgstr "Aether Acoustics"
+
+#: patterns/portfolio-video-case-study.php:60
+msgid "Direction & Motion"
+msgstr "Direção e Motion"
+
+#: patterns/portfolio-video-case-study.php:68
+msgid "Delivery"
+msgstr "Entrega"
+
+#: patterns/portfolio-video-case-study.php:71
+msgid "16:9 Master · 9:16 Cuts"
+msgstr "Master 16:9 · Cortes 9:16"
+
+#: patterns/portfolio-video-case-study.php:79
+msgid "Year"
+msgstr "Ano"
+
+#: patterns/portfolio-video-case-study.php:96
+msgid "01 · Concept & Pacing"
+msgstr "01 · Conceito e ritmo"
+
+#: patterns/portfolio-video-case-study.php:99
+msgid "Translating acoustic precision into kinetic stillness."
+msgstr "Traduzindo precisão acústica em quietude cinética."
+
+#: patterns/portfolio-video-case-study.php:102
+msgid "Rather than rapid commercial cuts, the launch film holds long macro frames on anodized aluminum surfaces and lets typography move only on the beat of the custom sound design."
+msgstr "Em vez de cortes comerciais rápidos, o filme de lançamento sustenta longos quadros macro em superfícies de alumínio anodizado e deixa a tipografia se mover apenas no compasso do sound design sob medida."
+
+#: patterns/portfolio-video-case-study.php:110
+msgid "02 · Motion System"
+msgstr "02 · Sistema de movimento"
+
+#: patterns/portfolio-video-case-study.php:113
+msgid "Built for 4K cinema and silent web loops alike."
+msgstr "Feito tanto para cinema 4K quanto para loops silenciosos na web."
+
+#: patterns/portfolio-video-case-study.php:116
+msgid "Every transition follows a shared easing curve and grid alignment so individual scenes can be exported as lightweight MP4 product loops without losing visual continuity."
+msgstr "Cada transição segue uma curva de aceleração e um alinhamento de grade compartilhados, permitindo exportar cenas individuais como loops MP4 leves sem perder a continuidade visual."
+
+#: patterns/portfolio-video-case-study.php:128
+msgid "03 · Selected Stills & Timecodes"
+msgstr "03 · Quadros selecionados e timecodes"
+
+#: patterns/portfolio-video-case-study.php:131
+msgid "03 Keyframes · 16:9"
+msgstr "03 Quadros-chave · 16:9"
+
+#: patterns/portfolio-video-case-study.php:145
+msgid "Still 01 · 16:9"
+msgstr "Quadro 01 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:150
+msgid "00:14 · Opening Title Sequence"
+msgstr "00:14 · Sequência de Títulos de Abertura"
+
+#: patterns/portfolio-video-case-study.php:164
+msgid "Still 02 · 16:9"
+msgstr "Quadro 02 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:169
+msgid "00:52 · Kinetic Type Grid"
+msgstr "00:52 · Grade Tipográfica Cinética"
+
+#: patterns/portfolio-video-case-study.php:183
+msgid "Still 03 · 16:9"
+msgstr "Quadro 03 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:188
+msgid "01:46 · Closing Lockup"
+msgstr "01:46 · Assinatura de Encerramento"
+
+#: patterns/pricing.php:22
+msgid "Pricing"
+msgstr "Preços"
+
+#: patterns/pricing.php:25
+msgid "Simple, transparent plans."
+msgstr "Planos simples e transparentes."
+
+#: patterns/pricing.php:41
+msgid "Starter"
+msgstr "Inicial"
+
+#: patterns/pricing.php:44
+msgid "$0"
+msgstr "R$ 0"
+
+#: patterns/pricing.php:47
+msgid "For personal blogs, journals, and open-source documentation."
+msgstr "Para blogs pessoais, diários e documentação de código aberto."
+
+#: patterns/pricing.php:55
+msgid "All 10 core templates & 15 patterns"
+msgstr "Todos os 10 modelos principais e 15 padrões"
+
+#: patterns/pricing.php:58
+msgid "Built-in light & dark switcher"
+msgstr "Seletor claro e escuro integrado"
+
+#: patterns/pricing.php:61
+msgid "Self-hosted Geist & DM Sans fonts"
+msgstr "Fontes Geist e DM Sans auto-hospedadas"
+
+#: patterns/pricing.php:69
+msgid "Choose Starter"
+msgstr "Escolher Inicial"
+
+#: patterns/pricing.php:87
+msgid "Studio"
+msgstr "Estúdio"
+
+#: patterns/pricing.php:90
+msgid "Most Popular"
+msgstr "Mais popular"
+
+#: patterns/pricing.php:95
+msgid "$49"
+msgstr "R$ 49"
+
+#: patterns/pricing.php:98
+msgid "For growing SaaS teams and independent product studios."
+msgstr "Para equipes SaaS em crescimento e estúdios independentes de produto."
+
+#: patterns/pricing.php:106
+msgid "Everything in Starter"
+msgstr "Tudo do plano Inicial"
+
+#: patterns/pricing.php:109
+msgid "Curated Global Style Variations"
+msgstr "Variações de estilo global selecionadas"
+
+#: patterns/pricing.php:112
+msgid "Priority setup & migration guidance"
+msgstr "Orientação prioritária de configuração e migração"
+
+#: patterns/pricing.php:120
+msgid "Choose Studio"
+msgstr "Escolher Estúdio"
+
+#: patterns/pricing.php:136
+msgid "Enterprise"
+msgstr "Empresarial"
+
+#: patterns/pricing.php:139
+msgid "Custom"
+msgstr "Personalizado"
+
+#: patterns/pricing.php:142
+msgid "For multi-brand publishing networks and bespoke design systems."
+msgstr "Para redes editoriais multimarcas e sistemas de design sob medida."
+
+#: patterns/pricing.php:150
+msgid "Unlimited multisite deployments"
+msgstr "Implantações multisite ilimitadas"
+
+#: patterns/pricing.php:153
+msgid "Custom pattern library workshops"
+msgstr "Workshops de biblioteca de padrões sob medida"
+
+#: patterns/pricing.php:156
+msgid "Dedicated performance & WCAG audits"
+msgstr "Auditorias dedicadas de desempenho e WCAG"
+
+#: patterns/pricing.php:164
+msgid "Contact sales"
+msgstr "Falar com vendas"
+
+#: patterns/principles-dark.php:24
+msgid "Design Principles"
+msgstr "Princípios de design"
+
+#: patterns/principles-dark.php:27
+msgid "Three rules that do all the work."
+msgstr "Três regras que fazem todo o trabalho."
+
+#: patterns/principles-dark.php:35
+msgid "A clean theme is small on purpose. Three principles, applied honestly, are enough to lift any WordPress site above the template baseline."
+msgstr "Um tema limpo é pequeno de propósito. Três princípios, aplicados com honestidade, bastam para elevar qualquer site WordPress acima do padrão comum."
+
+#: patterns/principles-dark.php:51
+msgid "01"
+msgstr "01"
+
+#: patterns/principles-dark.php:54 patterns/principles-dark.php:84
+#: patterns/principles-dark.php:114
+msgid "Principle"
+msgstr "Princípio"
+
+#: patterns/principles-dark.php:62
+msgid "Whitespace is structure"
+msgstr "Espaço em branco é estrutura"
+
+#: patterns/principles-dark.php:65
+msgid "Empty space groups, separates, and breathes. Let generous rhythm replace heavy borders, shadows, and decorative boxes."
+msgstr "O espaço vazio agrupa, separa e dá respiro. Deixe que um ritmo generoso substitua bordas pesadas, sombras e caixas decorativas."
+
+#: patterns/principles-dark.php:81
+msgid "02"
+msgstr "02"
+
+#: patterns/principles-dark.php:92
+msgid "Type does the heavy lifting"
+msgstr "A tipografia faz o trabalho pesado"
+
+#: patterns/principles-dark.php:95
+msgid "Crisp scale contrast between Geist headings, DM Sans prose, and Geist Mono labels lets reading order carry the interface."
+msgstr "O contraste nítido de escala entre títulos em Geist, texto em DM Sans e rótulos em Geist Mono permite que a ordem de leitura conduza a interface."
+
+#: patterns/principles-dark.php:111
+msgid "03"
+msgstr "03"
+
+#: patterns/principles-dark.php:122
+msgid "Content stays portable"
+msgstr "O conteúdo permanece portável"
+
+#: patterns/principles-dark.php:125
+msgid "Pure WordPress core blocks guarantee your pages remain clean, fast, and intact across every future update."
+msgstr "Blocos nativos puros do WordPress garantem que suas páginas permaneçam limpas, rápidas e intactas em cada atualização futura."
+
+#: patterns/pull-quote.php:20
+msgid "Elena Kovacs · Principal Designer at Northwind"
+msgstr "Elena Kovacs · Designer Principal na Northwind"
+
+#: patterns/pull-quote.php:20
+msgid "Good typography is invisible until you remove the noise around it — then the writing carries the entire page."
+msgstr "A boa tipografia é invisível até você remover o ruído ao redor — então o texto sustenta a página inteira."
+
+#: patterns/spec-strip.php:24
+msgid "Architecture"
+msgstr "Arquitetura"
+
+#: patterns/spec-strip.php:27
+msgid "theme.json v3"
+msgstr "theme.json v3"
+
+#: patterns/spec-strip.php:38
+msgid "Geist & DM Sans"
+msgstr "Geist e DM Sans"
+
+#: patterns/spec-strip.php:46
+msgid "Color Modes"
+msgstr "Modos de cor"
+
+#: patterns/spec-strip.php:49
+msgid "Light & Dark Native"
+msgstr "Claro e escuro nativos"
+
+#: patterns/spec-strip.php:57
+msgid "Dependencies"
+msgstr "Dependências"
+
+#: patterns/spec-strip.php:60
+msgid "Zero Frameworks"
+msgstr "Zero frameworks"
+
+#: patterns/stats-grid.php:27
+msgid "Lighthouse performance"
+msgstr "Desempenho no Lighthouse"
+
+#: patterns/stats-grid.php:30
+msgid "Self-hosted variable fonts and conditional vanilla scripts keep payloads thin."
+msgstr "Fontes variáveis auto-hospedadas e scripts puros condicionais mantêm o carregamento leve."
+
+#: patterns/stats-grid.php:38
+msgid "0"
+msgstr "0"
+
+#: patterns/stats-grid.php:41
+msgid "third-party trackers"
+msgstr "rastreadores de terceiros"
+
+#: patterns/stats-grid.php:44
+msgid "No external font CDNs, no icon fonts, and no external JavaScript frameworks."
+msgstr "Sem CDNs externos de fontes, sem fontes de ícones e sem frameworks JavaScript externos."
+
+#: patterns/stats-grid.php:52
+msgid "15+"
+msgstr "15+"
+
+#: patterns/stats-grid.php:55
+msgid "core block patterns"
+msgstr "padrões de blocos nativos"
+
+#: patterns/stats-grid.php:58
+msgid "Every layout is built exclusively from native WordPress blocks with zero lock-in."
+msgstr "Cada layout é construído exclusivamente com blocos nativos do WordPress, sem nenhum aprisionamento."
+
+#: patterns/testimonials.php:22
+msgid "Testimonials"
+msgstr "Depoimentos"
+
+#: patterns/testimonials.php:25
+msgid "Trusted by studios and writers."
+msgstr "Aprovado por estúdios e escritores."
+
+#: patterns/testimonials.php:37
+msgid "“We migrated our entire product site off a heavy page builder in an afternoon. Lighthouse jumped to 100 and our editorial team loves the Site Editor.”"
+msgstr "“Migramos todo o site do nosso produto de um construtor de páginas pesado em uma única tarde. O Lighthouse saltou para 100 e nossa equipe editorial adora o Editor do site.”"
+
+#: patterns/testimonials.php:42
+msgid "Marek Nowak"
+msgstr "Marek Nowak"
+
+#: patterns/testimonials.php:45
+msgid "CTO · Relay Systems"
+msgstr "CTO · Relay Systems"
+
+#: patterns/testimonials.php:59
+msgid "“Finally a WordPress theme that treats long-form reading and SaaS landing pages with the same level of typographic restraint.”"
+msgstr "“Finalmente um tema WordPress que trata a leitura longa e as páginas de destino SaaS com o mesmo nível de rigor tipográfico.”"
+
+#: patterns/testimonials.php:64
+msgid "Hannah Lindqvist"
+msgstr "Hannah Lindqvist"
+
+#: patterns/testimonials.php:67
+msgid "Independent Writer"
+msgstr "Escritora independente"
+
+#: patterns/testimonials.php:81
+msgid "“The dark mode is cohesive, the yearly archive is effortless, and pairing it with Vibetiles made client approvals ten times faster.”"
+msgstr "“O modo escuro é coeso, o arquivo anual funciona sem esforço e combiná-lo com o Vibetiles tornou as aprovações dos clientes dez vezes mais rápidas.”"
+
+#: patterns/testimonials.php:86
+msgid "David Chen"
+msgstr "David Chen"
+
+#: patterns/testimonials.php:89
+msgid "Founder · Studio Kestrel"
+msgstr "Fundador · Studio Kestrel"
+
+#: patterns/yearly-archive.php:22
+msgid "Index"
+msgstr "Índice"
+
+#: patterns/yearly-archive.php:25
+msgid "All writing by year."
+msgstr "Todos os textos por ano."

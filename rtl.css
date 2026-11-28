@@ -1,0 +1,92 @@
+/*
+ * FoA Cleaner — Right-to-Left (RTL) Stylesheet
+ *
+ * Most directional layout rules across style.css, editor-style.css, and
+ * assets/css/*.css use CSS Logical Properties (inset-inline-*, margin-inline-*,
+ * padding-inline-*, border-inline-*, text-align: start) and mirror automatically.
+ *
+ * This file handles the remaining physical properties emitted by theme.json,
+ * directional transforms, icon arrows, code blocks, and cursive RTL script polish.
+ * Selectors are scoped with `html[dir="rtl"]` so they win cleanly regardless of
+ * WordPress `locale_stylesheet()` load order relative to modular stylesheets and
+ * global styles.
+ */
+
+/* 1. core/quote (theme.json emits physical border-left & padding-left) */
+html[dir="rtl"] .wp-block-quote {
+	border-left: none;
+	border-right: 2px solid var(--wp--preset--color--border-strong, var(--foa-border-strong));
+	padding-left: 0;
+	padding-right: var(--wp--preset--spacing--md);
+}
+
+/* 2. Single-post 1px reading progress bar fills right-to-left */
+html[dir="rtl"] .foa-reading-progress__bar {
+	transform-origin: right center;
+}
+
+/* 3. Link post-format external arrow mirrors to top-left */
+html[dir="rtl"] .foa-post-stream .wp-block-post.foa-format-link .wp-block-post-title a::after {
+	content: " ↖";
+}
+
+/* 4. End-aligned navigation & portfolio index cells mirror in RTL */
+html[dir="rtl"] .foa-post-nav .has-text-align-right,
+html[dir="rtl"] .foa-portfolio-index-row .has-text-align-right {
+	text-align: left;
+}
+
+@media (max-width: 781px) {
+	html[dir="rtl"] .foa-portfolio-index-row .has-text-align-right {
+		text-align: start;
+	}
+}
+
+/* 5. Directional scroll-reveal entrance mirroring */
+html[dir="rtl"].foa-js-motion .foa-reveal-left {
+	transform: translateX(22px);
+}
+
+html[dir="rtl"].foa-js-motion .foa-reveal-right {
+	transform: translateX(-22px);
+}
+
+/* 6. Code blocks remain LTR for readability while the Copy button stays RTL */
+html[dir="rtl"] pre.wp-block-code,
+html[dir="rtl"] pre.wp-block-code code,
+html[dir="rtl"] :not(pre) > code {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+html[dir="rtl"] pre.wp-block-code {
+	text-align: left;
+}
+
+html[dir="rtl"] .foa-copy-code-btn {
+	direction: rtl;
+}
+
+/* 7. Avoid positive letter-spacing breaking cursive RTL ligatures (Arabic, Persian, Urdu) */
+html[dir="rtl"] .is-style-overline,
+html[dir="rtl"] .is-style-pill-badge,
+html[dir="rtl"] .foa-toc__title,
+html[dir="rtl"] .foa-post-nav .post-navigation-link__label,
+html[dir="rtl"] .foa-article-content table th,
+html[dir="rtl"] .wp-block-table.is-style-comparison thead th,
+html[dir="rtl"] .wp-block-table.is-style-comparison tbody td:first-child,
+html[dir="rtl"] .foa-principle-tag,
+html[dir="rtl"] :is(.foa-cv, .is-style-cv) h2 {
+	letter-spacing: 0;
+}
+
+/* 8. Prevent negative display tracking from clipping joined RTL glyphs */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .foa-hero-display-title,
+html[dir="rtl"] .foa-cta-title,
+html[dir="rtl"] .foa-cv-header__name,
+html[dir="rtl"] .foa-archive-year-title {
+	letter-spacing: 0;
+}

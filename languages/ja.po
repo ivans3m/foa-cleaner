@@ -1,0 +1,1987 @@
+# Japanese translations for the FoA Cleaner theme.
+# Copyright (C) 2026 Ivan Diuldia
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: FoA Cleaner 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ivans3m/foa-cleaner/issues\n"
+"POT-Creation-Date: 2026-11-28 21:58+0100\n"
+"PO-Revision-Date: 2026-11-28 22:05+0100\n"
+"Last-Translator: Ivan Diuldia <https://ivan.diuldia.com>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: foa-cleaner\n"
+
+#: functions.php:180
+msgid "Switch to dark mode"
+msgstr "ダークモードに切り替え"
+
+#: functions.php:181
+msgid "Switch to light mode"
+msgstr "ライトモードに切り替え"
+
+#: inc/block-styles.php:30
+msgid "FoA Blue"
+msgstr "FoA Blue"
+
+#: inc/block-styles.php:34
+msgid "Ghost"
+msgstr "ゴースト"
+
+#: inc/block-styles.php:38
+msgid "Light (On Dark)"
+msgstr "ライト（ダーク背景用）"
+
+#: inc/block-styles.php:44
+msgid "Overline"
+msgstr "オーバーライン"
+
+#: inc/block-styles.php:48
+msgid "Pill Badge"
+msgstr "ピルバッジ"
+
+#: inc/block-styles.php:52
+msgid "Lead Text"
+msgstr "リード文"
+
+#: inc/block-styles.php:58
+msgid "Clean Card"
+msgstr "クリーンカード"
+
+#: inc/block-styles.php:62
+msgid "Elevated Card"
+msgstr "エレベートカード"
+
+#: inc/block-styles.php:66
+msgid "Dark Band"
+msgstr "ダークバンド"
+
+#: inc/block-styles.php:70
+msgid "Hairline Top"
+msgstr "ヘアライン（上）"
+
+#: inc/block-styles.php:74
+msgid "CV Document"
+msgstr "CVドキュメント"
+
+#: inc/block-styles.php:80
+msgid "Hairline Grid"
+msgstr "ヘアライングリッド"
+
+#: inc/block-styles.php:86
+msgid "Checklist"
+msgstr "チェックリスト"
+
+#: inc/block-styles.php:92
+msgid "Clean Accordion"
+msgstr "クリーンアコーディオン"
+
+#: inc/block-styles.php:98
+msgid "Comparison Table"
+msgstr "比較表"
+
+#: inc/cv-importer.php:117
+msgid "The uploaded Markdown file is empty."
+msgstr "アップロードされたMarkdownファイルが空です。"
+
+#: inc/cv-importer.php:121
+msgid "Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md) file."
+msgstr "バイナリファイルは許可されていません。プレーンテキストのUTF-8 Markdown（.md）ファイルをアップロードしてください。"
+
+#: inc/cv-importer.php:130
+msgid "The uploaded file is not valid UTF-8 text."
+msgstr "アップロードされたファイルは有効なUTF-8テキストではありません。"
+
+#: inc/cv-importer.php:152
+msgid "Malformed YAML frontmatter: found opening \"---\" without a matching closing \"---\" delimiter."
+msgstr "YAMLフロントマターの形式が正しくありません。開始の「---」に対応する終了の「---」区切りが見つかりませんでした。"
+
+#: inc/cv-importer.php:280
+msgid "No CV body content found after the frontmatter. Include at least one Markdown section (e.g. ## Experience)."
+msgstr "フロントマターの後にCV本文が見つかりませんでした。Markdownセクションを1つ以上含めてください（例: ## Experience）。"
+
+#: inc/cv-importer.php:544
+msgid "You do not have permission to upload files."
+msgstr "ファイルをアップロードする権限がありません。"
+
+#: inc/cv-importer.php:572
+msgid "Could not save the Markdown file to the uploads directory."
+msgstr "Markdownファイルをアップロードディレクトリに保存できませんでした。"
+
+#: inc/cv-importer.php:625
+msgid "Curriculum Vitae"
+msgstr "履歴書・職務経歴書"
+
+#: inc/cv-importer.php:669 inc/cv-importer.php:1063 patterns/cv-header.php:38
+msgid "Download PDF"
+msgstr "PDFをダウンロード"
+
+#: inc/cv-importer.php:683 patterns/cv-header.php:44
+msgid "Download CV.md"
+msgstr "CV.mdをダウンロード"
+
+#: inc/cv-importer.php:731
+msgid "You do not have permission to upload PDF files."
+msgstr "PDFファイルをアップロードする権限がありません。"
+
+#: inc/cv-importer.php:735
+msgid "PDF upload failed. Please try again."
+msgstr "PDFのアップロードに失敗しました。もう一度お試しください。"
+
+#: inc/cv-importer.php:740
+msgid "PDF file must be smaller than 10 MB."
+msgstr "PDFファイルは10 MB未満である必要があります。"
+
+#: inc/cv-importer.php:745
+msgid "Invalid PDF upload."
+msgstr "無効なPDFアップロードです。"
+
+#: inc/cv-importer.php:752
+msgid "The uploaded PDF file is not a valid PDF document."
+msgstr "アップロードされたPDFファイルは有効なPDFドキュメントではありません。"
+
+#: inc/cv-importer.php:771
+msgid "Could not store PDF file."
+msgstr "PDFファイルを保存できませんでした。"
+
+#: inc/cv-importer.php:816
+msgid "Edit CV Page"
+msgstr "CVページを編集"
+
+#: inc/cv-importer.php:817
+msgid "Create CV Page"
+msgstr "CVページを作成"
+
+#: inc/cv-importer.php:830
+msgid "Requires Jetpack Markdown"
+msgstr "Jetpack Markdownが必要です"
+
+#: inc/cv-importer.php:833 inc/recommended-plugins.php:314
+msgid "Published"
+msgstr "公開済み"
+
+#: inc/cv-importer.php:835
+msgid "Draft"
+msgstr "下書き"
+
+#: inc/cv-importer.php:840
+msgid "Import a canonical Markdown CV (cv-md/1.1) to generate a print-ready CV page with structured header metadata and a Jetpack Markdown body."
+msgstr "標準Markdown CV（cv-md/1.1）をインポートして、構造化されたヘッダーメタデータとJetpack Markdown本文を備えた印刷対応CVページを生成します。"
+
+#: inc/cv-importer.php:841
+msgid "CV Markdown format reference →"
+msgstr "CV Markdown形式リファレンス →"
+
+#: inc/cv-importer.php:847 inc/cv-importer.php:890
+msgid "Upload CV Markdown"
+msgstr "CV Markdownをアップロード"
+
+#: inc/cv-importer.php:848
+msgid "Activate Jetpack and enable \"Jetpack Markdown (for CV)\" above to unlock CV import."
+msgstr "CVインポートを利用するには、Jetpackを有効化し、上の「Jetpack Markdown（CV用）」をオンにしてください。"
+
+#: inc/cv-importer.php:866 inc/recommended-plugins.php:313
+msgid "Publish"
+msgstr "公開"
+
+#: inc/cv-importer.php:871
+msgid "Preview"
+msgstr "プレビュー"
+
+#: inc/cv-importer.php:871 inc/recommended-plugins.php:315
+msgid "View"
+msgstr "表示"
+
+#: inc/cv-importer.php:876
+msgid "Edit"
+msgstr "編集"
+
+#: inc/cv-importer.php:881 inc/recommended-plugins.php:319
+msgid "Delete"
+msgstr "削除"
+
+#: inc/cv-importer.php:892
+msgid "Creates a Draft page at /cv/ using the CV / Resume template."
+msgstr "CV / 履歴書テンプレートを使用して /cv/ に下書きページを作成します。"
+
+#: inc/cv-importer.php:894
+msgid "You need permission to publish pages to create a CV page."
+msgstr "CVページを作成するには、固定ページを公開する権限が必要です。"
+
+#: inc/cv-importer.php:919
+msgid "Create CV Page from Markdown"
+msgstr "MarkdownからCVページを作成"
+
+#: inc/cv-importer.php:920
+msgid "Close modal"
+msgstr "モーダルを閉じる"
+
+#: inc/cv-importer.php:926
+msgid "Upload a UTF-8 Markdown file following our cv-md/1.1 schema. Frontmatter fields populate the CV Header block; the Markdown body is inserted into a Jetpack Markdown block."
+msgstr "cv-md/1.1スキーマに準拠したUTF-8 Markdownファイルをアップロードしてください。フロントマターのフィールドはCVヘッダーブロックに反映され、Markdown本文はJetpack Markdownブロックに挿入されます。"
+
+#: inc/cv-importer.php:927
+msgid "View format reference →"
+msgstr "形式リファレンスを見る →"
+
+#: inc/cv-importer.php:931
+msgid "CV Markdown File (.md)"
+msgstr "CV Markdownファイル（.md）"
+
+#: inc/cv-importer.php:933
+msgid "UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden automatically on the frontend."
+msgstr "UTF-8プレーンテキストのMarkdown（最大512 KB）。末尾の ## Facts セクションはフロントエンドで自動的に非表示になります。"
+
+#: inc/cv-importer.php:937
+msgid "Companion PDF File (optional)"
+msgstr "添付PDFファイル（任意）"
+
+#: inc/cv-importer.php:939
+msgid "Uploaded to the Media Library and linked to the \"Download PDF\" button in the CV Header, with a subtle \"Download CV.md\" link right beneath it. If left blank, the button becomes \"Download CV.MD\" linking to your uploaded Markdown file."
+msgstr "メディアライブラリにアップロードされ、CVヘッダーの「PDFをダウンロード」ボタンにリンクされます。そのすぐ下に控えめな「CV.mdをダウンロード」リンクが表示されます。空欄の場合、ボタンはアップロードしたMarkdownファイルへリンクする「CV.MDをダウンロード」になります。"
+
+#: inc/cv-importer.php:943
+msgid "Page Slug"
+msgstr "ページスラッグ"
+
+#: inc/cv-importer.php:945
+msgid "Defaults to /cv/. The page is created as a Draft so you can preview it before publishing."
+msgstr "デフォルトは /cv/ です。公開前にプレビューできるよう、ページは下書きとして作成されます。"
+
+#: inc/cv-importer.php:952
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: inc/cv-importer.php:953 inc/recommended-plugins.php:310
+msgid "Create Draft CV Page"
+msgstr "下書きCVページを作成"
+
+#: inc/cv-importer.php:970
+msgid "You do not have permission to create CV pages."
+msgstr "CVページを作成する権限がありません。"
+
+#: inc/cv-importer.php:977
+msgid "Enable Jetpack and Jetpack Markdown (for CV) first."
+msgstr "まずJetpackと「Jetpack Markdown（CV用）」を有効にしてください。"
+
+#: inc/cv-importer.php:984
+msgid "A CV page already exists. Delete it first before uploading a new one."
+msgstr "CVページはすでに存在します。新しくアップロードする前に既存のページを削除してください。"
+
+#: inc/cv-importer.php:994
+msgid "Please select a Markdown (.md) file to upload."
+msgstr "アップロードするMarkdown（.md）ファイルを選択してください。"
+
+#: inc/cv-importer.php:1001
+msgid "File upload failed. Please try again."
+msgstr "ファイルのアップロードに失敗しました。もう一度お試しください。"
+
+#: inc/cv-importer.php:1009
+msgid "Markdown file must be between 1 byte and 512 KB."
+msgstr "Markdownファイルは1バイト以上512 KB以下である必要があります。"
+
+#: inc/cv-importer.php:1018
+msgid "Only .md, .markdown, or .txt files are allowed."
+msgstr ".md、.markdown、または.txtファイルのみアップロードできます。"
+
+#: inc/cv-importer.php:1027
+msgid "Could not read the uploaded Markdown file."
+msgstr "アップロードされたMarkdownファイルを読み込めませんでした。"
+
+#: inc/cv-importer.php:1067
+msgid "Download CV.MD"
+msgstr "CV.MDをダウンロード"
+
+#. translators: %s: candidate name from CV frontmatter
+#: inc/cv-importer.php:1074
+#, php-format
+msgid "%s — CV"
+msgstr "%s — CV"
+
+#: inc/cv-importer.php:1077
+msgid "CV"
+msgstr "CV"
+
+#: inc/cv-importer.php:1129
+msgid "Managed CV page not found."
+msgstr "管理対象のCVページが見つかりませんでした。"
+
+#: inc/cv-importer.php:1136
+msgid "You do not have permission to publish this page."
+msgstr "このページを公開する権限がありません。"
+
+#: inc/cv-importer.php:1181
+msgid "You do not have permission to delete this page."
+msgstr "このページを削除する権限がありません。"
+
+#: inc/cv-importer.php:1189 inc/recommended-plugins.php:320
+msgid "Could not move the CV page to Trash."
+msgstr "CVページをゴミ箱に移動できませんでした。"
+
+#: inc/icons.php:138
+msgid "Switch color mode"
+msgstr "カラーモードを切り替え"
+
+#: inc/options.php:421
+msgid "Appearance & Experience"
+msgstr "外観と体験"
+
+#: inc/options.php:428
+msgid "Default Color Mode"
+msgstr "デフォルトのカラーモード"
+
+#: inc/options.php:437
+msgid "Micro-Animations"
+msgstr "マイクロアニメーション"
+
+#: inc/options.php:446
+msgid "Table of Contents"
+msgstr "目次"
+
+#: inc/options.php:455
+msgid "Optional Integrations"
+msgstr "オプション連携"
+
+#: inc/options.php:462
+msgid "Jetpack Portfolio"
+msgstr "Jetpack ポートフォリオ"
+
+#: inc/options.php:471
+msgid "Jetpack Markdown (for CV)"
+msgstr "Jetpack Markdown（CV用）"
+
+#: inc/options.php:487 inc/options.php:663
+msgid "FoA Cleaner Settings"
+msgstr "FoA Cleaner 設定"
+
+#: inc/options.php:488 patterns/comparison-table.php:37
+msgid "FoA Cleaner"
+msgstr "FoA Cleaner"
+
+#: inc/options.php:502
+msgid "Configure standalone appearance defaults and motion preferences. Typography, colors, and layouts are managed directly in the Site Editor."
+msgstr "単体利用時のデフォルト外観やモーション設定を構成します。タイポグラフィ、色、レイアウトはサイトエディターで直接管理できます。"
+
+#: inc/options.php:513
+msgid "Light (Clean Design default)"
+msgstr "ライト（クリーンデザインのデフォルト）"
+
+#: inc/options.php:514
+msgid "System (follow visitor OS preference)"
+msgstr "システム（訪問者のOS設定に従う）"
+
+#: inc/options.php:515
+msgid "Dark"
+msgstr "ダーク"
+
+#: inc/options.php:530
+msgid "Vibetiles is currently active and manages live light/dark switching on the frontend."
+msgstr "現在Vibetilesが有効になっており、フロントエンドでのライト／ダークのライブ切り替えを管理しています。"
+
+#: inc/options.php:532
+msgid "Applies to first-time visitors before they use the header light/dark switcher."
+msgstr "ヘッダーのライト／ダーク切替を使う前の初回訪問者に適用されます。"
+
+#: inc/options.php:549
+msgid "Enable subtle scroll-reveal and interaction micro-animations"
+msgstr "控えめなスクロール表示およびインタラクションのマイクロアニメーションを有効にする"
+
+#: inc/options.php:551
+msgid "Always disabled automatically for visitors who prefer reduced motion in their OS settings."
+msgstr "OS設定で「視差効果を減らす」を有効にしている訪問者には常に自動で無効化されます。"
+
+#: inc/options.php:562
+msgid "Long posts only (4+ headings or 2,500+ characters)"
+msgstr "長い投稿のみ（見出し4個以上、または2,500文字以上）"
+
+#: inc/options.php:563
+msgid "Always on (any post with 2+ headings)"
+msgstr "常に表示（見出し2個以上のすべての投稿）"
+
+#: inc/options.php:564
+msgid "Off"
+msgstr "オフ"
+
+#: inc/options.php:577
+msgid "Automatically generates an H2/H3 Table of Contents on single blog posts: sticky margin rail on wide desktops (1280px+) and collapsible card on smaller screens."
+msgstr "個別ブログ投稿にH2/H3の目次を自動生成します。ワイドデスクトップ（1280px以上）では固定サイドレール、小さい画面では折りたたみカードとして表示されます。"
+
+#: inc/options.php:586
+msgid "FoA Cleaner has zero required plugins. Enable optional integrations below only if you use them on your site."
+msgstr "FoA Cleanerに必須プラグインはありません。サイトで利用する場合のみ、以下のオプション連携を有効にしてください。"
+
+#: inc/options.php:605
+msgid "Enable Jetpack Portfolio projects (jetpack-portfolio custom post type)"
+msgstr "Jetpack ポートフォリオプロジェクトを有効にする（jetpack-portfolio カスタム投稿タイプ）"
+
+#: inc/options.php:610
+msgid "Install and activate Jetpack to enable Portfolio Projects here, or build portfolios natively using Pages and FoA Cleaner portfolio patterns."
+msgstr "ここでポートフォリオプロジェクトを有効にするにはJetpackをインストールして有効化してください。あるいは固定ページとFoA Cleanerのポートフォリオパターンで標準構築もできます。"
+
+#: inc/options.php:612
+msgid "Mirrored with Jetpack Settings → Writing. Restores Portfolio Projects in block themes and activates FoA Cleaner portfolio archive and single project templates."
+msgstr "Jetpack 設定 → 投稿設定と連動します。ブロックテーマでポートフォリオプロジェクトを復元し、FoA Cleanerのポートフォリオアーカイブおよび個別プロジェクトテンプレートを有効化します。"
+
+#: inc/options.php:632
+msgid "Enable Jetpack Markdown block & Markdown writing support (for CV pages)"
+msgstr "Jetpack MarkdownブロックとMarkdown執筆サポートを有効にする（CVページ用）"
+
+#: inc/options.php:639
+msgid "Canonical cv-md/1.1 format on GitHub →"
+msgstr "GitHubの標準 cv-md/1.1 形式 →"
+
+#: inc/options.php:644
+msgid "Install and activate Jetpack to mirror Markdown support for CV and documentation pages."
+msgstr "CVやドキュメントページ向けにMarkdownサポートを連動させるには、Jetpackをインストールして有効化してください。"
+
+#: inc/options.php:646
+msgid "Mirrored with Jetpack Settings → Writing (Markdown module). Enables the Jetpack Markdown block for pasting structured CV Markdown directly in the Block Editor."
+msgstr "Jetpack 設定 → 投稿設定（Markdownモジュール）と連動します。構造化されたCV Markdownをブロックエディターへ直接貼り付けられるJetpack Markdownブロックを有効化します。"
+
+#: inc/pattern-categories.php:25
+msgid "FoA Cleaner: Heroes"
+msgstr "FoA Cleaner: ヒーロー"
+
+#: inc/pattern-categories.php:26
+msgid "Bold display and centered SaaS hero sections."
+msgstr "大胆なディスプレイ型および中央揃えのSaaSヒーローセクション。"
+
+#: inc/pattern-categories.php:29
+msgid "FoA Cleaner: Sections"
+msgstr "FoA Cleaner: セクション"
+
+#: inc/pattern-categories.php:30
+msgid "Feature grids, spec strips, metrics, comparison tables, pricing, and FAQs."
+msgstr "機能グリッド、スペック帯、メトリクス、比較表、料金表、FAQ。"
+
+#: inc/pattern-categories.php:33
+msgid "FoA Cleaner: Portfolio"
+msgstr "FoA Cleaner: ポートフォリオ"
+
+#: inc/pattern-categories.php:34
+msgid "Minimal project grids, galleries, photo essays, video reels, and case-study showcases."
+msgstr "ミニマルなプロジェクトグリッド、ギャラリー、フォトエッセイ、ビデオリール、事例紹介。"
+
+#: inc/pattern-categories.php:37
+msgid "FoA Cleaner: Social Proof"
+msgstr "FoA Cleaner: ソーシャルプルーフ"
+
+#: inc/pattern-categories.php:38
+msgid "Pull quotes and clean editorial testimonial cards."
+msgstr "プルクオートと洗練されたエディトリアル調のお客様の声カード。"
+
+#: inc/pattern-categories.php:41
+msgid "FoA Cleaner: Editorial"
+msgstr "FoA Cleaner: エディトリアル"
+
+#: inc/pattern-categories.php:42
+msgid "Blog streams, post grids, and chronological yearly archives."
+msgstr "ブログストリーム、投稿グリッド、年別アーカイブ。"
+
+#: inc/pattern-categories.php:45
+msgid "FoA Cleaner: Call to Action"
+msgstr "FoA Cleaner: コールトゥアクション"
+
+#: inc/pattern-categories.php:46
+msgid "High-impact closing bands and newsletter prompts."
+msgstr "訴求力の高いクロージング帯とニュースレター登録セクション。"
+
+#: inc/reading-features.php:43
+msgid "Copy"
+msgstr "コピー"
+
+#: inc/reading-features.php:44
+msgid "Copied"
+msgstr "コピーしました"
+
+#: inc/reading-features.php:45
+msgid "Failed"
+msgstr "失敗しました"
+
+#: inc/reading-features.php:79 inc/reading-features.php:210
+msgid "Enter focus mode"
+msgstr "フォーカスモードに入る"
+
+#: inc/reading-features.php:80 inc/reading-features.php:228
+msgid "Exit focus mode"
+msgstr "フォーカスモードを終了"
+
+#: inc/reading-features.php:81 inc/reading-features.php:213
+msgid "Focus"
+msgstr "フォーカス"
+
+#: inc/reading-features.php:82 inc/reading-features.php:230
+msgid "Exit focus"
+msgstr "フォーカス終了"
+
+#: inc/reading-features.php:144
+msgid "No posts published yet."
+msgstr "まだ公開された投稿はありません。"
+
+#. translators: %s: number of posts in a given year.
+#: inc/reading-features.php:162
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] "%s件の投稿"
+
+#: inc/reading-features.php:173
+msgctxt "yearly archive item date format"
+msgid "M j"
+msgstr "n月j日"
+
+#: inc/reading-features.php:178
+msgid "(Untitled)"
+msgstr "（無題）"
+
+#. translators: %d: estimated reading time in minutes.
+#: inc/reading-features.php:250
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "約%d分で読了"
+
+#: inc/reading-features.php:299
+msgid "Post navigation"
+msgstr "投稿ナビゲーション"
+
+#: inc/reading-features.php:357
+msgid "Page navigation"
+msgstr "ページナビゲーション"
+
+#: inc/reading-features.php:357
+msgid "Pages:"
+msgstr "ページ:"
+
+#: inc/recommended-plugins.php:31
+msgid "Vibetiles"
+msgstr "Vibetiles"
+
+#: inc/recommended-plugins.php:32
+msgid "Live color palettes, typography, and light/dark style exploration for visitors and site owners. FoA Cleaner automatically hands off color switching when active."
+msgstr "訪問者とサイト管理者のためのライブカラーパレット、タイポグラフィ、ライト／ダークスタイル探索プラグイン。有効化されるとFoA Cleanerがカラー切替を自動で引き継ぎます。"
+
+#: inc/recommended-plugins.php:38
+msgid "Jetpack"
+msgstr "Jetpack"
+
+#: inc/recommended-plugins.php:39
+msgid "Optional companion for Portfolio Projects (jetpack-portfolio) and the Markdown block for structured CV and documentation pages."
+msgstr "ポートフォリオプロジェクト（jetpack-portfolio）および構造化CV・ドキュメントページ向けMarkdownブロックのためのオプション連携プラグイン。"
+
+#: inc/recommended-plugins.php:166
+msgid "Install Jetpack"
+msgstr "Jetpackをインストール"
+
+#: inc/recommended-plugins.php:176 inc/recommended-plugins.php:302
+msgid "Activate Jetpack"
+msgstr "Jetpackを有効化"
+
+#: inc/recommended-plugins.php:181
+msgid "(Requires Jetpack)"
+msgstr "（Jetpackが必要）"
+
+#: inc/recommended-plugins.php:195
+msgid "Recommended Companion Plugins"
+msgstr "おすすめの連携プラグイン"
+
+#: inc/recommended-plugins.php:196
+msgid "FoA Cleaner works completely standalone with zero required plugins. Install any optional companion below to unlock extra workflows."
+msgstr "FoA Cleanerは必須プラグインなしで完全に単体動作します。追加ワークフローを利用したい場合のみ、以下のオプションプラグインをインストールしてください。"
+
+#: inc/recommended-plugins.php:216 inc/recommended-plugins.php:303
+msgid "Active"
+msgstr "有効"
+
+#: inc/recommended-plugins.php:218 inc/recommended-plugins.php:304
+msgid "Installed"
+msgstr "インストール済み"
+
+#: inc/recommended-plugins.php:220
+msgid "Optional"
+msgstr "任意"
+
+#: inc/recommended-plugins.php:228 inc/recommended-plugins.php:305
+msgid "Installed and active."
+msgstr "インストール済み・有効です。"
+
+#: inc/recommended-plugins.php:238 inc/recommended-plugins.php:301
+msgid "Activate"
+msgstr "有効化"
+
+#: inc/recommended-plugins.php:249
+msgid "Install"
+msgstr "インストール"
+
+#: inc/recommended-plugins.php:252
+msgid "Ask a site administrator to install or activate this plugin."
+msgstr "このプラグインのインストールまたは有効化はサイト管理者にご依頼ください。"
+
+#: inc/recommended-plugins.php:299
+msgid "Installing…"
+msgstr "インストール中…"
+
+#: inc/recommended-plugins.php:300
+msgid "Activating…"
+msgstr "有効化中…"
+
+#: inc/recommended-plugins.php:306
+msgid "Activated. Reloading settings…"
+msgstr "有効化しました。設定を再読み込みしています…"
+
+#: inc/recommended-plugins.php:307
+msgid "Installation failed. Try again from Plugins → Add New."
+msgstr "インストールに失敗しました。「プラグイン → 新規追加」から再度お試しください。"
+
+#: inc/recommended-plugins.php:308
+msgid "Activation failed. Try activating from the Plugins screen."
+msgstr "有効化に失敗しました。プラグイン画面から有効化をお試しください。"
+
+#: inc/recommended-plugins.php:309
+msgid "Creating Draft…"
+msgstr "下書きを作成中…"
+
+#: inc/recommended-plugins.php:311
+msgid "Could not create CV page. Check that your Markdown file is valid UTF-8."
+msgstr "CVページを作成できませんでした。Markdownファイルが有効なUTF-8であることを確認してください。"
+
+#: inc/recommended-plugins.php:312
+msgid "Publishing…"
+msgstr "公開中…"
+
+#: inc/recommended-plugins.php:316
+msgid "Could not publish the CV page."
+msgstr "CVページを公開できませんでした。"
+
+#: inc/recommended-plugins.php:317
+msgid "Move this CV page to Trash? You can restore it from Pages → Trash or upload a new CV immediately."
+msgstr "このCVページをゴミ箱に移動しますか？「固定ページ → ゴミ箱」から復元するか、すぐに新しいCVをアップロードできます。"
+
+#: inc/recommended-plugins.php:318
+msgid "Moving to Trash…"
+msgstr "ゴミ箱に移動中…"
+
+#: inc/recommended-plugins.php:321
+msgid "Restore FoA Cleaner’s original Clean Design Light default for all visitors? Your saved Vibetiles styles will be kept."
+msgstr "すべての訪問者に対してFoA Cleaner本来のクリーンデザイン・ライトのデフォルトに戻しますか？保存済みのVibetilesスタイルはそのまま保持されます。"
+
+#: inc/recommended-plugins.php:322
+msgid "Restoring…"
+msgstr "復元中…"
+
+#: inc/recommended-plugins.php:323 inc/vibetiles.php:195
+msgid "Restore FoA Cleaner Default"
+msgstr "FoA Cleanerデフォルトに戻す"
+
+#: inc/recommended-plugins.php:324 inc/vibetiles.php:177
+msgid "FoA Cleaner Default"
+msgstr "FoA Cleanerデフォルト"
+
+#: inc/recommended-plugins.php:325 inc/vibetiles.php:206
+msgid "Visitors currently see FoA Cleaner’s original Clean Design Light default."
+msgstr "現在、訪問者にはFoA Cleaner本来のクリーンデザイン・ライトのデフォルトが表示されています。"
+
+#: inc/recommended-plugins.php:326
+msgid "Could not restore FoA Cleaner Default."
+msgstr "FoA Cleanerデフォルトに戻せませんでした。"
+
+#: inc/recommended-plugins.php:345
+msgid "You do not have permission to activate plugins."
+msgstr "プラグインを有効化する権限がありません。"
+
+#: inc/recommended-plugins.php:355
+msgid "Unsupported plugin slug."
+msgstr "サポートされていないプラグインスラッグです。"
+
+#: inc/recommended-plugins.php:364
+msgid "Plugin is not installed yet."
+msgstr "プラグインはまだインストールされていません。"
+
+#: inc/recommended-plugins.php:435
+msgid "Welcome to FoA Cleaner."
+msgstr "FoA Cleanerへようこそ。"
+
+#: inc/recommended-plugins.php:436
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
+msgstr "テーマ設定で、デフォルトのライト／ダークモード、マイクロアニメーション、およびオプションの連携プラグイン（Vibetiles、Jetpack）を構成できます。"
+
+#: inc/recommended-plugins.php:437
+msgid "Open FoA Cleaner Settings"
+msgstr "FoA Cleaner 設定を開く"
+
+#. translators: %d: number of headings in the table of contents
+#: inc/toc.php:166
+#, php-format
+msgid "%d section"
+msgid_plural "%d sections"
+msgstr[0] "%dセクション"
+
+#: inc/toc.php:192
+msgid "Table of contents"
+msgstr "目次"
+
+#: inc/toc.php:193
+msgid "On this page"
+msgstr "このページの内容"
+
+#: inc/vibetiles.php:165
+msgid "Vibetiles Site Default & Rollback"
+msgstr "Vibetiles サイトデフォルトとロールバック"
+
+#. translators: %s: active Vibetiles site default style label
+#: inc/vibetiles.php:171
+#, php-format
+msgid "Site Default: %s"
+msgstr "サイトデフォルト: %s"
+
+#: inc/vibetiles.php:181
+msgid "Open the Vibetiles panel on your live site as an administrator to design and publish a look as the site default for all visitors. Your theme files are never modified, and you can roll back to FoA Cleaner’s original Clean Design Light default here at any time while keeping your saved Vibetiles styles."
+msgstr "管理者として公開サイト上でVibetilesパネルを開くと、すべての訪問者向けのサイトデフォルトスタイルをデザインして公開できます。テーマファイルは一切変更されず、保存済みのVibetilesスタイルを保持したまま、いつでもここからFoA Cleaner本来のクリーンデザイン・ライトのデフォルトへ戻せます。"
+
+#: inc/vibetiles.php:187
+msgid "Open Live Customizer"
+msgstr "ライブカスタマイザーを開く"
+
+#. translators: %d: number of saved Vibetiles styles kept on soft rollback
+#: inc/vibetiles.php:202
+#, php-format
+msgid "Keeps your %d saved Vibetiles style intact."
+msgid_plural "Keeps your %d saved Vibetiles styles intact."
+msgstr[0] "保存済みのVibetilesスタイル（%d件）はそのまま保持されます。"
+
+#: inc/vibetiles.php:227
+msgid "You do not have permission to change theme appearance settings."
+msgstr "テーマの外観設定を変更する権限がありません。"
+
+#: inc/vibetiles.php:234
+msgid "Vibetiles is not currently active."
+msgstr "現在Vibetilesは有効になっていません。"
+
+#: inc/vibetiles.php:264
+msgid "Restored FoA Cleaner Default for all visitors. Your saved Vibetiles styles remain intact."
+msgstr "すべての訪問者向けにFoA Cleanerデフォルトを復元しました。保存済みのVibetilesスタイルはそのまま保持されています。"
+
+#: patterns/blog-grid.php:24
+msgid "Latest Writing"
+msgstr "最新の記事"
+
+#: patterns/blog-grid.php:27
+msgid "Notes from the journal."
+msgstr "ジャーナルからのノート。"
+
+#: patterns/blog-grid.php:35
+msgid "All articles"
+msgstr "すべての記事"
+
+#: patterns/blog-grid.php:53
+msgid "Publish your first post to populate this writing grid."
+msgstr "最初の投稿を公開すると、このライティンググリッドに表示されます。"
+
+#: patterns/comparison-table.php:22
+msgid "Comparison"
+msgstr "比較"
+
+#: patterns/comparison-table.php:25
+msgid "How FoA Cleaner compares."
+msgstr "FoA Cleanerの違い。"
+
+#: patterns/comparison-table.php:35
+msgid "Dimension"
+msgstr "比較項目"
+
+#: patterns/comparison-table.php:36
+msgid "Heavy Multipurpose Themes"
+msgstr "重量級の多目的テーマ"
+
+#: patterns/comparison-table.php:42
+msgid "Block Portability"
+msgstr "ブロックの移植性"
+
+#: patterns/comparison-table.php:43
+msgid "Proprietary widgets & shortcodes"
+msgstr "独自ウィジェットとショートコード"
+
+#: patterns/comparison-table.php:44
+msgid "100% native WordPress core blocks"
+msgstr "100%標準のWordPressコアブロック"
+
+#: patterns/comparison-table.php:47
+msgid "Typography & Privacy"
+msgstr "タイポグラフィとプライバシー"
+
+#: patterns/comparison-table.php:48
+msgid "External CDN font requests"
+msgstr "外部CDNへのフォントリクエスト"
+
+#: patterns/comparison-table.php:49
+msgid "Self-hosted SIL OFL variable .woff2 trio"
+msgstr "セルフホストのSIL OFLバリアブル .woff2 3書体"
+
+#: patterns/comparison-table.php:52
+msgid "Light & Dark Modes"
+msgstr "ライト＆ダークモード"
+
+#: patterns/comparison-table.php:53
+msgid "Extra plugin or flash on load"
+msgstr "追加プラグインが必要、または読み込み時のちらつき"
+
+#: patterns/comparison-table.php:54
+msgid "Built-in FOUC-free switcher + Vibetiles ready"
+msgstr "FOUCなしの標準切替＋Vibetiles対応"
+
+#: patterns/comparison-table.php:57
+msgid "Frontend Footprint"
+msgstr "フロントエンドの軽量性"
+
+#: patterns/comparison-table.php:58
+msgid "Bundled CSS/JS loaded globally"
+msgstr "バンドルされたCSS/JSを全ページで読み込み"
+
+#: patterns/comparison-table.php:59
+msgid "Zero jQuery; scripts load conditionally only when needed"
+msgstr "jQuery不使用・必要な場合のみスクリプトを条件読み込み"
+
+#: patterns/cta-dark.php:22
+msgid "Ready When You Are"
+msgstr "いつでも始められます"
+
+#: patterns/cta-dark.php:26
+msgid "Publish cleaner pages."
+msgstr "より洗練されたページを公開しよう。"
+
+#: patterns/cta-dark.php:30
+msgid "Install FoA Cleaner in under a minute. Free, open-source GPLv2+, and built for WordPress Site Editor."
+msgstr "1分足らずでFoA Cleanerを導入できます。無料・オープンソース（GPLv2+）、WordPressサイトエディターのために設計されました。"
+
+#: patterns/cta-dark.php:36
+msgid "Download FoA Cleaner"
+msgstr "FoA Cleanerをダウンロード"
+
+#: patterns/cta-dark.php:40
+msgid "View on GitHub"
+msgstr "GitHubで見る"
+
+#: patterns/cv-header.php:24
+msgid "Jane Doe"
+msgstr "山田 花子"
+
+#: patterns/cv-header.php:28
+msgid "Senior Backend Engineer"
+msgstr "シニアバックエンドエンジニア"
+
+#: patterns/cv-header.php:52
+msgid "Amsterdam, Netherlands · EU Citizen · 1 month notice · "
+msgstr "オランダ・アムステルダム · EU市民権 · 退社予告期間1か月 · "
+
+#: patterns/faq-accordion.php:24
+msgid "FAQ"
+msgstr "よくある質問"
+
+#: patterns/faq-accordion.php:27
+msgid "Common questions."
+msgstr "よくあるご質問。"
+
+#: patterns/faq-accordion.php:30
+msgid "Built with native HTML details blocks so every answer is accessible without extra JavaScript."
+msgstr "標準のHTML detailsブロックで構築されているため、追加のJavaScriptなしでどの回答もアクセシブルに表示されます。"
+
+#: patterns/faq-accordion.php:38
+msgid "Does FoA Cleaner require any third-party plugins?"
+msgstr "FoA Cleanerにはサードパーティ製プラグインが必要ですか？"
+
+#: patterns/faq-accordion.php:39
+msgid "No. Every template, pattern, dark-mode control, and editorial feature works completely standalone on WordPress 6.6+. Optional Vibetiles integration activates automatically if you install the plugin."
+msgstr "いいえ。すべてのテンプレート、パターン、ダークモード切替、エディトリアル機能はWordPress 6.6以降で完全に単体動作します。Vibetilesプラグインをインストールした場合のみ、オプション連携が自動で有効になります。"
+
+#: patterns/faq-accordion.php:44
+msgid "Are the bundled fonts self-hosted and GDPR friendly?"
+msgstr "同梱フォントはセルフホストでGDPRにも対応していますか？"
+
+#: patterns/faq-accordion.php:45
+msgid "Yes. Geist, DM Sans, and Geist Mono are served directly from the theme folder as SIL OFL 1.1 variable .woff2 files with zero external CDN requests."
+msgstr "はい。Geist、DM Sans、Geist MonoはいずれもSIL OFL 1.1のバリアブル .woff2ファイルとしてテーマフォルダーから直接配信され、外部CDNへのリクエストは一切発生しません。"
+
+#: patterns/faq-accordion.php:50
+msgid "Can I turn off scroll-reveal animations?"
+msgstr "スクロール表示アニメーションをオフにできますか？"
+
+#: patterns/faq-accordion.php:51
+msgid "Yes. Toggle micro-animations off anytime under Appearance → FoA Cleaner, or via the foa_cleaner_enable_motion PHP filter. Visitors with OS reduced-motion enabled always get static rendering automatically."
+msgstr "はい。「外観 → FoA Cleaner」または foa_cleaner_enable_motion PHPフィルターからいつでもマイクロアニメーションをオフにできます。OSで「視差効果を減らす」を有効にしている訪問者には常に静的表示が自動適用されます。"
+
+#: patterns/faq-accordion.php:56
+msgid "What happens to my content if I switch themes later?"
+msgstr "あとから別テーマに切り替えた場合、コンテンツはどうなりますか？"
+
+#: patterns/faq-accordion.php:57
+msgid "Every pattern uses standard WordPress core blocks with zero custom theme-locked blocks or shortcodes, so your pages remain intact wherever you move."
+msgstr "すべてのパターンが標準のWordPressコアブロックのみで構成されており、テーマ固有のブロックやショートコードは一切使っていないため、別テーマへ移行してもページはそのまま維持されます。"
+
+#: patterns/features-grid.php:24
+msgid "Capabilities"
+msgstr "機能"
+
+#: patterns/features-grid.php:27
+msgid "Everything essential, nothing extraneous."
+msgstr "必要なものだけを、過不足なく。"
+
+#: patterns/features-grid.php:35
+msgid "Six focused capabilities built directly on native WordPress architecture — no page builders, no runtime weight."
+msgstr "ページビルダーも余分なランタイム負荷もない、ネイティブなWordPressアーキテクチャの上に直接構築された6つの厳選機能。"
+
+#: patterns/features-grid.php:56
+msgid "Full Site Editing"
+msgstr "フルサイト編集"
+
+#: patterns/features-grid.php:59
+msgid "Edit headers, footers, templates, and typography visually without touching PHP."
+msgstr "PHPに触れることなく、ヘッダー、フッター、テンプレート、タイポグラフィを視覚的に編集できます。"
+
+#: patterns/features-grid.php:78
+msgid "Built-In Dark Mode"
+msgstr "標準ダークモード"
+
+#: patterns/features-grid.php:81
+msgid "Flash-free light and dark switching out of the box, with graceful Vibetiles handoff."
+msgstr "導入直後からちらつきのないライト／ダーク切替が使え、Vibetilesへもスムーズに引き継げます。"
+
+#: patterns/features-grid.php:100
+msgid "Conditional Assets"
+msgstr "条件付きアセット読み込み"
+
+#: patterns/features-grid.php:103
+msgid "Copy-code, Focus Mode, and motion scripts load only where they are actually used."
+msgstr "コードコピー、フォーカスモード、モーション用スクリプトは実際に使用されるページでのみ読み込まれます。"
+
+#: patterns/features-grid.php:126
+msgid "Editorial Focus Mode"
+msgstr "エディトリアル・フォーカスモード"
+
+#: patterns/features-grid.php:129
+msgid "Readers can step chrome back with one click while tracking progress via a 1px top bar."
+msgstr "読者はワンクリックで周辺UIを抑え、上部の1pxプログレスバーで読了位置を把握しながら記事に集中できます。"
+
+#: patterns/features-grid.php:148
+msgid "Vibetiles Harmony"
+msgstr "Vibetiles連携"
+
+#: patterns/features-grid.php:151
+msgid "Concrete hex tokens and standard landmarks let Vibetiles dial colors and fonts seamlessly."
+msgstr "明確なHEXトークンと標準ランドマークにより、Vibetilesでカラーやフォントをシームレスに調整できます。"
+
+#: patterns/features-grid.php:170
+msgid "Accessible by Default"
+msgstr "標準でアクセシブル"
+
+#: patterns/features-grid.php:173
+msgid "Semantic landmarks, crisp focus rings, keyboard flows, and reduced-motion safeguards."
+msgstr "セマンティックなランドマーク、明瞭なフォーカスリング、キーボード操作、モーション軽減への配慮を標準搭載。"
+
+#: patterns/hero-centered.php:22
+msgid "Version 1.0 · WordPress 6.6+ Block Theme"
+msgstr "バージョン 1.0 · WordPress 6.6+ ブロックテーマ"
+
+#: patterns/hero-centered.php:26
+msgid "Software crafted for teams that read between the lines."
+msgstr "細部にこだわるチームのためのソフトウェア。"
+
+#: patterns/hero-centered.php:30
+msgid "Replace bloated page builders with a restrained system of core block patterns, self-hosted variable fonts, and instant light and dark modes."
+msgstr "肥大化したページビルダーを、洗練されたコアブロックパターン、セルフホストのバリアブルフォント、瞬時に切り替わるライト＆ダークモードの体系へと置き換えましょう。"
+
+#: patterns/hero-centered.php:36
+msgid "Start building"
+msgstr "構築を始める"
+
+#: patterns/hero-centered.php:40
+msgid "Read documentation"
+msgstr "ドキュメントを読む"
+
+#: patterns/hero-centered.php:48
+msgid "100% Core Blocks"
+msgstr "100% コアブロック"
+
+#: patterns/hero-centered.php:51
+msgid "Self-Hosted OFL Fonts"
+msgstr "セルフホストOFLフォント"
+
+#: patterns/hero-centered.php:54
+msgid "Zero External Requests"
+msgstr "外部リクエストゼロ"
+
+#: patterns/hero-display.php:22
+msgid "Design System · WordPress Block Theme"
+msgstr "デザインシステム · WordPress ブロックテーマ"
+
+#: patterns/hero-display.php:26
+msgid "Clarity scales. Clutter does not."
+msgstr "明快さは拡張できる。煩雑さは拡張できない。"
+
+#: patterns/hero-display.php:34
+msgid "A quiet, typographically sharp foundation for product pages, editorial writing, and studio portfolios — engineered with zero runtime bloat."
+msgstr "プロダクトページ、エディトリアル記事、スタジオポートフォリオのための静謐でタイポグラフィに優れた基盤。余分なランタイム負荷はゼロです。"
+
+#: patterns/hero-display.php:44
+msgid "Download Free"
+msgstr "無料ダウンロード"
+
+#: patterns/hero-display.php:48
+msgid "Explore Patterns"
+msgstr "パターンを見る"
+
+#: patterns/hidden-404.php:18
+msgid "Error 404"
+msgstr "エラー 404"
+
+#: patterns/hidden-404.php:22
+msgid "This page could not be found."
+msgstr "お探しのページは見つかりませんでした。"
+
+#: patterns/hidden-404.php:26
+msgid "The address may have moved, or the link might be outdated. Search the site or head back to the homepage."
+msgstr "URLが移動したか、リンクが古くなっている可能性があります。サイト内を検索するか、ホームページへお戻りください。"
+
+#: patterns/hidden-404.php:31 patterns/hidden-footer.php:40
+#: patterns/hidden-footer.php:42 patterns/hidden-search-results.php:17
+msgid "Search"
+msgstr "検索"
+
+#: patterns/hidden-404.php:31
+msgid "Search the site…"
+msgstr "サイト内を検索…"
+
+#: patterns/hidden-404.php:38 patterns/hidden-search-results.php:57
+msgid "Back to home"
+msgstr "ホームへ戻る"
+
+#: patterns/hidden-blog-header.php:21
+msgid "Writing"
+msgstr "記事"
+
+#: patterns/hidden-blog-header.php:26 patterns/hidden-front-page.php:28
+msgid "Journal"
+msgstr "ジャーナル"
+
+#: patterns/hidden-footer.php:31
+msgid "Navigation"
+msgstr "ナビゲーション"
+
+#: patterns/hidden-footer.php:42
+msgid "Search articles…"
+msgstr "記事を検索…"
+
+#. translators: 1: current year, 2: site name.
+#: patterns/hidden-footer.php:55
+#, php-format
+msgid "© %1$s %2$s. All rights reserved."
+msgstr "© %1$s %2$s. All rights reserved."
+
+#. translators: %s: theme name link.
+#: patterns/hidden-footer.php:68
+#, php-format
+msgid "Built with %s"
+msgstr "%s で構築"
+
+#: patterns/hidden-header.php:37
+msgid "Get in touch"
+msgstr "お問い合わせ"
+
+#: patterns/hidden-portfolio-loop.php:33
+msgid "← Newer Projects"
+msgstr "← 新しいプロジェクト"
+
+#: patterns/hidden-portfolio-loop.php:35
+msgid "Older Projects →"
+msgstr "過去のプロジェクト →"
+
+#: patterns/hidden-portfolio-loop.php:42
+msgid "No portfolio projects published yet."
+msgstr "公開されたポートフォリオプロジェクトはまだありません。"
+
+#: patterns/hidden-portfolio-loop.php:45
+msgid "Publish your first project to populate this showcase grid automatically."
+msgstr "最初のプロジェクトを公開すると、このショーケースグリッドに自動で表示されます。"
+
+#: patterns/hidden-post-loop.php:31
+msgid "Read article →"
+msgstr "記事を読む →"
+
+#: patterns/hidden-post-loop.php:37
+msgid "← Newer"
+msgstr "← 新しい記事"
+
+#: patterns/hidden-post-loop.php:39
+msgid "Older →"
+msgstr "過去の記事 →"
+
+#: patterns/hidden-post-loop.php:46
+msgid "Nothing published here yet."
+msgstr "ここにはまだ公開されたコンテンツがありません。"
+
+#: patterns/hidden-post-loop.php:49
+msgid "Check back soon or try searching for another topic."
+msgstr "しばらくしてから再度ご覧いただくか、別のトピックを検索してみてください。"
+
+#: patterns/hidden-post-navigation.php:17 patterns/hidden-search-results.php:40
+msgid "← Previous"
+msgstr "← 前へ"
+
+#: patterns/hidden-post-navigation.php:18 patterns/hidden-search-results.php:42
+msgid "Next →"
+msgstr "次へ →"
+
+#: patterns/hidden-search-results.php:17
+msgid "Search posts and pages…"
+msgstr "投稿や固定ページを検索…"
+
+#: patterns/hidden-search-results.php:34
+msgid "Read more →"
+msgstr "続きを読む →"
+
+#: patterns/hidden-search-results.php:49
+msgid "No results found."
+msgstr "一致する結果が見つかりませんでした。"
+
+#: patterns/hidden-search-results.php:52
+msgid "Try a different keyword or return to the homepage to browse recent writing."
+msgstr "別のキーワードをお試しいただくか、ホームページに戻って最新の記事をご覧ください。"
+
+#: patterns/portfolio-case-study.php:24
+#: patterns/portfolio-video-case-study.php:46
+msgid "Client"
+msgstr "クライアント"
+
+#: patterns/portfolio-case-study.php:27
+msgid "Northwind Labs"
+msgstr "Northwind Labs"
+
+#: patterns/portfolio-case-study.php:35
+#: patterns/portfolio-video-case-study.php:57
+msgid "Role"
+msgstr "担当領域"
+
+#: patterns/portfolio-case-study.php:38
+msgid "Lead Product & Systems"
+msgstr "リードプロダクト＆システム設計"
+
+#: patterns/portfolio-case-study.php:46
+msgid "Timeline"
+msgstr "期間"
+
+#: patterns/portfolio-case-study.php:49
+msgid "Q1 – Q2 2026"
+msgstr "2026年 Q1 – Q2"
+
+#: patterns/portfolio-case-study.php:57
+msgid "Deliverables"
+msgstr "成果物"
+
+#: patterns/portfolio-case-study.php:60
+msgid "Tokens · UI · Docs"
+msgstr "トークン · UI · ドキュメント"
+
+#: patterns/portfolio-case-study.php:74
+msgid "01 · Context & Problem"
+msgstr "01 · 背景と課題"
+
+#: patterns/portfolio-case-study.php:77
+msgid "Unifying three fragmented product surfaces."
+msgstr "分断された3つのプロダクト体験を統合する。"
+
+#: patterns/portfolio-case-study.php:80
+msgid "Marketing pages, telemetry dashboards, and developer documentation had drifted into separate stylesheets, slowing releases and creating inconsistent reading hierarchy across devices."
+msgstr "マーケティングページ、テレメトリダッシュボード、開発者ドキュメントが別々のスタイルシートに分岐してしまい、リリースの遅延やデバイス間での可読性・情報階層のばらつきを招いていました。"
+
+#: patterns/portfolio-case-study.php:88
+msgid "02 · Approach"
+msgstr "02 · アプローチ"
+
+#: patterns/portfolio-case-study.php:91
+msgid "One restrained token system, zero lock-in."
+msgstr "抑制された単一のトークン体系、ロックインゼロ。"
+
+#: patterns/portfolio-case-study.php:94
+msgid "We audited every typography role and surface contrast ratio, consolidated into a single semantic palette, and shipped reusable editorial patterns built strictly on native primitives."
+msgstr "すべてのタイポグラフィ役割とサーフェスのコントラスト比を監査し、単一のセマンティックパレットへ統合。標準プリミティブのみで再利用可能なエディトリアルパターンを構築しました。"
+
+#: patterns/portfolio-case-study.php:104
+msgid "Replace with wide project visual or gallery"
+msgstr "ワイドなプロジェクトビジュアルまたはギャラリーに差し替え"
+
+#: patterns/portfolio-case-study.php:112
+msgid "03 · Outcomes"
+msgstr "03 · 成果"
+
+#: patterns/portfolio-case-study.php:119
+msgid "−62%"
+msgstr "−62%"
+
+#: patterns/portfolio-case-study.php:122
+msgid "CSS payload reduction after token consolidation"
+msgstr "トークン統合後のCSSペイロード削減率"
+
+#: patterns/portfolio-case-study.php:130 patterns/stats-grid.php:24
+msgid "100"
+msgstr "100"
+
+#: patterns/portfolio-case-study.php:133
+msgid "Lighthouse Performance & Accessibility score"
+msgstr "Lighthouse パフォーマンス＆アクセシビリティスコア"
+
+#: patterns/portfolio-case-study.php:141
+msgid "3×"
+msgstr "3×"
+
+#: patterns/portfolio-case-study.php:144
+msgid "Faster page authoring using core block patterns"
+msgstr "コアブロックパターンによるページ制作の高速化"
+
+#: patterns/portfolio-gallery-masonry.php:24
+msgid "Visual Gallery"
+msgstr "ビジュアルギャラリー"
+
+#: patterns/portfolio-gallery-masonry.php:27
+msgid "Editorial work & studies."
+msgstr "エディトリアル作品とスタディ。"
+
+#: patterns/portfolio-gallery-masonry.php:35
+msgid "Explore archive"
+msgstr "アーカイブを見る"
+
+#: patterns/portfolio-gallery-masonry.php:51
+msgid "16:10 Feature Frame"
+msgstr "16:10 フィーチャーフレーム"
+
+#: patterns/portfolio-gallery-masonry.php:58
+msgid "Kestrel Architectural Pavilion"
+msgstr "Kestrel 建築パビリオン"
+
+#: patterns/portfolio-gallery-masonry.php:61
+msgid "01 · Architecture · 2026"
+msgstr "01 · 建築 · 2026"
+
+#: patterns/portfolio-gallery-masonry.php:77
+msgid "4:5 Portrait Frame"
+msgstr "4:5 縦長フレーム"
+
+#: patterns/portfolio-gallery-masonry.php:84
+msgid "Atelier Solis Print Series"
+msgstr "Atelier Solis プリントシリーズ"
+
+#: patterns/portfolio-gallery-masonry.php:87
+msgid "02 · Editorial · 2026"
+msgstr "02 · エディトリアル · 2026"
+
+#: patterns/portfolio-gallery-masonry.php:107
+#: patterns/portfolio-gallery-masonry.php:133
+#: patterns/portfolio-gallery-masonry.php:159
+msgid "4:3 Gallery Frame"
+msgstr "4:3 ギャラリーフレーム"
+
+#: patterns/portfolio-gallery-masonry.php:114
+msgid "Vespera Brand System"
+msgstr "Vespera ブランドシステム"
+
+#: patterns/portfolio-gallery-masonry.php:117
+msgid "03 · Identity"
+msgstr "03 · アイデンティティ"
+
+#: patterns/portfolio-gallery-masonry.php:140
+msgid "Meridian Audio Interface"
+msgstr "Meridian オーディオインターフェース"
+
+#: patterns/portfolio-gallery-masonry.php:143
+msgid "04 · Product UI"
+msgstr "04 · プロダクトUI"
+
+#: patterns/portfolio-gallery-masonry.php:166
+msgid "Nordic Ceramic Archive"
+msgstr "北欧セラミック・アーカイブ"
+
+#: patterns/portfolio-gallery-masonry.php:169
+msgid "05 · Photography"
+msgstr "05 · 写真"
+
+#: patterns/portfolio-gallery-strip.php:24
+msgid "Visual Showcase"
+msgstr "ビジュアルショーケース"
+
+#: patterns/portfolio-gallery-strip.php:27
+msgid "Selected frames & artifacts."
+msgstr "厳選フレームとアーカイブ。"
+
+#: patterns/portfolio-gallery-strip.php:33
+msgid "04 Featured Plates · 2025–2026"
+msgstr "特集プレート 04点 · 2025–2026"
+
+#: patterns/portfolio-gallery-strip.php:47
+msgid "Plate 01 · 4:5"
+msgstr "プレート 01 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:54
+msgid "Forma Type Specimen"
+msgstr "Forma 書体見本帳"
+
+#: patterns/portfolio-gallery-strip.php:57 patterns/spec-strip.php:35
+msgid "Typography"
+msgstr "タイポグラフィ"
+
+#: patterns/portfolio-gallery-strip.php:73
+msgid "Plate 02 · 4:5"
+msgstr "プレート 02 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:80
+msgid "Kuro Hardware Packaging"
+msgstr "Kuro ハードウェアパッケージ"
+
+#: patterns/portfolio-gallery-strip.php:83
+msgid "Industrial"
+msgstr "インダストリアル"
+
+#: patterns/portfolio-gallery-strip.php:99
+msgid "Plate 03 · 4:5"
+msgstr "プレート 03 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:106
+msgid "Lumen Exhibition Catalog"
+msgstr "Lumen 展覧会図録"
+
+#: patterns/portfolio-gallery-strip.php:109
+msgid "Print"
+msgstr "プリント"
+
+#: patterns/portfolio-gallery-strip.php:125
+msgid "Plate 04 · 4:5"
+msgstr "プレート 04 · 4:5"
+
+#: patterns/portfolio-gallery-strip.php:132
+msgid "Sora Spatial Interface"
+msgstr "Sora 空間インターフェース"
+
+#: patterns/portfolio-gallery-strip.php:135
+msgid "Digital"
+msgstr "デジタル"
+
+#: patterns/portfolio-grid.php:24
+msgid "Selected Work"
+msgstr "主な実績"
+
+#: patterns/portfolio-grid.php:27
+msgid "Recent projects & systems."
+msgstr "最近のプロジェクトとシステム。"
+
+#: patterns/portfolio-grid.php:35
+msgid "View all work"
+msgstr "すべての実績を見る"
+
+#: patterns/portfolio-grid.php:51 patterns/portfolio-grid.php:83
+msgid "16:10 Project Preview"
+msgstr "16:10 プロジェクトプレビュー"
+
+#: patterns/portfolio-grid.php:58
+msgid "Product Design · Systems"
+msgstr "プロダクトデザイン · システム"
+
+#: patterns/portfolio-grid.php:61 patterns/portfolio-grid.php:93
+#: patterns/portfolio-list.php:37 patterns/portfolio-list.php:73
+#: patterns/portfolio-video-case-study.php:82
+msgid "2026"
+msgstr "2026"
+
+#: patterns/portfolio-grid.php:66 patterns/portfolio-list.php:45
+msgid "Northwind Analytics Platform"
+msgstr "Northwind アナリティクスプラットフォーム"
+
+#: patterns/portfolio-grid.php:69
+msgid "Unified design tokens and documentation architecture across web, marketing, and telemetry dashboards."
+msgstr "Web、マーケティング、テレメトリダッシュボード横断で統一されたデザイントークンとドキュメント設計。"
+
+#: patterns/portfolio-grid.php:90
+msgid "Editorial · WordPress"
+msgstr "エディトリアル · WordPress"
+
+#: patterns/portfolio-grid.php:98 patterns/portfolio-list.php:81
+msgid "Monograph Publishing House"
+msgstr "Monograph 出版社"
+
+#: patterns/portfolio-grid.php:101
+msgid "A distraction-free long-form journal with chronological archives, Focus Mode, and zero third-party scripts."
+msgstr "年別アーカイブ、フォーカスモード、サードパーティスクリプト不使用を備えた集中型の長文ジャーナル。"
+
+#: patterns/portfolio-image-series.php:24
+msgid "Series"
+msgstr "シリーズ"
+
+#: patterns/portfolio-image-series.php:27
+msgid "Northern Light Studies"
+msgstr "北欧の光スタディ"
+
+#: patterns/portfolio-image-series.php:35
+msgid "Location"
+msgstr "撮影地"
+
+#: patterns/portfolio-image-series.php:38
+msgid "Reykjavik & Vik"
+msgstr "レイキャビク＆ヴィーク"
+
+#: patterns/portfolio-image-series.php:46
+msgid "Format"
+msgstr "フォーマット"
+
+#: patterns/portfolio-image-series.php:49
+msgid "Medium Format · 50mm"
+msgstr "中判 · 50mm"
+
+#: patterns/portfolio-image-series.php:57
+msgid "Sequence"
+msgstr "シークエンス"
+
+#: patterns/portfolio-image-series.php:60
+msgid "07 Plates · 2026"
+msgstr "全7プレート · 2026"
+
+#: patterns/portfolio-image-series.php:72
+msgid "01 · Sequence Notes"
+msgstr "01 · シークエンスノート"
+
+#: patterns/portfolio-image-series.php:75
+msgid "Photographed over four winter mornings along the southern basalt coast. Each plate is sequenced from first light to overcast noon to preserve the tonal shift between sea mist, volcanic stone, and wet timber. Replace any frame below with a native Image block and enable Expand on click for built-in lightbox viewing."
+msgstr "南部の玄武岩海岸で冬の4日間の朝にかけて撮影。海霧、火山岩、濡れた木材のあいだの階調変化を保つため、夜明けから曇天の正午へと順に構成しています。以下の各フレームを標準の画像ブロックに差し替え、「クリックで拡大」を有効にすると標準ライトボックス表示が利用できます。"
+
+#: patterns/portfolio-image-series.php:85
+msgid "Plate 01 · 16:10 Lead Image (Enable Lightbox)"
+msgstr "プレート 01 · 16:10 リード画像（ライトボックス有効推奨）"
+
+#: patterns/portfolio-image-series.php:92
+msgid "01 / 07 · Basalt Sea Stack, First Light"
+msgstr "01 / 07 · 玄武岩の海食柱、夜明け"
+
+#: patterns/portfolio-image-series.php:95
+msgid "50mm · f/4 · 1/125s · ISO 200"
+msgstr "50mm · f/4 · 1/125秒 · ISO 200"
+
+#: patterns/portfolio-image-series.php:111
+msgid "Plate 02 · 4:5 Diptych Left"
+msgstr "プレート 02 · 4:5 二連作（左）"
+
+#: patterns/portfolio-image-series.php:118
+msgid "02 / 07 · Harbor Wall Study"
+msgstr "02 / 07 · 防波堤スタディ"
+
+#: patterns/portfolio-image-series.php:121
+msgid "50mm · f/2.8"
+msgstr "50mm · f/2.8"
+
+#: patterns/portfolio-image-series.php:137
+msgid "Plate 03 · 4:5 Diptych Right"
+msgstr "プレート 03 · 4:5 二連作（右）"
+
+#: patterns/portfolio-image-series.php:144
+msgid "03 / 07 · Driftwood & Salt Frost"
+msgstr "03 / 07 · 流木と塩の霜"
+
+#: patterns/portfolio-image-series.php:147
+msgid "80mm · f/4"
+msgstr "80mm · f/4"
+
+#: patterns/portfolio-image-series.php:163
+msgid "02 · Contact Filmstrip"
+msgstr "02 · コンタクトフィルムストリップ"
+
+#: patterns/portfolio-image-series.php:166
+msgid "Frames 04–07 · Chronological Progression"
+msgstr "フレーム 04–07 · 時系列の推移"
+
+#: patterns/portfolio-image-series.php:180
+msgid "Frame 04 · 4:3"
+msgstr "フレーム 04 · 4:3"
+
+#: patterns/portfolio-image-series.php:185
+msgid "04 · Tide Line"
+msgstr "04 · 潮線"
+
+#: patterns/portfolio-image-series.php:199
+msgid "Frame 05 · 4:3"
+msgstr "フレーム 05 · 4:3"
+
+#: patterns/portfolio-image-series.php:204
+msgid "05 · Fog Bank"
+msgstr "05 · 霧の壁"
+
+#: patterns/portfolio-image-series.php:218
+msgid "Frame 06 · 4:3"
+msgstr "フレーム 06 · 4:3"
+
+#: patterns/portfolio-image-series.php:223
+msgid "06 · Boat Shed"
+msgstr "06 · 艇庫"
+
+#: patterns/portfolio-image-series.php:237
+msgid "Frame 07 · 4:3"
+msgstr "フレーム 07 · 4:3"
+
+#: patterns/portfolio-image-series.php:242
+msgid "07 · Horizon Break"
+msgstr "07 · 水平線の切れ間"
+
+#: patterns/portfolio-image-series.php:256
+msgid "Photography & Sequencing · Archival Pigment Prints Available"
+msgstr "撮影・構成 · アーカイバルピグメントプリント販売あり"
+
+#: patterns/portfolio-image-series.php:259
+msgid "Edition of 15 · Signed & Numbered"
+msgstr "限定15部 · サイン＆エディション番号入り"
+
+#: patterns/portfolio-list.php:22
+msgid "Work Index"
+msgstr "作品一覧"
+
+#: patterns/portfolio-list.php:25
+msgid "Complete project archive."
+msgstr "全プロジェクトアーカイブ。"
+
+#: patterns/portfolio-list.php:53
+msgid "Design Systems · Product UI"
+msgstr "デザインシステム · プロダクトUI"
+
+#: patterns/portfolio-list.php:61 patterns/portfolio-list.php:97
+#: patterns/portfolio-list.php:133
+msgid "View →"
+msgstr "見る →"
+
+#: patterns/portfolio-list.php:89
+msgid "Editorial · WordPress Architecture"
+msgstr "エディトリアル · WordPress設計"
+
+#: patterns/portfolio-list.php:109
+msgid "2025"
+msgstr "2025"
+
+#: patterns/portfolio-list.php:117
+msgid "Helios Telemetry CLI"
+msgstr "Helios テレメトリCLI"
+
+#: patterns/portfolio-list.php:125
+msgid "Developer Tools · Brand Identity"
+msgstr "開発者ツール · ブランドアイデンティティ"
+
+#: patterns/portfolio-motion-reel.php:24
+msgid "Motion & Film"
+msgstr "モーション＆フィルム"
+
+#: patterns/portfolio-motion-reel.php:27
+msgid "Showreel & motion studies."
+msgstr "ショーリールとモーションスタディ。"
+
+#: patterns/portfolio-motion-reel.php:33
+msgid "03 Selected Reels · 2025–2026"
+msgstr "厳選リール 03本 · 2025–2026"
+
+#: patterns/portfolio-motion-reel.php:43
+msgid "21:9 Featured Showreel · Replace with core/video or core/embed"
+msgstr "21:9 フィーチャーショーリール · core/video または core/embed に差し替え"
+
+#: patterns/portfolio-motion-reel.php:50
+msgid "Studio Showreel 2026"
+msgstr "スタジオショーリール 2026"
+
+#: patterns/portfolio-motion-reel.php:53
+msgid "01 · Showreel · 01:45 · 4K"
+msgstr "01 · ショーリール · 01:45 · 4K"
+
+#: patterns/portfolio-motion-reel.php:69 patterns/portfolio-motion-reel.php:95
+msgid "16:9 Clip · core/video or core/embed"
+msgstr "16:9 クリップ · core/video または core/embed"
+
+#: patterns/portfolio-motion-reel.php:76
+msgid "Kestrel Spatial Interface Demo"
+msgstr "Kestrel 空間インターフェースデモ"
+
+#: patterns/portfolio-motion-reel.php:79
+msgid "02 · Product Film · 00:54"
+msgstr "02 · プロダクトフィルム · 00:54"
+
+#: patterns/portfolio-motion-reel.php:102
+msgid "Forma Type Kinetic Identity"
+msgstr "Forma 書体キネティックアイデンティティ"
+
+#: patterns/portfolio-motion-reel.php:105
+msgid "03 · Brand Motion · 01:12"
+msgstr "03 · ブランドモーション · 01:12"
+
+#: patterns/portfolio-query-grid.php:27
+msgid "Portfolio"
+msgstr "ポートフォリオ"
+
+#: patterns/portfolio-query-grid.php:30
+msgid "Selected projects."
+msgstr "厳選プロジェクト。"
+
+#: patterns/portfolio-query-grid.php:38
+msgid "All projects"
+msgstr "すべてのプロジェクト"
+
+#: patterns/portfolio-query-grid.php:64
+msgid "No projects found yet. Adjust the Query Loop post type or publish a project to display items here."
+msgstr "プロジェクトがまだ見つかりません。クエリループの投稿タイプを調整するか、プロジェクトを公開するとここに表示されます。"
+
+#: patterns/portfolio-video-case-study.php:22
+msgid "16:9 Video Stage · Replace with core/video or core/embed"
+msgstr "16:9 ビデオステージ · core/video または core/embed に差し替え"
+
+#: patterns/portfolio-video-case-study.php:29
+msgid "01 · Main Film — Launch Cut"
+msgstr "01 · メインフィルム — ローンチカット"
+
+#: patterns/portfolio-video-case-study.php:32
+msgid "02:18 · 4K 24fps · Stereo"
+msgstr "02:18 · 4K 24fps · ステレオ"
+
+#: patterns/portfolio-video-case-study.php:49
+msgid "Aether Acoustics"
+msgstr "Aether Acoustics"
+
+#: patterns/portfolio-video-case-study.php:60
+msgid "Direction & Motion"
+msgstr "ディレクション＆モーション"
+
+#: patterns/portfolio-video-case-study.php:68
+msgid "Delivery"
+msgstr "納品形式"
+
+#: patterns/portfolio-video-case-study.php:71
+msgid "16:9 Master · 9:16 Cuts"
+msgstr "16:9 マスター · 9:16 カット"
+
+#: patterns/portfolio-video-case-study.php:79
+msgid "Year"
+msgstr "年"
+
+#: patterns/portfolio-video-case-study.php:96
+msgid "01 · Concept & Pacing"
+msgstr "01 · コンセプトとペーシング"
+
+#: patterns/portfolio-video-case-study.php:99
+msgid "Translating acoustic precision into kinetic stillness."
+msgstr "音響の精緻さを、動きのある静謐さへと翻訳する。"
+
+#: patterns/portfolio-video-case-study.php:102
+msgid "Rather than rapid commercial cuts, the launch film holds long macro frames on anodized aluminum surfaces and lets typography move only on the beat of the custom sound design."
+msgstr "目まぐるしいコマーシャルカットではなく、アルマイト処理されたアルミ表面の長回しマクロ映像を軸に、専用サウンドデザインの拍に合わせてのみタイポグラフィが動く構成としました。"
+
+#: patterns/portfolio-video-case-study.php:110
+msgid "02 · Motion System"
+msgstr "02 · モーションシステム"
+
+#: patterns/portfolio-video-case-study.php:113
+msgid "Built for 4K cinema and silent web loops alike."
+msgstr "4Kシネマにも、無音のWebループ映像にも対応。"
+
+#: patterns/portfolio-video-case-study.php:116
+msgid "Every transition follows a shared easing curve and grid alignment so individual scenes can be exported as lightweight MP4 product loops without losing visual continuity."
+msgstr "すべてのトランジションに共通のイージングカーブとグリッド整列を適用し、視覚的な連続性を保ったまま各シーンを軽量なMP4プロダクトループとして書き出せるように設計しました。"
+
+#: patterns/portfolio-video-case-study.php:128
+msgid "03 · Selected Stills & Timecodes"
+msgstr "03 · 厳選スチール＆タイムコード"
+
+#: patterns/portfolio-video-case-study.php:131
+msgid "03 Keyframes · 16:9"
+msgstr "キーフレーム 03点 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:145
+msgid "Still 01 · 16:9"
+msgstr "スチール 01 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:150
+msgid "00:14 · Opening Title Sequence"
+msgstr "00:14 · オープニングタイトル"
+
+#: patterns/portfolio-video-case-study.php:164
+msgid "Still 02 · 16:9"
+msgstr "スチール 02 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:169
+msgid "00:52 · Kinetic Type Grid"
+msgstr "00:52 · キネティックタイプグリッド"
+
+#: patterns/portfolio-video-case-study.php:183
+msgid "Still 03 · 16:9"
+msgstr "スチール 03 · 16:9"
+
+#: patterns/portfolio-video-case-study.php:188
+msgid "01:46 · Closing Lockup"
+msgstr "01:46 · クロージングロックアップ"
+
+#: patterns/pricing.php:22
+msgid "Pricing"
+msgstr "料金プラン"
+
+#: patterns/pricing.php:25
+msgid "Simple, transparent plans."
+msgstr "シンプルで明快なプラン。"
+
+#: patterns/pricing.php:41
+msgid "Starter"
+msgstr "スターター"
+
+#: patterns/pricing.php:44
+msgid "$0"
+msgstr "$0"
+
+#: patterns/pricing.php:47
+msgid "For personal blogs, journals, and open-source documentation."
+msgstr "個人ブログ、ジャーナル、オープンソースドキュメント向け。"
+
+#: patterns/pricing.php:55
+msgid "All 10 core templates & 15 patterns"
+msgstr "全10種のコアテンプレートと15種のパターン"
+
+#: patterns/pricing.php:58
+msgid "Built-in light & dark switcher"
+msgstr "標準のライト＆ダーク切替機能"
+
+#: patterns/pricing.php:61
+msgid "Self-hosted Geist & DM Sans fonts"
+msgstr "セルフホストのGeistおよびDM Sansフォント"
+
+#: patterns/pricing.php:69
+msgid "Choose Starter"
+msgstr "スターターを選ぶ"
+
+#: patterns/pricing.php:87
+msgid "Studio"
+msgstr "スタジオ"
+
+#: patterns/pricing.php:90
+msgid "Most Popular"
+msgstr "人気プラン"
+
+#: patterns/pricing.php:95
+msgid "$49"
+msgstr "$49"
+
+#: patterns/pricing.php:98
+msgid "For growing SaaS teams and independent product studios."
+msgstr "成長中のSaaSチームや独立系プロダクトスタジオ向け。"
+
+#: patterns/pricing.php:106
+msgid "Everything in Starter"
+msgstr "スターターの全機能を含む"
+
+#: patterns/pricing.php:109
+msgid "Curated Global Style Variations"
+msgstr "厳選されたグローバルスタイルバリエーション"
+
+#: patterns/pricing.php:112
+msgid "Priority setup & migration guidance"
+msgstr "優先セットアップ＆移行ガイド"
+
+#: patterns/pricing.php:120
+msgid "Choose Studio"
+msgstr "スタジオを選ぶ"
+
+#: patterns/pricing.php:136
+msgid "Enterprise"
+msgstr "エンタープライズ"
+
+#: patterns/pricing.php:139
+msgid "Custom"
+msgstr "カスタム"
+
+#: patterns/pricing.php:142
+msgid "For multi-brand publishing networks and bespoke design systems."
+msgstr "マルチブランドのパブリッシングネットワークや独自デザインシステム向け。"
+
+#: patterns/pricing.php:150
+msgid "Unlimited multisite deployments"
+msgstr "無制限のマルチサイト展開"
+
+#: patterns/pricing.php:153
+msgid "Custom pattern library workshops"
+msgstr "カスタムパターンライブラリ・ワークショップ"
+
+#: patterns/pricing.php:156
+msgid "Dedicated performance & WCAG audits"
+msgstr "専任のパフォーマンス＆WCAG監査"
+
+#: patterns/pricing.php:164
+msgid "Contact sales"
+msgstr "営業に問い合わせる"
+
+#: patterns/principles-dark.php:24
+msgid "Design Principles"
+msgstr "デザイン原則"
+
+#: patterns/principles-dark.php:27
+msgid "Three rules that do all the work."
+msgstr "すべてを支える3つの原則。"
+
+#: patterns/principles-dark.php:35
+msgid "A clean theme is small on purpose. Three principles, applied honestly, are enough to lift any WordPress site above the template baseline."
+msgstr "クリーンなテーマは意図的に小さく作られています。3つの原則を誠実に適用するだけで、あらゆるWordPressサイトをテンプレート水準から一段引き上げることができます。"
+
+#: patterns/principles-dark.php:51
+msgid "01"
+msgstr "01"
+
+#: patterns/principles-dark.php:54 patterns/principles-dark.php:84
+#: patterns/principles-dark.php:114
+msgid "Principle"
+msgstr "原則"
+
+#: patterns/principles-dark.php:62
+msgid "Whitespace is structure"
+msgstr "余白こそが構造である"
+
+#: patterns/principles-dark.php:65
+msgid "Empty space groups, separates, and breathes. Let generous rhythm replace heavy borders, shadows, and decorative boxes."
+msgstr "余白は要素をまとめ、区切り、呼吸させます。重い枠線や影、装飾的なボックスの代わりに、ゆとりあるリズムを使いましょう。"
+
+#: patterns/principles-dark.php:81
+msgid "02"
+msgstr "02"
+
+#: patterns/principles-dark.php:92
+msgid "Type does the heavy lifting"
+msgstr "タイポグラフィが主役を担う"
+
+#: patterns/principles-dark.php:95
+msgid "Crisp scale contrast between Geist headings, DM Sans prose, and Geist Mono labels lets reading order carry the interface."
+msgstr "Geistの見出し、DM Sansの本文、Geist Monoのラベルによる明快なサイズ対比によって、読む順序そのものがインターフェースを導きます。"
+
+#: patterns/principles-dark.php:111
+msgid "03"
+msgstr "03"
+
+#: patterns/principles-dark.php:122
+msgid "Content stays portable"
+msgstr "コンテンツは常に移植可能に"
+
+#: patterns/principles-dark.php:125
+msgid "Pure WordPress core blocks guarantee your pages remain clean, fast, and intact across every future update."
+msgstr "純粋なWordPressコアブロックのみを使うことで、将来のあらゆるアップデートを経てもページはクリーンで高速なまま維持されます。"
+
+#: patterns/pull-quote.php:20
+msgid "Elena Kovacs · Principal Designer at Northwind"
+msgstr "Elena Kovacs · Northwind プリンシパルデザイナー"
+
+#: patterns/pull-quote.php:20
+msgid "Good typography is invisible until you remove the noise around it — then the writing carries the entire page."
+msgstr "優れたタイポグラフィは周囲のノイズを取り除くまで意識されません。取り除いた瞬間、文章そのものがページ全体を支え始めます。"
+
+#: patterns/spec-strip.php:24
+msgid "Architecture"
+msgstr "アーキテクチャ"
+
+#: patterns/spec-strip.php:27
+msgid "theme.json v3"
+msgstr "theme.json v3"
+
+#: patterns/spec-strip.php:38
+msgid "Geist & DM Sans"
+msgstr "Geist & DM Sans"
+
+#: patterns/spec-strip.php:46
+msgid "Color Modes"
+msgstr "カラーモード"
+
+#: patterns/spec-strip.php:49
+msgid "Light & Dark Native"
+msgstr "ライト＆ダーク標準対応"
+
+#: patterns/spec-strip.php:57
+msgid "Dependencies"
+msgstr "依存関係"
+
+#: patterns/spec-strip.php:60
+msgid "Zero Frameworks"
+msgstr "フレームワーク不使用"
+
+#: patterns/stats-grid.php:27
+msgid "Lighthouse performance"
+msgstr "Lighthouse パフォーマンス"
+
+#: patterns/stats-grid.php:30
+msgid "Self-hosted variable fonts and conditional vanilla scripts keep payloads thin."
+msgstr "セルフホストのバリアブルフォントと条件読み込みのバニラスクリプトがペイロードを軽量に保ちます。"
+
+#: patterns/stats-grid.php:38
+msgid "0"
+msgstr "0"
+
+#: patterns/stats-grid.php:41
+msgid "third-party trackers"
+msgstr "サードパーティ製トラッカー"
+
+#: patterns/stats-grid.php:44
+msgid "No external font CDNs, no icon fonts, and no external JavaScript frameworks."
+msgstr "外部フォントCDNも、アイコンフォントも、外部JavaScriptフレームワークも不使用。"
+
+#: patterns/stats-grid.php:52
+msgid "15+"
+msgstr "15+"
+
+#: patterns/stats-grid.php:55
+msgid "core block patterns"
+msgstr "コアブロックパターン"
+
+#: patterns/stats-grid.php:58
+msgid "Every layout is built exclusively from native WordPress blocks with zero lock-in."
+msgstr "すべてのレイアウトがネイティブなWordPressブロックのみで構築され、ロックインはゼロです。"
+
+#: patterns/testimonials.php:22
+msgid "Testimonials"
+msgstr "お客様の声"
+
+#: patterns/testimonials.php:25
+msgid "Trusted by studios and writers."
+msgstr "スタジオや執筆者からの信頼。"
+
+#: patterns/testimonials.php:37
+msgid "“We migrated our entire product site off a heavy page builder in an afternoon. Lighthouse jumped to 100 and our editorial team loves the Site Editor.”"
+msgstr "「重いページビルダーからプロダクトサイト全体を1日の午後だけで移行できました。Lighthouseスコアは100に跳ね上がり、編集チームもサイトエディターを気に入っています。」"
+
+#: patterns/testimonials.php:42
+msgid "Marek Nowak"
+msgstr "Marek Nowak"
+
+#: patterns/testimonials.php:45
+msgid "CTO · Relay Systems"
+msgstr "CTO · Relay Systems"
+
+#: patterns/testimonials.php:59
+msgid "“Finally a WordPress theme that treats long-form reading and SaaS landing pages with the same level of typographic restraint.”"
+msgstr "「長文の読み物とSaaSランディングページの双方を、同じ水準の抑制されたタイポグラフィで扱えるWordPressテーマにようやく出会えました。」"
+
+#: patterns/testimonials.php:64
+msgid "Hannah Lindqvist"
+msgstr "Hannah Lindqvist"
+
+#: patterns/testimonials.php:67
+msgid "Independent Writer"
+msgstr "独立系ライター"
+
+#: patterns/testimonials.php:81
+msgid "“The dark mode is cohesive, the yearly archive is effortless, and pairing it with Vibetiles made client approvals ten times faster.”"
+msgstr "「ダークモードに統一感があり、年別アーカイブも手間いらず。Vibetilesと組み合わせたことで、クライアント承認が10倍速くなりました。」"
+
+#: patterns/testimonials.php:86
+msgid "David Chen"
+msgstr "David Chen"
+
+#: patterns/testimonials.php:89
+msgid "Founder · Studio Kestrel"
+msgstr "創業者 · Studio Kestrel"
+
+#: patterns/yearly-archive.php:22
+msgid "Index"
+msgstr "インデックス"
+
+#: patterns/yearly-archive.php:25
+msgid "All writing by year."
+msgstr "年別の全記事一覧。"

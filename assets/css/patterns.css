@@ -132,11 +132,11 @@
 .foa-principles-grid > .wp-block-column {
 	display: flex;
 	flex-direction: column;
-	border-right: 1px solid rgba(246, 244, 238, 0.12);
+	border-inline-end: 1px solid rgba(246, 244, 238, 0.12);
 }
 
 .foa-principles-grid > .wp-block-column:last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 .foa-principle-col {
@@ -198,7 +198,7 @@
 
 @media (max-width: 781px) {
 	.foa-principles-grid > .wp-block-column {
-		border-right: none;
+		border-inline-end: none;
 		border-top: 1px solid rgba(246, 244, 238, 0.12);
 	}
 
@@ -253,11 +253,11 @@
 .foa-hairline-matrix .wp-block-column {
 	display: flex;
 	flex-direction: column;
-	border-right: 1px solid var(--foa-border);
+	border-inline-end: 1px solid var(--foa-border);
 }
 
 .foa-hairline-matrix .wp-block-column:last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 .foa-feature-cell {
@@ -301,7 +301,7 @@
 
 @media (max-width: 781px) {
 	.foa-hairline-matrix .wp-block-column {
-		border-right: none;
+		border-inline-end: none;
 		border-top: 1px solid var(--foa-border);
 	}
 
@@ -719,11 +719,11 @@
 .foa-pricing-matrix .wp-block-column {
 	display: flex;
 	flex-direction: column;
-	border-right: 1px solid var(--foa-border);
+	border-inline-end: 1px solid var(--foa-border);
 }
 
 .foa-pricing-matrix .wp-block-column:last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 .foa-pricing-card {
@@ -759,7 +759,7 @@
 
 @media (max-width: 781px) {
 	.foa-pricing-matrix .wp-block-column {
-		border-right: none;
+		border-inline-end: none;
 		border-top: 1px solid var(--foa-border);
 	}
 
@@ -783,11 +783,11 @@
 .foa-hairline-columns > .wp-block-column {
 	display: flex;
 	flex-direction: column;
-	border-right: 1px solid var(--foa-border);
+	border-inline-end: 1px solid var(--foa-border);
 }
 
 .foa-hairline-columns > .wp-block-column:last-child {
-	border-right: none;
+	border-inline-end: none;
 }
 
 .foa-testimonial-item {
@@ -821,7 +821,7 @@
 
 @media (max-width: 781px) {
 	.foa-hairline-columns > .wp-block-column {
-		border-right: none;
+		border-inline-end: none;
 		border-top: 1px solid var(--foa-border);
 	}
 
@@ -946,7 +946,7 @@
 	}
 
 	.foa-portfolio-index-row .has-text-align-right {
-		text-align: left;
+		text-align: start;
 	}
 
 	.foa-gallery-row > .wp-block-column {
