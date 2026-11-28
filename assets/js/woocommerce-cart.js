@@ -69,11 +69,15 @@
 		var selectCart = function () {
 			try {
 				var store = window.wp.data.select( 'wc/store/cart' );
-				if ( store && 'function' === typeof store.getCartData ) {
-					var data = store.getCartData();
-					if ( data && 'number' === typeof data.itemsCount ) {
-						return data.itemsCount;
-					}
+				if ( ! store || 'function' !== typeof store.getCartData ) {
+					return null;
+				}
+				if ( 'function' === typeof store.hasFinishedResolution && ! store.hasFinishedResolution( 'getCartData' ) ) {
+					return null;
+				}
+				var data = store.getCartData();
+				if ( data && 'number' === typeof data.itemsCount ) {
+					return data.itemsCount;
 				}
 			} catch ( e ) {
 				return null;
