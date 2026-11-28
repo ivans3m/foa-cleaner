@@ -711,13 +711,23 @@ msgstr "معرّف الإضافة غير مدعوم."
 msgid "Plugin is not installed yet."
 msgstr "الإضافة غير مثبّتة بعد."
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr "إضافة اختيارية للتجارة الإلكترونية. تفعّل تلقائيًا تنسيق Clean Design لشبكات المنتجات وصفحات المنتج الفردي وسلة التسوق وإتمام الطلب وحساب المستخدم."
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr "مرحباً بك في FoA Cleaner."
 
 #: inc/recommended-plugins.php:436
-msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
-msgstr "اضبط الوضع الفاتح/الداكن الافتراضي، والحركات الدقيقة، والإضافات المرافقة الاختيارية (Vibetiles، Jetpack) في إعدادات القالب."
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
+msgstr "اضبط الوضع الفاتح/الداكن الافتراضي، والحركات الدقيقة، والإضافات المرافقة الاختيارية (Vibetiles، Jetpack، WooCommerce) في إعدادات القالب."
 
 #: inc/recommended-plugins.php:437
 msgid "Open FoA Cleaner Settings"

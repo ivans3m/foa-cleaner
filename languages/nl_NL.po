@@ -703,13 +703,23 @@ msgstr "Niet-ondersteunde plugin-slug."
 msgid "Plugin is not installed yet."
 msgstr "Plugin is nog niet geïnstalleerd."
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr "Optionele e-commerce-uitbreiding. Activeert automatisch de Clean Design-vormgeving voor productrasters, losse producten, winkelwagen, afrekenen en accountpagina’s."
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr "Welkom bij FoA Cleaner."
 
 #: inc/recommended-plugins.php:436
-msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
-msgstr "Configureer standaard licht/donker-modus, micro-animaties en optionele aanvullende plugins (Vibetiles, Jetpack) in de thema-instellingen."
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
+msgstr "Configureer standaard licht/donker-modus, micro-animaties en optionele aanvullende plugins (Vibetiles, Jetpack, WooCommerce) in de thema-instellingen."
 
 #: inc/recommended-plugins.php:437
 msgid "Open FoA Cleaner Settings"

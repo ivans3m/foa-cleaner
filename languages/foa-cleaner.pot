@@ -760,6 +760,16 @@ msgstr ""
 msgid "Plugin is not installed yet."
 msgstr ""
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr ""
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr ""
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr ""
@@ -767,7 +777,7 @@ msgstr ""
 #: inc/recommended-plugins.php:436
 msgid ""
 "Configure default light/dark mode, micro-animations, and optional companion "
-"plugins (Vibetiles, Jetpack) in theme settings."
+"plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
 msgstr ""
 
 #: inc/recommended-plugins.php:437

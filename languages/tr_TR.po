@@ -703,13 +703,23 @@ msgstr "Desteklenmeyen eklenti kısa adı."
 msgid "Plugin is not installed yet."
 msgstr "Eklenti henüz kurulu değil."
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr "İsteğe bağlı e-ticaret eklentisi. Ürün ızgaraları, tekil ürünler, sepet, ödeme ve hesap sayfaları için Clean Design stilini otomatik olarak etkinleştirir."
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr "FoA Cleaner'a hoş geldiniz."
 
 #: inc/recommended-plugins.php:436
-msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
-msgstr "Tema ayarlarında varsayılan aydınlık/karanlık modunu, mikro animasyonları ve isteğe bağlı yardımcı eklentileri (Vibetiles, Jetpack) yapılandırın."
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
+msgstr "Tema ayarlarında varsayılan aydınlık/karanlık modunu, mikro animasyonları ve isteğe bağlı yardımcı eklentileri (Vibetiles, Jetpack, WooCommerce) yapılandırın."
 
 #: inc/recommended-plugins.php:437
 msgid "Open FoA Cleaner Settings"

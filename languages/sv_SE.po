@@ -703,13 +703,23 @@ msgstr "Tilläggssluggen stöds inte."
 msgid "Plugin is not installed yet."
 msgstr "Tillägget är inte installerat ännu."
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr "Valfritt e-handelstillägg. Aktiverar automatiskt Clean Design-utseende för produktrutnät, enskilda produkter, varukorg, kassa och kontosidor."
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr "Välkommen till FoA Cleaner."
 
 #: inc/recommended-plugins.php:436
-msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
-msgstr "Konfigurera standardläge för ljust/mörkt, mikroanimationer och valfria tillägg (Vibetiles, Jetpack) i temats inställningar."
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
+msgstr "Konfigurera standardläge för ljust/mörkt, mikroanimationer och valfria tillägg (Vibetiles, Jetpack, WooCommerce) i temats inställningar."
 
 #: inc/recommended-plugins.php:437
 msgid "Open FoA Cleaner Settings"

@@ -703,13 +703,23 @@ msgstr "Identifiant d’extension non pris en charge."
 msgid "Plugin is not installed yet."
 msgstr "L’extension n’est pas encore installée."
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr "Extension e-commerce optionnelle. Active automatiquement le style Clean Design pour les grilles de produits, les fiches produit, le panier, la commande et les pages de compte."
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr "Bienvenue dans FoA Cleaner."
 
 #: inc/recommended-plugins.php:436
-msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
-msgstr "Configurez le mode clair/sombre par défaut, les micro-animations et les extensions compagnon facultatives (Vibetiles, Jetpack) dans les réglages du thème."
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
+msgstr "Configurez le mode clair/sombre par défaut, les micro-animations et les extensions compagnon facultatives (Vibetiles, Jetpack, WooCommerce) dans les réglages du thème."
 
 #: inc/recommended-plugins.php:437
 msgid "Open FoA Cleaner Settings"

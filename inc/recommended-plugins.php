@@ -32,12 +32,19 @@ function foa_cleaner_get_recommended_plugins(): array {
 			'summary'    => __( 'Live color palettes, typography, and light/dark style exploration for visitors and site owners. FoA Cleaner automatically hands off color switching when active.', 'foa-cleaner' ),
 			'wp_org_url' => 'https://wordpress.org/plugins/vibetiles/',
 		),
-		'jetpack'   => array(
+		'jetpack'     => array(
 			'slug'       => 'jetpack',
 			'file'       => 'jetpack/jetpack.php',
 			'name'       => __( 'Jetpack', 'foa-cleaner' ),
 			'summary'    => __( 'Optional companion for Portfolio Projects (jetpack-portfolio) and the Markdown block for structured CV and documentation pages.', 'foa-cleaner' ),
 			'wp_org_url' => 'https://wordpress.org/plugins/jetpack/',
+		),
+		'woocommerce' => array(
+			'slug'       => 'woocommerce',
+			'file'       => 'woocommerce/woocommerce.php',
+			'name'       => __( 'WooCommerce', 'foa-cleaner' ),
+			'summary'    => __( 'Optional e-commerce companion. Automatically activates Clean Design styling for product grids, single products, cart, checkout, and account pages.', 'foa-cleaner' ),
+			'wp_org_url' => 'https://wordpress.org/plugins/woocommerce/',
 		),
 	);
 }
@@ -433,7 +440,7 @@ function foa_cleaner_welcome_notice(): void {
 	<div class="notice notice-info is-dismissible foa-welcome-notice" data-foa-dismiss-nonce="<?php echo esc_attr( $nonce ); ?>">
 		<p>
 			<strong><?php esc_html_e( 'Welcome to FoA Cleaner.', 'foa-cleaner' ); ?></strong>
-			<?php esc_html_e( 'Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings.', 'foa-cleaner' ); ?>
+			<?php esc_html_e( 'Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings.', 'foa-cleaner' ); ?>
 			<a href="<?php echo esc_url( $settings_url ); ?>" class="button button-secondary" style="margin-left:8px;vertical-align:baseline;"><?php esc_html_e( 'Open FoA Cleaner Settings', 'foa-cleaner' ); ?></a>
 		</p>
 	</div>

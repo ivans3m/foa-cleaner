@@ -42,6 +42,7 @@ $foa_cleaner_includes = array(
 	'inc/toc.php',
 	'inc/cv.php',
 	'inc/cv-importer.php',
+	'inc/woocommerce.php',
 );
 
 foreach ( $foa_cleaner_includes as $foa_cleaner_file ) {

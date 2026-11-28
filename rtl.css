@@ -76,7 +76,16 @@ html[dir="rtl"] .foa-article-content table th,
 html[dir="rtl"] .wp-block-table.is-style-comparison thead th,
 html[dir="rtl"] .wp-block-table.is-style-comparison tbody td:first-child,
 html[dir="rtl"] .foa-principle-tag,
-html[dir="rtl"] :is(.foa-cv, .is-style-cv) h2 {
+html[dir="rtl"] :is(.foa-cv, .is-style-cv) h2,
+html[dir="rtl"] .woocommerce span.onsale,
+html[dir="rtl"] .wc-block-components-product-sale-badge,
+html[dir="rtl"] .wc-block-grid__product-onsale,
+html[dir="rtl"] .wc-block-cart-items__header,
+html[dir="rtl"] .wc-block-cart__totals-title,
+html[dir="rtl"] .woocommerce table.shop_table thead th,
+html[dir="rtl"] .woocommerce table.shop_attributes th,
+html[dir="rtl"] .woocommerce ul.order_details li,
+html[dir="rtl"] .woocommerce-account fieldset legend {
 	letter-spacing: 0;
 }
 

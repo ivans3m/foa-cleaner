@@ -701,12 +701,22 @@ msgstr "サポートされていないプラグインスラッグです。"
 msgid "Plugin is not installed yet."
 msgstr "プラグインはまだインストールされていません。"
 
+#: inc/recommended-plugins.php:45
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: inc/recommended-plugins.php:46
+msgid ""
+"Optional e-commerce companion. Automatically activates Clean Design styling "
+"for product grids, single products, cart, checkout, and account pages."
+msgstr "オプションのEC連携プラグインです。商品グリッド、個別商品、カート、購入手続き、マイアカウントの各ページに Clean Design のスタイルを自動的に適用します。"
+
 #: inc/recommended-plugins.php:435
 msgid "Welcome to FoA Cleaner."
 msgstr "FoA Cleanerへようこそ。"
 
 #: inc/recommended-plugins.php:436
-msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack) in theme settings."
+msgid "Configure default light/dark mode, micro-animations, and optional companion plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
 msgstr "テーマ設定で、デフォルトのライト／ダークモード、マイクロアニメーション、およびオプションの連携プラグイン（Vibetiles、Jetpack）を構成できます。"
 
 #: inc/recommended-plugins.php:437
