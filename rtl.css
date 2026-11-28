@@ -36,6 +36,12 @@ html[dir="rtl"] .foa-portfolio-index-row .has-text-align-right {
 	text-align: left;
 }
 
+/* 4b. WooCommerce catalog sorting select chevron mirrors to left in RTL */
+html[dir="rtl"] .woocommerce .woocommerce-ordering select,
+html[dir="rtl"] .wp-block-woocommerce-catalog-sorting select {
+	background-position: left 0.875rem center;
+}
+
 @media (max-width: 781px) {
 	html[dir="rtl"] .foa-portfolio-index-row .has-text-align-right {
 		text-align: start;
