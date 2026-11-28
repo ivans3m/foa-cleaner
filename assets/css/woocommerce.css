@@ -248,7 +248,7 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	align-items: center;
 	float: none;
 	margin-inline-start: auto;
-	padding: 0.4375rem 0.875rem;
+	padding: 0.4375rem 0.875rem !important;
 	border: 1px solid var(--foa-border-strong);
 	border-radius: var(--foa-radius-control);
 	background-color: var(--foa-bg);
