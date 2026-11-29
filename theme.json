@@ -100,7 +100,7 @@
 				{
 					"slug": "contrast-muted",
 					"name": "Muted Text",
-					"color": "#A8A49F"
+					"color": "#6E6A63"
 				},
 				{
 					"slug": "border",
@@ -120,12 +120,12 @@
 				{
 					"slug": "foa-blue",
 					"name": "FoA Blue",
-					"color": "#2E70FF"
+					"color": "#2463EB"
 				},
 				{
 					"slug": "foa-blue-hover",
 					"name": "FoA Blue Hover",
-					"color": "#1D5CE6"
+					"color": "#1A4FD6"
 				}
 			]
 		},

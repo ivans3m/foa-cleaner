@@ -106,21 +106,26 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 /* Breadcrumbs */
 .wp-block-woocommerce-breadcrumbs {
 	width: 100%;
-	max-width: var(--wp--style--global--wide-size, 1200px);
+	max-width: var(--wp--style--global--wide-size, 1200px) !important;
 	margin-inline: auto;
+	align-self: stretch;
+	text-align: start;
 }
 
 .woocommerce .woocommerce-breadcrumb,
-.wc-block-breadcrumbs {
+.wc-block-breadcrumbs,
+.wp-block-woocommerce-breadcrumbs .woocommerce-breadcrumb {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: flex-start;
 	gap: 0.25rem;
 	margin: 0 0 var(--wp--preset--spacing--md);
 	font-family: var(--wp--preset--font-family--mono);
 	font-size: var(--wp--preset--font-size--xs);
 	letter-spacing: 0.02em;
 	color: var(--foa-text-muted);
+	text-align: start;
 }
 
 .woocommerce .woocommerce-breadcrumb a,
@@ -655,6 +660,9 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	position: absolute;
 	top: 0.875rem;
 	inset-inline-end: 0.875rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	width: 2.25rem;
 	height: 2.25rem;
 	border-radius: var(--foa-radius-pill);
@@ -662,6 +670,25 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	border: 1px solid var(--foa-border);
 	color: var(--foa-text);
 	box-shadow: var(--foa-shadow-card);
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger img.emoji {
+	width: 1rem !important;
+	height: 1rem !important;
+	margin: 0 !important;
+	display: block;
+}
+
+:root:is([data-foa-theme="dark"], [data-foa-variation-scheme="dark"]:not([data-foa-theme="light"]), [data-theme$="-dark"]) .woocommerce div.product div.images .woocommerce-product-gallery__trigger img.emoji {
+	filter: invert(1) brightness(1.15);
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger::before {
+	border-color: var(--foa-text);
+}
+
+.woocommerce div.product div.images .woocommerce-product-gallery__trigger::after {
+	background-color: var(--foa-text);
 }
 
 .woocommerce div.product div.images .flex-control-thumbs {
@@ -708,6 +735,22 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	font-weight: 500;
 	color: var(--foa-text);
 	margin: 0 0 var(--wp--preset--spacing--md);
+}
+
+.woocommerce div.product p.price del,
+.woocommerce div.product span.price del,
+.wp-block-woocommerce-product-price .wc-block-components-product-price del {
+	color: var(--foa-text-muted);
+	font-weight: 400;
+	opacity: 0.85;
+	margin-inline-end: 0.5rem;
+}
+
+.woocommerce div.product p.price ins,
+.woocommerce div.product span.price ins,
+.wp-block-woocommerce-product-price .wc-block-components-product-price ins {
+	text-decoration: none;
+	background: transparent;
 }
 
 .woocommerce div.product .woocommerce-product-rating {
@@ -866,6 +909,13 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	font-family: var(--wp--preset--font-family--mono);
 	font-size: var(--wp--preset--font-size--xs);
 	color: var(--foa-text-muted);
+}
+
+.wp-block-woocommerce-product-meta .wc-block-components-product-sku {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.375rem;
+	white-space: nowrap;
 }
 
 .woocommerce div.product .product_meta a,
@@ -1400,6 +1450,17 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	border-radius: var(--foa-radius-control);
 }
 
+.wc-blocks-components-select .wc-blocks-components-select__container {
+	background-color: var(--foa-bg);
+	border-radius: var(--foa-radius-control);
+	overflow: hidden;
+}
+
+.wc-blocks-components-select .wc-blocks-components-select__expand {
+	fill: var(--foa-text-secondary);
+	color: var(--foa-text-secondary);
+}
+
 .wc-block-components-text-input label,
 .wc-blocks-components-select .wc-blocks-components-select__label {
 	color: var(--foa-text-secondary);
@@ -1449,6 +1510,17 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	background-color: var(--foa-surface);
 }
 
+.wc-block-components-radio-control .wc-block-components-radio-control__input {
+	background-color: var(--foa-bg);
+	border-color: var(--foa-border-strong);
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control__input:checked {
+	background-color: var(--foa-bg);
+	border-color: var(--foa-text);
+}
+
+.wc-block-components-radio-control .wc-block-components-radio-control__input:checked::before,
 .wc-block-components-radio-control__input:checked::before {
 	background-color: var(--foa-text);
 }
@@ -1462,6 +1534,10 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 .wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:checked {
 	background-color: var(--foa-text);
 	border-color: var(--foa-text);
+}
+
+.wc-block-components-checkbox .wc-block-components-checkbox__mark {
+	fill: var(--foa-bg);
 }
 
 .wc-block-components-panel__button {
@@ -1522,6 +1598,22 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 .woocommerce form .form-row textarea,
 .woocommerce form .form-row select {
 	width: 100%;
+	background-color: var(--foa-bg);
+	color: var(--foa-text);
+	border: 1px solid var(--foa-border-strong);
+	border-radius: var(--foa-radius-control);
+	padding: 0.6875rem 0.875rem;
+	font-size: var(--wp--preset--font-size--sm);
+	line-height: 1.5;
+	transition: border-color var(--foa-transition), box-shadow var(--foa-transition);
+}
+
+.woocommerce form .form-row input.input-text:focus,
+.woocommerce form .form-row textarea:focus,
+.woocommerce form .form-row select:focus {
+	outline: none;
+	border-color: var(--foa-text);
+	box-shadow: 0 0 0 3px var(--foa-focus-ring);
 }
 
 .select2-container--default .select2-selection--single {
@@ -1768,6 +1860,12 @@ button.wc-block-components-button.wc-block-components-checkout-place-order-butto
 	top: 50%;
 	transform: translateY(-50%);
 	inset-inline-end: 0.75rem;
+	color: var(--foa-text-secondary);
+}
+
+.woocommerce form.login .show-password-input:hover,
+.woocommerce form.register .show-password-input:hover {
+	color: var(--foa-text);
 }
 
 /* Authenticated Account Dashboard Layout */

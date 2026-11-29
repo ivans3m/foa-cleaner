@@ -174,7 +174,7 @@
 	font-size: 0.6875rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: rgba(246, 244, 238, 0.45);
+	color: rgba(246, 244, 238, 0.68);
 	margin: 0;
 }
 
@@ -377,11 +377,19 @@
 .foa-portfolio-query-grid .wp-block-post {
 	display: flex;
 	flex-direction: column;
-	gap: var(--wp--preset--spacing--sm);
+	gap: 0.625rem;
+}
+
+.foa-portfolio-query-grid .wp-block-post > :is(.foa-portfolio-meta, .wp-block-post-title, .wp-block-post-excerpt) {
+	margin-block: 0;
+}
+
+.foa-portfolio-query-grid .wp-block-post .wp-block-post-excerpt__excerpt {
+	margin: 0;
 }
 
 .foa-portfolio-query-grid .wp-block-post-featured-image {
-	margin: 0;
+	margin: 0 0 0.25rem;
 	overflow: hidden;
 	border-radius: var(--foa-radius-card);
 	border: 1px solid var(--foa-border);
@@ -741,6 +749,12 @@
 	background-color: var(--foa-surface);
 }
 
+.foa-pricing-card > .wp-block-group:first-child > :first-child {
+	min-height: 1.75rem;
+	display: flex;
+	align-items: center;
+}
+
 .foa-pricing-amount {
 	font-family: var(--wp--preset--font-family--display);
 	font-size: clamp(2.5rem, 4vw, 3.5rem);
@@ -871,7 +885,7 @@
 }
 
 .foa-cta-dark-band .is-style-overline {
-	color: rgba(246, 244, 238, 0.5);
+	color: rgba(246, 244, 238, 0.68);
 }
 
 /* Borderless Editorial Blog Grid */

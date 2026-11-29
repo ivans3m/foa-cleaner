@@ -51,13 +51,24 @@ function foa_cleaner_vibetiles_palette_sync( string $css, array $palette ): stri
 	unset( $palette );
 
 	$sync = "\n:root[data-chosen] {\n"
-		. "\t--foa-accent-solid: var(--accent, var(--wp--preset--color--foa-blue, #2E70FF));\n"
+		. "\t--foa-accent-solid: var(--accent, var(--wp--preset--color--foa-blue, #2463EB));\n"
 		. "\t--foa-accent-solid-hover: color-mix(in srgb, var(--foa-accent-solid) 86%, #000000);\n"
 		. "}\n"
 		. ":root[data-theme$=\"-dark\"][data-chosen] :is(.has-contrast-background-color, .is-style-dark-band) {\n"
 		. "\tbackground-color: color-mix(in srgb, var(--surface-base, #171613) 90%, #FFFFFF) !important;\n"
 		. "\tcolor: var(--text-primary, #F6F4EE);\n"
 		. "\tborder-color: var(--line, #262420);\n"
+		. "}\n"
+		. ":root[data-theme$=\"-dark\"][data-chosen] :is(.has-contrast-background-color, .is-style-dark-band) :is(h1, h2, h3, h4, h5, h6) {\n"
+		. "\tcolor: var(--text-primary, #F6F4EE);\n"
+		. "}\n"
+		. ":root[data-theme$=\"-dark\"][data-chosen] :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-light .wp-block-button__link {\n"
+		. "\tbackground-color: var(--text-primary, #F6F4EE) !important;\n"
+		. "\tborder-color: var(--text-primary, #F6F4EE) !important;\n"
+		. "\tcolor: var(--surface-base, #161616) !important;\n"
+		. "}\n"
+		. ":root[data-theme$=\"-dark\"][data-chosen] :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-ghost .wp-block-button__link {\n"
+		. "\tcolor: var(--text-primary, #F6F4EE) !important;\n"
 		. "}\n";
 
 	return $css . $sync;
@@ -82,8 +93,24 @@ function foa_cleaner_vibetiles_other_side_sync( string $css, array $palette, str
 		$gate  = ':root[data-theme$="-dark"]:not([data-chosen]):not([data-colours])';
 		$css  .= "\n" . $gate . " :is(.has-contrast-background-color, .is-style-dark-band) {\n"
 			. "\tbackground-color: color-mix(in srgb, var(--wp--preset--color--surface, #171613) 90%, #FFFFFF) !important;\n"
-			. "\tcolor: var(--wp--preset--color--surface-dark-text, #F6F4EE);\n"
+			. "\tcolor: var(--wp--preset--color--contrast, #F6F4EE);\n"
 			. "\tborder-color: var(--wp--preset--color--border, #262420);\n"
+			. "}\n"
+			. $gate . " :is(.has-contrast-background-color, .is-style-dark-band) :is(h1, h2, h3, h4, h5, h6) {\n"
+			. "\tcolor: var(--wp--preset--color--contrast, #F6F4EE);\n"
+			. "}\n"
+			. $gate . " :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-light .wp-block-button__link {\n"
+			. "\tbackground-color: var(--wp--preset--color--contrast, #F6F4EE) !important;\n"
+			. "\tborder-color: var(--wp--preset--color--contrast, #F6F4EE) !important;\n"
+			. "\tcolor: var(--wp--preset--color--base, #161616) !important;\n"
+			. "}\n"
+			. $gate . " :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-light .wp-block-button__link:hover {\n"
+			. "\tbackground-color: #FFFFFF !important;\n"
+			. "\tborder-color: #FFFFFF !important;\n"
+			. "\tcolor: #0F0E0C !important;\n"
+			. "}\n"
+			. $gate . " :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-ghost .wp-block-button__link {\n"
+			. "\tcolor: var(--wp--preset--color--contrast, #F6F4EE) !important;\n"
 			. "}\n";
 	}
 
