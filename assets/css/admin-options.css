@@ -148,11 +148,7 @@
 	color: #b32d2e;
 }
 
-/* Inline Jetpack Install / Activate link next to disabled integration fields */
-.foa-field-disabled {
-	color: #646970;
-}
-
+/* Inline Jetpack Install / Activate or Settings link next to integration status badges */
 .foa-inline-plugin-action {
 	display: inline-block;
 	margin-inline-start: 8px;

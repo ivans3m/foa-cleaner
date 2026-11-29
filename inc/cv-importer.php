@@ -77,6 +77,21 @@ function foa_cleaner_is_cv_importer_enabled(): bool {
 }
 
 /**
+ * Check whether WordPress / server settings currently allow `.md` uploads.
+ *
+ * Uses `wp_check_filetype()` against `get_allowed_mime_types()` without
+ * modifying global `upload_mimes` rules.
+ *
+ * @since 1.1.0
+ *
+ * @return bool True when `.md` is permitted by current WordPress upload rules.
+ */
+function foa_cleaner_is_markdown_upload_allowed(): bool {
+	$checked = wp_check_filetype( 'cv.md' );
+	return ! empty( $checked['ext'] ) && ! empty( $checked['type'] );
+}
+
+/**
  * Strip surrounding YAML quotes from a scalar string.
  *
  * @since 1.1.0
@@ -118,7 +133,7 @@ function foa_cleaner_parse_cv_markdown( string $raw ) {
 	}
 
 	if ( false !== strpos( $raw, "\0" ) ) {
-		return new WP_Error( 'foa_cv_binary', __( 'Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md) file.', 'foa-cleaner' ) );
+		return new WP_Error( 'foa_cv_binary', __( 'Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md or .txt) file.', 'foa-cleaner' ) );
 	}
 
 	// Strip UTF-8 BOM if present and normalize line endings.
@@ -524,9 +539,12 @@ function foa_cleaner_build_public_cv_markdown( array $parsed ): string {
 }
 
 /**
- * Store a validated, sanitized public `.md` CV file and register it in the
- * WordPress Media Library (`text/markdown`) using a strictly scoped `upload_mimes`
- * filter (never modifying global site upload rules).
+ * Store a validated, sanitized public CV Markdown copy in the WordPress Media Library
+ * without modifying `upload_mimes`.
+ *
+ * Stores as `.md` when WordPress/server settings allow `.md` uploads, or falls back
+ * to `.txt` (`text/plain`, allowed by default in WordPress) while the CV header link
+ * adds `download="cv.md"` on the frontend so visitors still download `cv.md`.
  *
  * Called after `foa_cleaner_parse_cv_markdown()` succeeds so visitors and AI agents
  * can always download the sanitized Markdown CV (either via the subtle `Download CV.md`
@@ -551,20 +569,16 @@ function foa_cleaner_store_cv_markdown_file( array $parsed, string $filename ) {
 
 	$public_md = foa_cleaner_build_public_cv_markdown( $parsed );
 
-	// WordPress core's default upload_mimes does not include `.md`, which causes
-	// wp_upload_bits() to reject it with "Sorry, you are not allowed to upload this file type."
-	// Allow `text/markdown` strictly for this sanitized write, then remove immediately.
-	$allow_md_mime = static function ( array $mimes ): array {
-		$mimes['md'] = 'text/markdown';
-		return $mimes;
-	};
-
-	add_filter( 'upload_mimes', $allow_md_mime, 99 );
-	try {
-		$uploaded = wp_upload_bits( $safe_base . '.md', null, $public_md );
-	} finally {
-		remove_filter( 'upload_mimes', $allow_md_mime, 99 );
+	if ( foa_cleaner_is_markdown_upload_allowed() ) {
+		$checked   = wp_check_filetype( 'cv.md' );
+		$ext       = 'md';
+		$mime_type = ! empty( $checked['type'] ) ? (string) $checked['type'] : 'text/markdown';
+	} else {
+		$ext       = 'txt';
+		$mime_type = 'text/plain';
 	}
+
+	$uploaded = wp_upload_bits( $safe_base . '.' . $ext, null, $public_md );
 
 	if ( ! empty( $uploaded['error'] ) || empty( $uploaded['file'] ) || empty( $uploaded['url'] ) ) {
 		$msg = ! empty( $uploaded['error'] )
@@ -576,7 +590,7 @@ function foa_cleaner_store_cv_markdown_file( array $parsed, string $filename ) {
 	$attachment_id = wp_insert_attachment(
 		array(
 			'guid'           => (string) $uploaded['url'],
-			'post_mime_type' => 'text/markdown',
+			'post_mime_type' => $mime_type,
 			'post_title'     => sanitize_file_name( pathinfo( (string) $uploaded['file'], PATHINFO_FILENAME ) ),
 			'post_content'   => '',
 			'post_status'    => 'inherit',
@@ -687,8 +701,8 @@ function foa_cleaner_build_cv_page_blocks( array $parsed, string $download_url =
 		} else {
 			$blocks[] = '<!-- wp:buttons {"className":"foa-cv-no-print"} -->';
 			$blocks[] = '<div class="wp-block-buttons foa-cv-no-print">';
-			$blocks[] = '<!-- wp:button {"className":"is-style-ghost"} -->';
-			$blocks[] = '<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="' . $safe_url . '">' . esc_html( $btn_label ) . '</a></div>';
+			$blocks[] = '<!-- wp:button {"className":"is-style-ghost foa-cv-md-download"} -->';
+			$blocks[] = '<div class="wp-block-button is-style-ghost foa-cv-md-download"><a class="wp-block-button__link wp-element-button" href="' . $safe_url . '">' . esc_html( $btn_label ) . '</a></div>';
 			$blocks[] = '<!-- /wp:button -->';
 			$blocks[] = '</div>';
 			$blocks[] = '<!-- /wp:buttons -->';
@@ -845,7 +859,7 @@ function foa_cleaner_render_cv_builder_panel(): void {
 		<?php if ( ! $enabled ) : ?>
 			<div class="foa-cv-panel__body">
 				<button type="button" class="button button-secondary" disabled="disabled"><?php esc_html_e( 'Upload CV Markdown', 'foa-cleaner' ); ?></button>
-				<span class="foa-plugin-active-note"><?php esc_html_e( 'Activate Jetpack and enable "Jetpack Markdown (for CV)" above to unlock CV import.', 'foa-cleaner' ); ?></span>
+				<span class="foa-plugin-active-note"><?php esc_html_e( 'Activate Jetpack and enable Markdown in Jetpack Settings → Writing to unlock CV import.', 'foa-cleaner' ); ?></span>
 			</div>
 		<?php else : ?>
 			<div class="foa-cv-panel__body" data-foa-cv-state-container>
@@ -912,7 +926,12 @@ function foa_cleaner_render_cv_upload_modal(): void {
 		return;
 	}
 
-	$ref_url = foa_cleaner_get_cv_format_reference_url();
+	$ref_url    = foa_cleaner_get_cv_format_reference_url();
+	$md_allowed = foa_cleaner_is_markdown_upload_allowed();
+	$md_accept  = $md_allowed ? '.md,.markdown,.txt,text/markdown,text/plain' : '.txt,text/plain';
+	$md_tooltip = $md_allowed
+		? ''
+		: __( '.md file upload is not allowed by server settings, use a .txt file instead.', 'foa-cleaner' );
 	?>
 	<dialog class="foa-modal" id="foa-cv-upload-modal" aria-labelledby="foa-cv-modal-title">
 		<div class="foa-modal__header">
@@ -928,9 +947,30 @@ function foa_cleaner_render_cv_upload_modal(): void {
 				</p>
 
 				<div class="foa-modal__field">
-					<label for="foa-cv-md-file"><?php esc_html_e( 'CV Markdown File (.md)', 'foa-cleaner' ); ?> <span class="required">*</span></label>
-					<input type="file" id="foa-cv-md-file" name="cv_markdown" accept=".md,.markdown,.txt,text/markdown,text/plain" required />
-					<p class="description"><?php esc_html_e( 'UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden automatically on the frontend.', 'foa-cleaner' ); ?></p>
+					<label for="foa-cv-md-file">
+						<?php echo $md_allowed ? esc_html__( 'CV Markdown File (.md)', 'foa-cleaner' ) : esc_html__( 'CV Markdown File (.txt)', 'foa-cleaner' ); ?>
+						<span class="required">*</span>
+					</label>
+					<input
+						type="file"
+						id="foa-cv-md-file"
+						name="cv_markdown"
+						accept="<?php echo esc_attr( $md_accept ); ?>"
+						<?php if ( '' !== $md_tooltip ) : ?>
+							title="<?php echo esc_attr( $md_tooltip ); ?>"
+						<?php endif; ?>
+						required
+					/>
+					<p class="description">
+						<?php
+						if ( ! $md_allowed ) {
+							echo '<strong>' . esc_html( $md_tooltip ) . '</strong> ';
+							esc_html_e( 'Visitors will still download it as cv.md.', 'foa-cleaner' );
+							echo ' ';
+						}
+						esc_html_e( 'UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden automatically on the frontend.', 'foa-cleaner' );
+						?>
+					</p>
 				</div>
 
 				<div class="foa-modal__field">
@@ -990,8 +1030,11 @@ function foa_cleaner_ajax_create_cv_page(): void {
 	$md_file = isset( $_FILES['cv_markdown'] ) && is_array( $_FILES['cv_markdown'] ) ? $_FILES['cv_markdown'] : null;
 
 	if ( ! $md_file || empty( $md_file['tmp_name'] ) || ! is_uploaded_file( (string) $md_file['tmp_name'] ) ) {
+		$missing_msg = foa_cleaner_is_markdown_upload_allowed()
+			? __( 'Please select a Markdown (.md or .txt) file to upload.', 'foa-cleaner' )
+			: __( 'Please select a plain-text (.txt) CV Markdown file to upload.', 'foa-cleaner' );
 		wp_send_json_error(
-			array( 'message' => __( 'Please select a Markdown (.md) file to upload.', 'foa-cleaner' ) ),
+			array( 'message' => $missing_msg ),
 			400
 		);
 	}
@@ -1011,11 +1054,16 @@ function foa_cleaner_ajax_create_cv_page(): void {
 		);
 	}
 
-	$md_name = isset( $md_file['name'] ) ? sanitize_file_name( wp_unslash( (string) $md_file['name'] ) ) : '';
-	$md_ext  = strtolower( pathinfo( $md_name, PATHINFO_EXTENSION ) );
-	if ( ! in_array( $md_ext, array( 'md', 'markdown', 'txt' ), true ) ) {
+	$md_allowed   = foa_cleaner_is_markdown_upload_allowed();
+	$allowed_exts = $md_allowed ? array( 'md', 'markdown', 'txt' ) : array( 'txt' );
+	$md_name      = isset( $md_file['name'] ) ? sanitize_file_name( wp_unslash( (string) $md_file['name'] ) ) : '';
+	$md_ext       = strtolower( pathinfo( $md_name, PATHINFO_EXTENSION ) );
+	if ( ! in_array( $md_ext, $allowed_exts, true ) ) {
+		$ext_err = $md_allowed
+			? __( 'Only .md, .markdown, or .txt files are allowed.', 'foa-cleaner' )
+			: __( '.md file upload is not allowed by server settings, use a .txt file instead.', 'foa-cleaner' );
 		wp_send_json_error(
-			array( 'message' => __( 'Only .md, .markdown, or .txt files are allowed.', 'foa-cleaner' ) ),
+			array( 'message' => $ext_err ),
 			400
 		);
 	}

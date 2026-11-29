@@ -64,7 +64,15 @@ function foa_cleaner_setup(): void {
 		array( 'aside', 'quote', 'link', 'status' )
 	);
 
-	if ( foa_cleaner_is_jetpack_portfolio_enabled() ) {
+	/**
+	 * Filter whether FoA Cleaner declares theme support for Jetpack Portfolios
+	 * when Jetpack is active.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param bool $enabled True to call `add_theme_support( 'jetpack-portfolio' )`.
+	 */
+	if ( foa_cleaner_is_jetpack_active() && (bool) apply_filters( 'foa_cleaner_enable_jetpack_portfolio', true ) ) {
 		add_theme_support( 'jetpack-portfolio' );
 	}
 

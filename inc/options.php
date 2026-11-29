@@ -21,15 +21,13 @@ define( 'FOA_CLEANER_OPTION_KEY', 'foa_cleaner_options' );
  *
  * @since 0.1.0
  *
- * @return array{default_color_mode: string, enable_motion: bool, toc_mode: string, enable_jetpack_portfolio: bool, enable_jetpack_markdown: bool}
+ * @return array{default_color_mode: string, enable_motion: bool, toc_mode: string}
  */
 function foa_cleaner_option_defaults(): array {
 	return array(
-		'default_color_mode'       => 'light',
-		'enable_motion'            => true,
-		'toc_mode'                 => 'long',
-		'enable_jetpack_portfolio' => false,
-		'enable_jetpack_markdown'  => false,
+		'default_color_mode' => 'light',
+		'enable_motion'      => true,
+		'toc_mode'           => 'long',
 	);
 }
 
@@ -38,7 +36,7 @@ function foa_cleaner_option_defaults(): array {
  *
  * @since 0.1.0
  *
- * @return array{default_color_mode: string, enable_motion: bool, toc_mode: string, enable_jetpack_portfolio: bool, enable_jetpack_markdown: bool}
+ * @return array{default_color_mode: string, enable_motion: bool, toc_mode: string}
  */
 function foa_cleaner_get_options(): array {
 	$defaults = foa_cleaner_option_defaults();
@@ -183,38 +181,31 @@ function foa_cleaner_get_toc_mode(): string {
 }
 
 /**
- * Check whether optional Jetpack Portfolio theme support is enabled.
+ * Check whether optional Jetpack Portfolio support is currently active.
  *
- * Jetpack v14.4+ hides Custom Content Types in block themes unless the theme
- * declares `jetpack-portfolio` support or the option was already enabled.
+ * Read-only check against declared `jetpack-portfolio` theme support and
+ * Jetpack's own `jetpack_portfolio` option (FoA Cleaner never mutates
+ * third-party plugin options).
  *
  * @since 1.1.0
  *
- * @return bool True when Jetpack Portfolio theme support should be declared.
+ * @return bool True when Jetpack Portfolio support is active.
  */
 function foa_cleaner_is_jetpack_portfolio_enabled(): bool {
-	$options = foa_cleaner_get_options();
-	$enabled = ! empty( $options['enable_jetpack_portfolio'] );
-
-	if ( foa_cleaner_is_jetpack_active() ) {
-		$jp_value = get_option( 'jetpack_portfolio', null );
-		if ( null !== $jp_value ) {
-			$enabled = '1' === (string) $jp_value || true === $jp_value;
-		}
+	if ( ! foa_cleaner_is_jetpack_active() ) {
+		return false;
 	}
 
-	/**
-	 * Filter whether FoA Cleaner declares theme support for Jetpack Portfolios.
-	 *
-	 * @since 1.1.0
-	 *
-	 * @param bool $enabled True to call `add_theme_support( 'jetpack-portfolio' )`.
-	 */
-	return (bool) apply_filters( 'foa_cleaner_enable_jetpack_portfolio', $enabled );
+	$jp_value = get_option( 'jetpack_portfolio', '' );
+	$enabled  = current_theme_supports( 'jetpack-portfolio' )
+		|| '1' === (string) $jp_value
+		|| true === $jp_value;
+
+	return $enabled;
 }
 
 /**
- * Check whether Jetpack Markdown is currently enabled (mirrored from Jetpack).
+ * Check whether Jetpack Markdown is currently enabled (read-only).
  *
  * @since 1.1.0
  *
@@ -244,18 +235,13 @@ function foa_cleaner_is_jetpack_markdown_enabled(): bool {
 /**
  * Sanitize theme options before saving to the database.
  *
- * Preserves Jetpack integration preferences when Jetpack is inactive so
- * disabled checkboxes are not inadvertently cleared on unrelated saves.
- *
  * @since 0.1.0
  *
  * @param mixed $input Raw submitted form values.
- * @return array{default_color_mode: string, enable_motion: bool, toc_mode: string, enable_jetpack_portfolio: bool, enable_jetpack_markdown: bool} Sanitized option array.
+ * @return array{default_color_mode: string, enable_motion: bool, toc_mode: string} Sanitized option array.
  */
 function foa_cleaner_sanitize_options( $input ): array {
-	$defaults       = foa_cleaner_option_defaults();
-	$existing       = foa_cleaner_get_options();
-	$jetpack_active = foa_cleaner_is_jetpack_active();
+	$defaults = foa_cleaner_option_defaults();
 
 	if ( ! is_array( $input ) ) {
 		return $defaults;
@@ -268,137 +254,11 @@ function foa_cleaner_sanitize_options( $input ): array {
 	$toc_mode    = isset( $input['toc_mode'] ) ? sanitize_key( (string) $input['toc_mode'] ) : $defaults['toc_mode'];
 
 	return array(
-		'default_color_mode'       => in_array( $mode, $allowed_modes, true ) ? $mode : $defaults['default_color_mode'],
-		'enable_motion'            => ! empty( $input['enable_motion'] ),
-		'toc_mode'                 => in_array( $toc_mode, $allowed_toc, true ) ? $toc_mode : $defaults['toc_mode'],
-		'enable_jetpack_portfolio' => $jetpack_active ? ! empty( $input['enable_jetpack_portfolio'] ) : ! empty( $existing['enable_jetpack_portfolio'] ),
-		'enable_jetpack_markdown'  => $jetpack_active ? ! empty( $input['enable_jetpack_markdown'] ) : ! empty( $existing['enable_jetpack_markdown'] ),
+		'default_color_mode' => in_array( $mode, $allowed_modes, true ) ? $mode : $defaults['default_color_mode'],
+		'enable_motion'      => ! empty( $input['enable_motion'] ),
+		'toc_mode'           => in_array( $toc_mode, $allowed_toc, true ) ? $toc_mode : $defaults['toc_mode'],
 	);
 }
-
-/**
- * Mirror Jetpack Portfolio & Markdown settings whenever FoA Cleaner options are saved.
- *
- * Hooked to `pre_update_option_` so syncing runs even when the stored
- * `foa_cleaner_options` array matches the submitted value (for example, when a
- * Jetpack setting was changed directly in Jetpack Settings → Writing first).
- *
- * @since 1.1.0
- *
- * @param mixed $new_value Newly sanitized option value.
- * @param mixed $old_value Previous option value.
- * @return mixed Unmodified `$new_value`.
- */
-function foa_cleaner_sync_jetpack_on_save( $new_value, $old_value ) {
-	foa_cleaner_maybe_flush_portfolio_rewrites( $old_value, $new_value );
-	return $new_value;
-}
-add_filter( 'pre_update_option_' . FOA_CLEANER_OPTION_KEY, 'foa_cleaner_sync_jetpack_on_save', 10, 2 );
-
-/**
- * Mirror Jetpack Portfolio & Markdown settings when FoA Cleaner options are first saved.
- *
- * WordPress fires `add_option_{$option}` rather than `update_option_{$option}`
- * when the option row does not yet exist in the database.
- *
- * @since 1.1.0
- *
- * @param string $option Option name.
- * @param mixed  $value  Newly added option value.
- */
-function foa_cleaner_maybe_flush_portfolio_rewrites_on_add( string $option, $value ): void {
-	unset( $option );
-	foa_cleaner_maybe_flush_portfolio_rewrites( array(), $value );
-}
-add_action( 'add_option_' . FOA_CLEANER_OPTION_KEY, 'foa_cleaner_maybe_flush_portfolio_rewrites_on_add', 10, 2 );
-
-/**
- * Mirror Jetpack Portfolio & Markdown settings and schedule rewrite flush when toggled.
- *
- * @since 1.1.0
- *
- * @param mixed $old_value Previous option value.
- * @param mixed $new_value Updated option value.
- */
-function foa_cleaner_maybe_flush_portfolio_rewrites( $old_value, $new_value ): void {
-	static $syncing = false;
-
-	if ( $syncing || ! foa_cleaner_is_jetpack_active() || ! is_array( $new_value ) ) {
-		return;
-	}
-
-	$syncing = true;
-
-	$was_portfolio    = is_array( $old_value ) && ! empty( $old_value['enable_jetpack_portfolio'] );
-	$is_portfolio     = ! empty( $new_value['enable_jetpack_portfolio'] );
-	$live_jp_portf    = '1' === (string) get_option( 'jetpack_portfolio', '' );
-
-	if ( $was_portfolio !== $is_portfolio || $live_jp_portf !== $is_portfolio ) {
-		update_option( 'jetpack_portfolio', $is_portfolio ? '1' : '0' );
-		set_transient( 'foa_cleaner_flush_rewrites', 1, MINUTE_IN_SECONDS );
-	}
-
-	$is_markdown     = ! empty( $new_value['enable_jetpack_markdown'] );
-	$was_jp_markdown = foa_cleaner_is_jetpack_markdown_enabled();
-
-	if ( $is_markdown !== $was_jp_markdown ) {
-		if ( class_exists( 'Jetpack' ) ) {
-			if ( $is_markdown && method_exists( 'Jetpack', 'activate_module' ) ) {
-				Jetpack::activate_module( 'markdown', false, false );
-			} elseif ( ! $is_markdown && method_exists( 'Jetpack', 'deactivate_module' ) ) {
-				Jetpack::deactivate_module( 'markdown' );
-			}
-		}
-		update_option( 'wpcom_publish_posts_with_markdown', $is_markdown ? '1' : '0' );
-	}
-
-	$syncing = false;
-}
-
-/**
- * Keep FoA Cleaner's Portfolio option mirrored if `jetpack_portfolio` is toggled
- * directly inside Jetpack Settings → Writing.
- *
- * @since 1.1.0
- *
- * @param mixed $old_value Previous `jetpack_portfolio` value.
- * @param mixed $new_value Updated `jetpack_portfolio` value.
- */
-function foa_cleaner_mirror_jetpack_portfolio_option( $old_value, $new_value ): void {
-	static $mirroring = false;
-
-	unset( $old_value );
-
-	if ( $mirroring ) {
-		return;
-	}
-
-	$enabled = '1' === (string) $new_value || true === $new_value;
-	$options = foa_cleaner_get_options();
-
-	if ( (bool) $options['enable_jetpack_portfolio'] === $enabled ) {
-		return;
-	}
-
-	$mirroring                           = true;
-	$options['enable_jetpack_portfolio'] = $enabled;
-	update_option( FOA_CLEANER_OPTION_KEY, $options );
-	$mirroring                           = false;
-}
-add_action( 'update_option_jetpack_portfolio', 'foa_cleaner_mirror_jetpack_portfolio_option', 10, 2 );
-
-/**
- * Flush rewrite rules once after the Jetpack Portfolio toggle changes.
- *
- * @since 1.1.0
- */
-function foa_cleaner_handle_deferred_rewrite_flush(): void {
-	if ( get_transient( 'foa_cleaner_flush_rewrites' ) ) {
-		delete_transient( 'foa_cleaner_flush_rewrites' );
-		flush_rewrite_rules( false );
-	}
-}
-add_action( 'init', 'foa_cleaner_handle_deferred_rewrite_flush', 99 );
 
 /**
  * Register the FoA Cleaner settings, section, and fields.
@@ -462,8 +322,7 @@ function foa_cleaner_register_settings(): void {
 		__( 'Jetpack Portfolio', 'foa-cleaner' ),
 		'foa_cleaner_render_jetpack_portfolio_field',
 		'foa-cleaner-options',
-		'foa_cleaner_integrations_section',
-		array( 'label_for' => 'foa-cleaner-enable-jetpack-portfolio' )
+		'foa_cleaner_integrations_section'
 	);
 
 	add_settings_field(
@@ -471,8 +330,7 @@ function foa_cleaner_register_settings(): void {
 		__( 'Jetpack Markdown (for CV)', 'foa-cleaner' ),
 		'foa_cleaner_render_jetpack_markdown_field',
 		'foa-cleaner-options',
-		'foa_cleaner_integrations_section',
-		array( 'label_for' => 'foa-cleaner-enable-jetpack-markdown' )
+		'foa_cleaner_integrations_section'
 	);
 }
 add_action( 'admin_init', 'foa_cleaner_register_settings' );
@@ -587,50 +445,42 @@ function foa_cleaner_render_integrations_section_intro(): void {
 }
 
 /**
- * Render the Jetpack Portfolio checkbox control (mirrored with Jetpack).
+ * Render the Jetpack Portfolio read-only status & Jetpack settings link.
  *
  * @since 1.1.0
  */
 function foa_cleaner_render_jetpack_portfolio_field(): void {
 	$jetpack_active = foa_cleaner_is_jetpack_active();
-	$checked        = $jetpack_active && foa_cleaner_is_jetpack_portfolio_enabled();
-	$label_class    = $jetpack_active ? '' : ' class="foa-field-disabled"';
-
-	printf(
-		'<label for="foa-cleaner-enable-jetpack-portfolio"%1$s><input type="checkbox" id="foa-cleaner-enable-jetpack-portfolio" name="%2$s[enable_jetpack_portfolio]" value="1"%3$s%4$s /> %5$s</label>',
-		$label_class, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute string.
-		esc_attr( FOA_CLEANER_OPTION_KEY ),
-		checked( $checked, true, false ),
-		disabled( ! $jetpack_active, true, false ),
-		esc_html__( 'Enable Jetpack Portfolio projects (jetpack-portfolio custom post type)', 'foa-cleaner' )
-	);
+	$enabled        = $jetpack_active && foa_cleaner_is_jetpack_portfolio_enabled();
+	$settings_url   = admin_url( 'admin.php?page=jetpack#/writing' );
 
 	if ( ! $jetpack_active ) {
+		echo '<span class="foa-plugin-badge is-optional">' . esc_html__( 'Jetpack Inactive', 'foa-cleaner' ) . '</span>';
 		foa_cleaner_render_jetpack_inline_action();
-		echo '<p class="description">' . esc_html__( 'Install and activate Jetpack to enable Portfolio Projects here, or build portfolios natively using Pages and FoA Cleaner portfolio patterns.', 'foa-cleaner' ) . '</p>';
-	} else {
-		echo '<p class="description">' . esc_html__( 'Mirrored with Jetpack Settings → Writing. Restores Portfolio Projects in block themes and activates FoA Cleaner portfolio archive and single project templates.', 'foa-cleaner' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Install and activate Jetpack to enable Portfolio Projects, or build portfolios natively using Pages and FoA Cleaner portfolio patterns.', 'foa-cleaner' ) . '</p>';
+		return;
 	}
+
+	printf(
+		'<span class="foa-plugin-badge %1$s">%2$s</span> <a href="%3$s" class="foa-inline-plugin-action">%4$s</a>',
+		$enabled ? 'is-active' : 'is-optional',
+		$enabled ? esc_html__( 'Enabled in Jetpack', 'foa-cleaner' ) : esc_html__( 'Disabled in Jetpack', 'foa-cleaner' ),
+		esc_url( $settings_url ),
+		esc_html__( 'Configure in Jetpack Settings → Writing →', 'foa-cleaner' )
+	);
+
+	echo '<p class="description">' . esc_html__( 'Managed in Jetpack Settings → Writing (Custom content types → Portfolios). When enabled, FoA Cleaner automatically activates its portfolio archive and single project templates.', 'foa-cleaner' ) . '</p>';
 }
 
 /**
- * Render the Jetpack Markdown (for CV) checkbox control (mirrored with Jetpack).
+ * Render the Jetpack Markdown (for CV) read-only status & Jetpack settings link.
  *
  * @since 1.1.0
  */
 function foa_cleaner_render_jetpack_markdown_field(): void {
 	$jetpack_active = foa_cleaner_is_jetpack_active();
-	$checked        = $jetpack_active && foa_cleaner_is_jetpack_markdown_enabled();
-	$label_class    = $jetpack_active ? '' : ' class="foa-field-disabled"';
-
-	printf(
-		'<label for="foa-cleaner-enable-jetpack-markdown"%1$s><input type="checkbox" id="foa-cleaner-enable-jetpack-markdown" name="%2$s[enable_jetpack_markdown]" value="1"%3$s%4$s /> %5$s</label>',
-		$label_class, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static attribute string.
-		esc_attr( FOA_CLEANER_OPTION_KEY ),
-		checked( $checked, true, false ),
-		disabled( ! $jetpack_active, true, false ),
-		esc_html__( 'Enable Jetpack Markdown block & Markdown writing support (for CV pages)', 'foa-cleaner' )
-	);
+	$enabled        = $jetpack_active && foa_cleaner_is_jetpack_markdown_enabled();
+	$settings_url   = admin_url( 'admin.php?page=jetpack#/writing' );
 
 	$ref_url  = function_exists( 'foa_cleaner_get_cv_format_reference_url' ) ? foa_cleaner_get_cv_format_reference_url() : 'https://github.com/ivans3m/cv-formatter';
 	$ref_link = sprintf(
@@ -640,10 +490,18 @@ function foa_cleaner_render_jetpack_markdown_field(): void {
 	);
 
 	if ( ! $jetpack_active ) {
+		echo '<span class="foa-plugin-badge is-optional">' . esc_html__( 'Jetpack Inactive', 'foa-cleaner' ) . '</span>';
 		foa_cleaner_render_jetpack_inline_action();
-		echo '<p class="description">' . esc_html__( 'Install and activate Jetpack to mirror Markdown support for CV and documentation pages.', 'foa-cleaner' ) . $ref_link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo '<p class="description">' . esc_html__( 'Install and activate Jetpack and enable its Markdown module for CV and documentation pages.', 'foa-cleaner' ) . $ref_link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	} else {
-		echo '<p class="description">' . esc_html__( 'Mirrored with Jetpack Settings → Writing (Markdown module). Enables the Jetpack Markdown block for pasting structured CV Markdown directly in the Block Editor.', 'foa-cleaner' ) . $ref_link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		printf(
+			'<span class="foa-plugin-badge %1$s">%2$s</span> <a href="%3$s" class="foa-inline-plugin-action">%4$s</a>',
+			$enabled ? 'is-active' : 'is-optional',
+			$enabled ? esc_html__( 'Enabled in Jetpack', 'foa-cleaner' ) : esc_html__( 'Disabled in Jetpack', 'foa-cleaner' ),
+			esc_url( $settings_url ),
+			esc_html__( 'Configure in Jetpack Settings → Writing →', 'foa-cleaner' )
+		);
+		echo '<p class="description">' . esc_html__( 'Managed in Jetpack Settings → Writing (Composing → Markdown). Enables the Jetpack Markdown block for pasting structured CV Markdown directly in the Block Editor.', 'foa-cleaner' ) . $ref_link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	}
 
 	foa_cleaner_render_cv_builder_panel();

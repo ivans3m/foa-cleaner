@@ -121,3 +121,48 @@ function foa_cleaner_tag_cv_facts_heading( string $block_content, array $block )
 	return is_string( $updated ) ? $updated : $block_content;
 }
 add_filter( 'render_block', 'foa_cleaner_tag_cv_facts_heading', 12, 2 );
+
+/**
+ * Add `download="cv.md"` to CV Markdown download links and buttons on the frontend.
+ *
+ * Applied dynamically at render time via `WP_HTML_Tag_Processor` so Gutenberg
+ * block validation stays clean in the Block Editor while `.txt` fallback files
+ * (when `.md` uploads are disallowed by WordPress/server settings) still
+ * download as `cv.md` for visitors.
+ *
+ * @since 1.1.0
+ *
+ * @param string $block_content Rendered block HTML.
+ * @param array  $block         Parsed block array.
+ * @return string Updated block HTML.
+ */
+function foa_cleaner_add_cv_markdown_download_attr( string $block_content, array $block ): string {
+	if ( is_admin() || '' === $block_content || ! foa_cleaner_is_cv_context() ) {
+		return $block_content;
+	}
+
+	$block_name = isset( $block['blockName'] ) ? (string) $block['blockName'] : '';
+	$class_name = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+
+	$is_md_link   = 'core/paragraph' === $block_name && false !== strpos( $class_name, 'foa-cv-header__md-link' );
+	$is_md_button = 'core/button' === $block_name && false !== strpos( $class_name, 'foa-cv-md-download' );
+
+	if ( ! $is_md_link && ! $is_md_button ) {
+		return $block_content;
+	}
+
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $block_content );
+	while ( $processor->next_tag( 'a' ) ) {
+		$href = (string) $processor->get_attribute( 'href' );
+		if ( '' !== $href && '#' !== $href && null === $processor->get_attribute( 'download' ) ) {
+			$processor->set_attribute( 'download', 'cv.md' );
+		}
+	}
+
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block', 'foa_cleaner_add_cv_markdown_download_attr', 12, 2 );

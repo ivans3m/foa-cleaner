@@ -1,10 +1,11 @@
+# 
 # Copyright (C) 2026 Ivan Diuldia
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
 "Project-Id-Version: FoA Cleaner 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ivans3m/foa-cleaner/issues\n"
-"POT-Creation-Date: 2026-11-28 21:58+0100\n"
+"POT-Creation-Date: 2026-11-29 06:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -13,12 +14,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: foa-cleaner\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: functions.php:180
+#: functions.php:186
 msgid "Switch to dark mode"
 msgstr ""
 
-#: functions.php:181
+#: functions.php:187
 msgid "Switch to light mode"
 msgstr ""
 
@@ -82,178 +84,191 @@ msgstr ""
 msgid "Comparison Table"
 msgstr ""
 
-#: inc/cv-importer.php:117
+#: inc/cv-importer.php:132
 msgid "The uploaded Markdown file is empty."
 msgstr ""
 
-#: inc/cv-importer.php:121
+#: inc/cv-importer.php:136
 msgid ""
-"Binary files are not allowed. Please upload a plain-text UTF-8 Markdown "
-"(.md) file."
+"Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md "
+"or .txt) file."
 msgstr ""
 
-#: inc/cv-importer.php:130
+#: inc/cv-importer.php:145
 msgid "The uploaded file is not valid UTF-8 text."
 msgstr ""
 
-#: inc/cv-importer.php:152
+#: inc/cv-importer.php:167
 msgid ""
 "Malformed YAML frontmatter: found opening \"---\" without a matching closing "
 "\"---\" delimiter."
 msgstr ""
 
-#: inc/cv-importer.php:280
+#: inc/cv-importer.php:295
 msgid ""
 "No CV body content found after the frontmatter. Include at least one "
 "Markdown section (e.g. ## Experience)."
 msgstr ""
 
-#: inc/cv-importer.php:544
+#: inc/cv-importer.php:562
 msgid "You do not have permission to upload files."
 msgstr ""
 
-#: inc/cv-importer.php:572
+#: inc/cv-importer.php:586
 msgid "Could not save the Markdown file to the uploads directory."
 msgstr ""
 
-#: inc/cv-importer.php:625
+#: inc/cv-importer.php:639
 msgid "Curriculum Vitae"
 msgstr ""
 
-#: inc/cv-importer.php:669 inc/cv-importer.php:1063 patterns/cv-header.php:38
+#: inc/cv-importer.php:683 inc/cv-importer.php:1111 patterns/cv-header.php:38
 msgid "Download PDF"
 msgstr ""
 
-#: inc/cv-importer.php:683 patterns/cv-header.php:44
+#: inc/cv-importer.php:697 patterns/cv-header.php:44
 msgid "Download CV.md"
 msgstr ""
 
-#: inc/cv-importer.php:731
+#: inc/cv-importer.php:745
 msgid "You do not have permission to upload PDF files."
 msgstr ""
 
-#: inc/cv-importer.php:735
+#: inc/cv-importer.php:749
 msgid "PDF upload failed. Please try again."
 msgstr ""
 
-#: inc/cv-importer.php:740
+#: inc/cv-importer.php:754
 msgid "PDF file must be smaller than 10 MB."
 msgstr ""
 
-#: inc/cv-importer.php:745
+#: inc/cv-importer.php:759
 msgid "Invalid PDF upload."
 msgstr ""
 
-#: inc/cv-importer.php:752
+#: inc/cv-importer.php:766
 msgid "The uploaded PDF file is not a valid PDF document."
 msgstr ""
 
-#: inc/cv-importer.php:771
+#: inc/cv-importer.php:785
 msgid "Could not store PDF file."
 msgstr ""
 
-#: inc/cv-importer.php:816
+#: inc/cv-importer.php:830
 msgid "Edit CV Page"
 msgstr ""
 
-#: inc/cv-importer.php:817
+#: inc/cv-importer.php:831
 msgid "Create CV Page"
 msgstr ""
 
-#: inc/cv-importer.php:830
+#: inc/cv-importer.php:844
 msgid "Requires Jetpack Markdown"
 msgstr ""
 
-#: inc/cv-importer.php:833 inc/recommended-plugins.php:314
+#: inc/cv-importer.php:847 inc/recommended-plugins.php:321
 msgid "Published"
 msgstr ""
 
-#: inc/cv-importer.php:835
+#: inc/cv-importer.php:849
 msgid "Draft"
 msgstr ""
 
-#: inc/cv-importer.php:840
+#: inc/cv-importer.php:854
 msgid ""
 "Import a canonical Markdown CV (cv-md/1.1) to generate a print-ready CV page "
 "with structured header metadata and a Jetpack Markdown body."
 msgstr ""
 
-#: inc/cv-importer.php:841
+#: inc/cv-importer.php:855
 msgid "CV Markdown format reference →"
 msgstr ""
 
-#: inc/cv-importer.php:847 inc/cv-importer.php:890
+#: inc/cv-importer.php:861 inc/cv-importer.php:904
 msgid "Upload CV Markdown"
 msgstr ""
 
-#: inc/cv-importer.php:848
+#: inc/cv-importer.php:862
 msgid ""
-"Activate Jetpack and enable \"Jetpack Markdown (for CV)\" above to unlock CV "
-"import."
+"Activate Jetpack and enable Markdown in Jetpack Settings → Writing to unlock "
+"CV import."
 msgstr ""
 
-#: inc/cv-importer.php:866 inc/recommended-plugins.php:313
+#: inc/cv-importer.php:880 inc/recommended-plugins.php:320
 msgid "Publish"
 msgstr ""
 
-#: inc/cv-importer.php:871
+#: inc/cv-importer.php:885
 msgid "Preview"
 msgstr ""
 
-#: inc/cv-importer.php:871 inc/recommended-plugins.php:315
+#: inc/cv-importer.php:885 inc/recommended-plugins.php:322
 msgid "View"
 msgstr ""
 
-#: inc/cv-importer.php:876
+#: inc/cv-importer.php:890
 msgid "Edit"
 msgstr ""
 
-#: inc/cv-importer.php:881 inc/recommended-plugins.php:319
+#: inc/cv-importer.php:895 inc/recommended-plugins.php:326
 msgid "Delete"
 msgstr ""
 
-#: inc/cv-importer.php:892
+#: inc/cv-importer.php:906
 msgid "Creates a Draft page at /cv/ using the CV / Resume template."
 msgstr ""
 
-#: inc/cv-importer.php:894
+#: inc/cv-importer.php:908
 msgid "You need permission to publish pages to create a CV page."
 msgstr ""
 
-#: inc/cv-importer.php:919
+#: inc/cv-importer.php:934 inc/cv-importer.php:1064
+msgid ""
+".md file upload is not allowed by server settings, use a .txt file instead."
+msgstr ""
+
+#: inc/cv-importer.php:938
 msgid "Create CV Page from Markdown"
 msgstr ""
 
-#: inc/cv-importer.php:920
+#: inc/cv-importer.php:939
 msgid "Close modal"
 msgstr ""
 
-#: inc/cv-importer.php:926
+#: inc/cv-importer.php:945
 msgid ""
 "Upload a UTF-8 Markdown file following our cv-md/1.1 schema. Frontmatter "
 "fields populate the CV Header block; the Markdown body is inserted into a "
 "Jetpack Markdown block."
 msgstr ""
 
-#: inc/cv-importer.php:927
+#: inc/cv-importer.php:946
 msgid "View format reference →"
 msgstr ""
 
-#: inc/cv-importer.php:931
+#: inc/cv-importer.php:951
 msgid "CV Markdown File (.md)"
 msgstr ""
 
-#: inc/cv-importer.php:933
+#: inc/cv-importer.php:951
+msgid "CV Markdown File (.txt)"
+msgstr ""
+
+#: inc/cv-importer.php:968
+msgid "Visitors will still download it as cv.md."
+msgstr ""
+
+#: inc/cv-importer.php:971
 msgid ""
 "UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden "
 "automatically on the frontend."
 msgstr ""
 
-#: inc/cv-importer.php:937
+#: inc/cv-importer.php:977
 msgid "Companion PDF File (optional)"
 msgstr ""
 
-#: inc/cv-importer.php:939
+#: inc/cv-importer.php:979
 msgid ""
 "Uploaded to the Media Library and linked to the \"Download PDF\" button in "
 "the CV Header, with a subtle \"Download CV.md\" link right beneath it. If "
@@ -261,225 +276,237 @@ msgid ""
 "Markdown file."
 msgstr ""
 
-#: inc/cv-importer.php:943
+#: inc/cv-importer.php:983
 msgid "Page Slug"
 msgstr ""
 
-#: inc/cv-importer.php:945
+#: inc/cv-importer.php:985
 msgid ""
 "Defaults to /cv/. The page is created as a Draft so you can preview it "
 "before publishing."
 msgstr ""
 
-#: inc/cv-importer.php:952
+#: inc/cv-importer.php:992
 msgid "Cancel"
 msgstr ""
 
-#: inc/cv-importer.php:953 inc/recommended-plugins.php:310
+#: inc/cv-importer.php:993 inc/recommended-plugins.php:317
 msgid "Create Draft CV Page"
 msgstr ""
 
-#: inc/cv-importer.php:970
+#: inc/cv-importer.php:1010
 msgid "You do not have permission to create CV pages."
 msgstr ""
 
-#: inc/cv-importer.php:977
+#: inc/cv-importer.php:1017
 msgid "Enable Jetpack and Jetpack Markdown (for CV) first."
 msgstr ""
 
-#: inc/cv-importer.php:984
+#: inc/cv-importer.php:1024
 msgid "A CV page already exists. Delete it first before uploading a new one."
 msgstr ""
 
-#: inc/cv-importer.php:994
-msgid "Please select a Markdown (.md) file to upload."
+#: inc/cv-importer.php:1034
+msgid "Please select a Markdown (.md or .txt) file to upload."
 msgstr ""
 
-#: inc/cv-importer.php:1001
+#: inc/cv-importer.php:1035
+msgid "Please select a plain-text (.txt) CV Markdown file to upload."
+msgstr ""
+
+#: inc/cv-importer.php:1044
 msgid "File upload failed. Please try again."
 msgstr ""
 
-#: inc/cv-importer.php:1009
+#: inc/cv-importer.php:1052
 msgid "Markdown file must be between 1 byte and 512 KB."
 msgstr ""
 
-#: inc/cv-importer.php:1018
+#: inc/cv-importer.php:1063
 msgid "Only .md, .markdown, or .txt files are allowed."
 msgstr ""
 
-#: inc/cv-importer.php:1027
+#: inc/cv-importer.php:1075
 msgid "Could not read the uploaded Markdown file."
 msgstr ""
 
-#: inc/cv-importer.php:1067
+#: inc/cv-importer.php:1115
 msgid "Download CV.MD"
 msgstr ""
 
 #. translators: %s: candidate name from CV frontmatter
-#: inc/cv-importer.php:1074
+#: inc/cv-importer.php:1122
 #, php-format
 msgid "%s — CV"
 msgstr ""
 
-#: inc/cv-importer.php:1077
+#: inc/cv-importer.php:1125
 msgid "CV"
 msgstr ""
 
-#: inc/cv-importer.php:1129
+#: inc/cv-importer.php:1177
 msgid "Managed CV page not found."
 msgstr ""
 
-#: inc/cv-importer.php:1136
+#: inc/cv-importer.php:1184
 msgid "You do not have permission to publish this page."
 msgstr ""
 
-#: inc/cv-importer.php:1181
+#: inc/cv-importer.php:1229
 msgid "You do not have permission to delete this page."
 msgstr ""
 
-#: inc/cv-importer.php:1189 inc/recommended-plugins.php:320
+#: inc/cv-importer.php:1237 inc/recommended-plugins.php:327
 msgid "Could not move the CV page to Trash."
 msgstr ""
 
-#: inc/icons.php:138
+#: inc/icons.php:139
 msgid "Switch color mode"
 msgstr ""
 
-#: inc/options.php:421
+#: inc/options.php:281
 msgid "Appearance & Experience"
 msgstr ""
 
-#: inc/options.php:428
+#: inc/options.php:288
 msgid "Default Color Mode"
 msgstr ""
 
-#: inc/options.php:437
+#: inc/options.php:297
 msgid "Micro-Animations"
 msgstr ""
 
-#: inc/options.php:446
+#: inc/options.php:306
 msgid "Table of Contents"
 msgstr ""
 
-#: inc/options.php:455
+#: inc/options.php:315
 msgid "Optional Integrations"
 msgstr ""
 
-#: inc/options.php:462
+#: inc/options.php:322
 msgid "Jetpack Portfolio"
 msgstr ""
 
-#: inc/options.php:471
+#: inc/options.php:330
 msgid "Jetpack Markdown (for CV)"
 msgstr ""
 
-#: inc/options.php:487 inc/options.php:663
+#: inc/options.php:345 inc/options.php:521
 msgid "FoA Cleaner Settings"
 msgstr ""
 
-#: inc/options.php:488 patterns/comparison-table.php:37
+#: inc/options.php:346 patterns/comparison-table.php:37
 msgid "FoA Cleaner"
 msgstr ""
 
-#: inc/options.php:502
+#: inc/options.php:360
 msgid ""
 "Configure standalone appearance defaults and motion preferences. Typography, "
 "colors, and layouts are managed directly in the Site Editor."
 msgstr ""
 
-#: inc/options.php:513
+#: inc/options.php:371
 msgid "Light (Clean Design default)"
 msgstr ""
 
-#: inc/options.php:514
+#: inc/options.php:372
 msgid "System (follow visitor OS preference)"
 msgstr ""
 
-#: inc/options.php:515
+#: inc/options.php:373
 msgid "Dark"
 msgstr ""
 
-#: inc/options.php:530
+#: inc/options.php:388
 msgid ""
 "Vibetiles is currently active and manages live light/dark switching on the "
 "frontend."
 msgstr ""
 
-#: inc/options.php:532
+#: inc/options.php:390
 msgid ""
 "Applies to first-time visitors before they use the header light/dark "
 "switcher."
 msgstr ""
 
-#: inc/options.php:549
+#: inc/options.php:407
 msgid "Enable subtle scroll-reveal and interaction micro-animations"
 msgstr ""
 
-#: inc/options.php:551
+#: inc/options.php:409
 msgid ""
 "Always disabled automatically for visitors who prefer reduced motion in "
 "their OS settings."
 msgstr ""
 
-#: inc/options.php:562
+#: inc/options.php:420
 msgid "Long posts only (4+ headings or 2,500+ characters)"
 msgstr ""
 
-#: inc/options.php:563
+#: inc/options.php:421
 msgid "Always on (any post with 2+ headings)"
 msgstr ""
 
-#: inc/options.php:564
+#: inc/options.php:422
 msgid "Off"
 msgstr ""
 
-#: inc/options.php:577
+#: inc/options.php:435
 msgid ""
 "Automatically generates an H2/H3 Table of Contents on single blog posts: "
 "sticky margin rail on wide desktops (1280px+) and collapsible card on "
 "smaller screens."
 msgstr ""
 
-#: inc/options.php:586
+#: inc/options.php:444
 msgid ""
 "FoA Cleaner has zero required plugins. Enable optional integrations below "
 "only if you use them on your site."
 msgstr ""
 
-#: inc/options.php:605
-msgid "Enable Jetpack Portfolio projects (jetpack-portfolio custom post type)"
+#: inc/options.php:458 inc/options.php:493
+msgid "Jetpack Inactive"
 msgstr ""
 
-#: inc/options.php:610
+#: inc/options.php:460
 msgid ""
-"Install and activate Jetpack to enable Portfolio Projects here, or build "
+"Install and activate Jetpack to enable Portfolio Projects, or build "
 "portfolios natively using Pages and FoA Cleaner portfolio patterns."
 msgstr ""
 
-#: inc/options.php:612
+#: inc/options.php:467 inc/options.php:500
+msgid "Disabled in Jetpack"
+msgstr ""
+
+#: inc/options.php:467 inc/options.php:500
+msgid "Enabled in Jetpack"
+msgstr ""
+
+#: inc/options.php:469 inc/options.php:502
+msgid "Configure in Jetpack Settings → Writing →"
+msgstr ""
+
+#: inc/options.php:472
 msgid ""
-"Mirrored with Jetpack Settings → Writing. Restores Portfolio Projects in "
-"block themes and activates FoA Cleaner portfolio archive and single project "
-"templates."
+"Managed in Jetpack Settings → Writing (Custom content types → Portfolios). "
+"When enabled, FoA Cleaner automatically activates its portfolio archive and "
+"single project templates."
 msgstr ""
 
-#: inc/options.php:632
-msgid "Enable Jetpack Markdown block & Markdown writing support (for CV pages)"
-msgstr ""
-
-#: inc/options.php:639
+#: inc/options.php:489
 msgid "Canonical cv-md/1.1 format on GitHub →"
 msgstr ""
 
-#: inc/options.php:644
+#: inc/options.php:495
 msgid ""
-"Install and activate Jetpack to mirror Markdown support for CV and "
+"Install and activate Jetpack and enable its Markdown module for CV and "
 "documentation pages."
 msgstr ""
 
-#: inc/options.php:646
+#: inc/options.php:504
 msgid ""
-"Mirrored with Jetpack Settings → Writing (Markdown module). Enables the "
+"Managed in Jetpack Settings → Writing (Composing → Markdown). Enables the "
 "Jetpack Markdown block for pasting structured CV Markdown directly in the "
 "Block Editor."
 msgstr ""
@@ -625,141 +652,6 @@ msgid ""
 "Markdown block for structured CV and documentation pages."
 msgstr ""
 
-#: inc/recommended-plugins.php:166
-msgid "Install Jetpack"
-msgstr ""
-
-#: inc/recommended-plugins.php:176 inc/recommended-plugins.php:302
-msgid "Activate Jetpack"
-msgstr ""
-
-#: inc/recommended-plugins.php:181
-msgid "(Requires Jetpack)"
-msgstr ""
-
-#: inc/recommended-plugins.php:195
-msgid "Recommended Companion Plugins"
-msgstr ""
-
-#: inc/recommended-plugins.php:196
-msgid ""
-"FoA Cleaner works completely standalone with zero required plugins. Install "
-"any optional companion below to unlock extra workflows."
-msgstr ""
-
-#: inc/recommended-plugins.php:216 inc/recommended-plugins.php:303
-msgid "Active"
-msgstr ""
-
-#: inc/recommended-plugins.php:218 inc/recommended-plugins.php:304
-msgid "Installed"
-msgstr ""
-
-#: inc/recommended-plugins.php:220
-msgid "Optional"
-msgstr ""
-
-#: inc/recommended-plugins.php:228 inc/recommended-plugins.php:305
-msgid "Installed and active."
-msgstr ""
-
-#: inc/recommended-plugins.php:238 inc/recommended-plugins.php:301
-msgid "Activate"
-msgstr ""
-
-#: inc/recommended-plugins.php:249
-msgid "Install"
-msgstr ""
-
-#: inc/recommended-plugins.php:252
-msgid "Ask a site administrator to install or activate this plugin."
-msgstr ""
-
-#: inc/recommended-plugins.php:299
-msgid "Installing…"
-msgstr ""
-
-#: inc/recommended-plugins.php:300
-msgid "Activating…"
-msgstr ""
-
-#: inc/recommended-plugins.php:306
-msgid "Activated. Reloading settings…"
-msgstr ""
-
-#: inc/recommended-plugins.php:307
-msgid "Installation failed. Try again from Plugins → Add New."
-msgstr ""
-
-#: inc/recommended-plugins.php:308
-msgid "Activation failed. Try activating from the Plugins screen."
-msgstr ""
-
-#: inc/recommended-plugins.php:309
-msgid "Creating Draft…"
-msgstr ""
-
-#: inc/recommended-plugins.php:311
-msgid "Could not create CV page. Check that your Markdown file is valid UTF-8."
-msgstr ""
-
-#: inc/recommended-plugins.php:312
-msgid "Publishing…"
-msgstr ""
-
-#: inc/recommended-plugins.php:316
-msgid "Could not publish the CV page."
-msgstr ""
-
-#: inc/recommended-plugins.php:317
-msgid ""
-"Move this CV page to Trash? You can restore it from Pages → Trash or upload "
-"a new CV immediately."
-msgstr ""
-
-#: inc/recommended-plugins.php:318
-msgid "Moving to Trash…"
-msgstr ""
-
-#: inc/recommended-plugins.php:321
-msgid ""
-"Restore FoA Cleaner’s original Clean Design Light default for all visitors? "
-"Your saved Vibetiles styles will be kept."
-msgstr ""
-
-#: inc/recommended-plugins.php:322
-msgid "Restoring…"
-msgstr ""
-
-#: inc/recommended-plugins.php:323 inc/vibetiles.php:195
-msgid "Restore FoA Cleaner Default"
-msgstr ""
-
-#: inc/recommended-plugins.php:324 inc/vibetiles.php:177
-msgid "FoA Cleaner Default"
-msgstr ""
-
-#: inc/recommended-plugins.php:325 inc/vibetiles.php:206
-msgid ""
-"Visitors currently see FoA Cleaner’s original Clean Design Light default."
-msgstr ""
-
-#: inc/recommended-plugins.php:326
-msgid "Could not restore FoA Cleaner Default."
-msgstr ""
-
-#: inc/recommended-plugins.php:345
-msgid "You do not have permission to activate plugins."
-msgstr ""
-
-#: inc/recommended-plugins.php:355
-msgid "Unsupported plugin slug."
-msgstr ""
-
-#: inc/recommended-plugins.php:364
-msgid "Plugin is not installed yet."
-msgstr ""
-
 #: inc/recommended-plugins.php:45
 msgid "WooCommerce"
 msgstr ""
@@ -770,17 +662,152 @@ msgid ""
 "for product grids, single products, cart, checkout, and account pages."
 msgstr ""
 
-#: inc/recommended-plugins.php:435
+#: inc/recommended-plugins.php:173
+msgid "Install Jetpack"
+msgstr ""
+
+#: inc/recommended-plugins.php:183 inc/recommended-plugins.php:309
+msgid "Activate Jetpack"
+msgstr ""
+
+#: inc/recommended-plugins.php:188
+msgid "(Requires Jetpack)"
+msgstr ""
+
+#: inc/recommended-plugins.php:202
+msgid "Recommended Companion Plugins"
+msgstr ""
+
+#: inc/recommended-plugins.php:203
+msgid ""
+"FoA Cleaner works completely standalone with zero required plugins. Install "
+"any optional companion below to unlock extra workflows."
+msgstr ""
+
+#: inc/recommended-plugins.php:223 inc/recommended-plugins.php:310
+msgid "Active"
+msgstr ""
+
+#: inc/recommended-plugins.php:225 inc/recommended-plugins.php:311
+msgid "Installed"
+msgstr ""
+
+#: inc/recommended-plugins.php:227
+msgid "Optional"
+msgstr ""
+
+#: inc/recommended-plugins.php:235 inc/recommended-plugins.php:312
+msgid "Installed and active."
+msgstr ""
+
+#: inc/recommended-plugins.php:245 inc/recommended-plugins.php:308
+msgid "Activate"
+msgstr ""
+
+#: inc/recommended-plugins.php:256
+msgid "Install"
+msgstr ""
+
+#: inc/recommended-plugins.php:259
+msgid "Ask a site administrator to install or activate this plugin."
+msgstr ""
+
+#: inc/recommended-plugins.php:306
+msgid "Installing…"
+msgstr ""
+
+#: inc/recommended-plugins.php:307
+msgid "Activating…"
+msgstr ""
+
+#: inc/recommended-plugins.php:313
+msgid "Activated. Reloading settings…"
+msgstr ""
+
+#: inc/recommended-plugins.php:314
+msgid "Installation failed. Try again from Plugins → Add New."
+msgstr ""
+
+#: inc/recommended-plugins.php:315
+msgid "Activation failed. Try activating from the Plugins screen."
+msgstr ""
+
+#: inc/recommended-plugins.php:316
+msgid "Creating Draft…"
+msgstr ""
+
+#: inc/recommended-plugins.php:318
+msgid "Could not create CV page. Check that your Markdown file is valid UTF-8."
+msgstr ""
+
+#: inc/recommended-plugins.php:319
+msgid "Publishing…"
+msgstr ""
+
+#: inc/recommended-plugins.php:323
+msgid "Could not publish the CV page."
+msgstr ""
+
+#: inc/recommended-plugins.php:324
+msgid ""
+"Move this CV page to Trash? You can restore it from Pages → Trash or upload "
+"a new CV immediately."
+msgstr ""
+
+#: inc/recommended-plugins.php:325
+msgid "Moving to Trash…"
+msgstr ""
+
+#: inc/recommended-plugins.php:328
+msgid ""
+"Restore FoA Cleaner’s original Clean Design Light default for all visitors? "
+"Your saved Vibetiles styles will be kept."
+msgstr ""
+
+#: inc/recommended-plugins.php:329
+msgid "Restoring…"
+msgstr ""
+
+#: inc/recommended-plugins.php:330 inc/vibetiles.php:195
+msgid "Restore FoA Cleaner Default"
+msgstr ""
+
+#: inc/recommended-plugins.php:331 inc/vibetiles.php:177
+msgid "FoA Cleaner Default"
+msgstr ""
+
+#: inc/recommended-plugins.php:332 inc/vibetiles.php:207
+msgid ""
+"Visitors currently see FoA Cleaner’s original Clean Design Light default."
+msgstr ""
+
+#: inc/recommended-plugins.php:333
+msgid "Could not restore FoA Cleaner Default."
+msgstr ""
+
+#: inc/recommended-plugins.php:352
+msgid "You do not have permission to activate plugins."
+msgstr ""
+
+#: inc/recommended-plugins.php:362
+msgid "Unsupported plugin slug."
+msgstr ""
+
+#: inc/recommended-plugins.php:371
+msgid "Plugin is not installed yet."
+msgstr ""
+
+#: inc/recommended-plugins.php:442
 msgid "Welcome to FoA Cleaner."
 msgstr ""
 
-#: inc/recommended-plugins.php:436
+#: inc/recommended-plugins.php:443
 msgid ""
 "Configure default light/dark mode, micro-animations, and optional companion "
 "plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
 msgstr ""
 
-#: inc/recommended-plugins.php:437
+#: inc/recommended-plugins.php:444
 msgid "Open FoA Cleaner Settings"
 msgstr ""
 
@@ -823,26 +850,44 @@ msgid "Open Live Customizer"
 msgstr ""
 
 #. translators: %d: number of saved Vibetiles styles kept on soft rollback
-#: inc/vibetiles.php:202
+#: inc/vibetiles.php:203
 #, php-format
 msgid "Keeps your %d saved Vibetiles style intact."
 msgid_plural "Keeps your %d saved Vibetiles styles intact."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/vibetiles.php:227
+#: inc/vibetiles.php:228
 msgid "You do not have permission to change theme appearance settings."
 msgstr ""
 
-#: inc/vibetiles.php:234
+#: inc/vibetiles.php:235
 msgid "Vibetiles is not currently active."
 msgstr ""
 
-#: inc/vibetiles.php:264
+#: inc/vibetiles.php:250
+msgid ""
+"Please open the Vibetiles Live Customizer on your site to reset the active "
+"style."
+msgstr ""
+
+#: inc/vibetiles.php:260
 msgid ""
 "Restored FoA Cleaner Default for all visitors. Your saved Vibetiles styles "
 "remain intact."
 msgstr ""
+
+#: inc/woocommerce.php:137 inc/woocommerce.php:246
+msgid "Shopping cart"
+msgstr ""
+
+#. translators: %d: number of items in the shopping cart.
+#: inc/woocommerce.php:139 inc/woocommerce.php:141 inc/woocommerce.php:243
+#, php-format
+msgid "Shopping cart, %d item"
+msgid_plural "Shopping cart, %d items"
+msgstr[0] ""
+msgstr[1] ""
 
 #: patterns/blog-grid.php:24
 msgid "Latest Writing"
@@ -2144,16 +2189,4 @@ msgstr ""
 
 #: patterns/yearly-archive.php:25
 msgid "All writing by year."
-msgstr ""
-
-#. translators: %d: number of items in the shopping cart.
-#: inc/woocommerce.php:185
-#, php-format
-msgid "Shopping cart, %d item"
-msgid_plural "Shopping cart, %d items"
-msgstr[0] ""
-msgstr[1] ""
-
-#: inc/woocommerce.php:188
-msgid "Shopping cart"
 msgstr ""

@@ -197,10 +197,11 @@ function foa_cleaner_render_vibetiles_panel(): void {
 			<span class="foa-plugin-active-note" data-foa-vibetiles-note>
 				<?php
 				if ( $has_custom ) {
+					$saved_count = (int) $info['saved_count'];
 					printf(
 						/* translators: %d: number of saved Vibetiles styles kept on soft rollback */
-						esc_html( _n( 'Keeps your %d saved Vibetiles style intact.', 'Keeps your %d saved Vibetiles styles intact.', $info['saved_count'], 'foa-cleaner' ) ),
-						(int) $info['saved_count']
+						esc_html( _n( 'Keeps your %d saved Vibetiles style intact.', 'Keeps your %d saved Vibetiles styles intact.', $saved_count, 'foa-cleaner' ) ),
+						$saved_count
 					);
 				} else {
 					esc_html_e( 'Visitors currently see FoA Cleaner’s original Clean Design Light default.', 'foa-cleaner' );
@@ -245,15 +246,10 @@ function foa_cleaner_ajax_restore_vibetiles_default(): void {
 			architrave_site_styles_purge();
 		}
 	} else {
-		$raw   = get_option( 'architrave_panel_site_styles', '' );
-		$state = is_string( $raw ) && '' !== $raw ? json_decode( $raw, true ) : array();
-		if ( ! is_array( $state ) ) {
-			$state = array();
-		}
-		$state['default'] = '';
-		update_option( 'architrave_panel_site_styles', wp_json_encode( $state ), true );
-		$stamp = max( (int) get_option( 'architrave_panel_site_styles_stamp', 0 ) + 1, (int) floor( microtime( true ) * 1000 ) );
-		update_option( 'architrave_panel_site_styles_stamp', $stamp, true );
+		wp_send_json_error(
+			array( 'message' => __( 'Please open the Vibetiles Live Customizer on your site to reset the active style.', 'foa-cleaner' ) ),
+			400
+		);
 	}
 
 	$info = foa_cleaner_get_vibetiles_site_default();
