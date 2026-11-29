@@ -72,19 +72,25 @@ function foa_cleaner_setup(): void {
 	 *
 	 * @param bool $enabled True to call `add_theme_support( 'jetpack-portfolio' )`.
 	 */
-	if ( foa_cleaner_is_jetpack_active() && (bool) apply_filters( 'foa_cleaner_enable_jetpack_portfolio', true ) ) {
+	$jetpack_portfolio_option = get_option( 'jetpack_portfolio', '' );
+	$jetpack_portfolio_on     = '1' === (string) $jetpack_portfolio_option || true === $jetpack_portfolio_option;
+
+	if ( foa_cleaner_is_jetpack_active() && $jetpack_portfolio_on && (bool) apply_filters( 'foa_cleaner_enable_jetpack_portfolio', true ) ) {
 		add_theme_support( 'jetpack-portfolio' );
 	}
 
-	add_editor_style(
-		array(
-			'editor-style.css',
-			'assets/css/blocks.css',
-			'assets/css/patterns.css',
-			'assets/css/cv.css',
-			'rtl.css',
-		)
+	$editor_styles = array(
+		'editor-style.css',
+		'assets/css/blocks.css',
+		'assets/css/patterns.css',
+		'assets/css/cv.css',
 	);
+
+	if ( is_rtl() ) {
+		$editor_styles[] = 'rtl.css';
+	}
+
+	add_editor_style( $editor_styles );
 }
 add_action( 'after_setup_theme', 'foa_cleaner_setup' );
 
@@ -121,7 +127,8 @@ function foa_cleaner_early_head_script(): void {
 		$lines[] = 'var def=' . wp_json_encode( $default_mode ) . ';';
 		$lines[] = 'root.setAttribute("data-foa-default-theme",def);';
 		$lines[] = 'var saved=null;try{saved=localStorage.getItem("foa-cleaner-theme");}catch(e){}';
-		$lines[] = 'var mode=(saved==="dark"||saved==="light")?saved:(def==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):def);';
+		$lines[] = 'var fallback=def==="auto"?(root.getAttribute("data-foa-variation-scheme")==="dark"?"dark":"light"):(def==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):def);';
+		$lines[] = 'var mode=(saved==="dark"||saved==="light")?saved:fallback;';
 		$lines[] = 'root.setAttribute("data-foa-theme",mode);';
 	}
 

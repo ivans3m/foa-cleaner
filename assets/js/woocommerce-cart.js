@@ -10,25 +10,20 @@
 
 	var config = window.foaCleanerWcCart || {};
 	var labels = config.labels || {};
-	var lastCount = null;
 
 	function formatLabel( count ) {
 		if ( count <= 0 ) {
 			return labels.empty || 'Shopping cart';
 		}
-		var template = 1 === count
-			? ( labels.singular || 'Shopping cart, %d item' )
-			: ( labels.plural || 'Shopping cart, %d items' );
+		var template = labels.withCount
+			|| ( 1 === count
+				? ( labels.singular || 'Shopping cart (%d)' )
+				: ( labels.plural || 'Shopping cart (%d)' ) );
 		return template.replace( '%d', String( count ) );
 	}
 
 	function updateCartLinks( count ) {
 		var numeric = Number.isFinite( count ) ? Math.max( 0, Math.floor( count ) ) : 0;
-		if ( numeric === lastCount ) {
-			return;
-		}
-		lastCount = numeric;
-
 		var links = document.querySelectorAll( 'a.foa-wc-header-cart' );
 		if ( ! links.length ) {
 			return;
@@ -36,8 +31,12 @@
 
 		var label = formatLabel( numeric );
 		links.forEach( function ( link ) {
-			link.setAttribute( 'aria-label', label );
 			var badge = link.querySelector( '.foa-wc-header-cart__count' );
+			var currentDomCount = badge ? parseInt( badge.textContent || '0', 10 ) : null;
+			if ( currentDomCount === numeric && link.getAttribute( 'aria-label' ) === label ) {
+				return;
+			}
+			link.setAttribute( 'aria-label', label );
 			if ( badge ) {
 				badge.textContent = String( numeric );
 				badge.classList.toggle( 'is-empty', numeric <= 0 );
@@ -105,25 +104,27 @@
 			return;
 		}
 
-		var badge = document.querySelector( '.foa-wc-header-cart__count' );
-		if ( badge ) {
-			var parsed = parseInt( badge.textContent || '0', 10 );
-			if ( ! Number.isNaN( parsed ) ) {
-				lastCount = parsed;
-			}
-		}
-
 		subscribeToStoreApi();
 
 		[ 'wc-blocks_added_to_cart', 'wc-blocks_removed_from_cart' ].forEach( function ( evt ) {
 			document.body.addEventListener( evt, fetchStoreCartCount );
 		} );
 
-		// Catch WooCommerce Interactivity API (Product Collection) add-to-cart clicks.
+		if ( window.jQuery && typeof window.jQuery === 'function' ) {
+			window.jQuery( document.body ).on(
+				'added_to_cart removed_from_cart wc_fragments_refreshed wc_fragments_loaded',
+				fetchStoreCartCount
+			);
+		}
+
+		// Catch WooCommerce Interactivity API & classic catalog AJAX add-to-cart clicks.
 		document.addEventListener( 'click', function ( event ) {
-			var target = event.target && event.target.closest
-				? event.target.closest( '.wc-block-components-product-button .add_to_cart_button, .wp-block-woocommerce-product-button .add_to_cart_button' )
-				: null;
+			if ( ! ( event.target instanceof Element ) ) {
+				return;
+			}
+			var target = event.target.closest(
+				'.wc-block-components-product-button .add_to_cart_button, .wp-block-woocommerce-product-button .add_to_cart_button, .products .add_to_cart_button.ajax_add_to_cart'
+			);
 			if ( target ) {
 				window.setTimeout( fetchStoreCartCount, 600 );
 				window.setTimeout( fetchStoreCartCount, 1500 );

@@ -55,18 +55,28 @@
 			return;
 		}
 
+		const originalNodes = Array.prototype.map.call( heading.childNodes, function ( node ) {
+			return node.cloneNode( true );
+		} );
+
 		let lines = [];
 
-		// If the author used explicit <br> breaks, honor them directly.
+		// If the author used explicit <br> breaks, honor them without innerHTML parsing.
 		if ( heading.querySelector( 'br' ) ) {
-			lines = heading.innerHTML
-				.split( /<br\s*\/?>/i )
-				.map( function ( part ) {
-					const tmp = document.createElement( 'span' );
-					tmp.innerHTML = part;
-					return ( tmp.textContent || '' ).trim();
-				} )
-				.filter( Boolean );
+			let current = '';
+			Array.prototype.forEach.call( heading.childNodes, function ( node ) {
+				if ( node.nodeType === 1 && node.tagName === 'BR' ) {
+					if ( current.trim() ) {
+						lines.push( current.trim() );
+					}
+					current = '';
+				} else {
+					current += node.textContent || '';
+				}
+			} );
+			if ( current.trim() ) {
+				lines.push( current.trim() );
+			}
 		} else {
 			// Measure exact visual wrapped lines using Range word rects.
 			const words = originalText.split( /\s+/ );
@@ -104,7 +114,10 @@
 		}
 
 		if ( ! lines.length ) {
-			heading.textContent = originalText;
+			heading.textContent = '';
+			originalNodes.forEach( function ( node ) {
+				heading.appendChild( node );
+			} );
 			heading.classList.add( 'foa-lines-fallback' );
 			return;
 		}
@@ -112,6 +125,7 @@
 		heading.textContent = '';
 		heading.setAttribute( 'aria-label', originalText );
 
+		let lastInner = null;
 		lines.forEach( function ( lineText, index ) {
 			const wrap = document.createElement( 'span' );
 			wrap.className = 'foa-line-wrap';
@@ -124,9 +138,30 @@
 
 			wrap.appendChild( inner );
 			heading.appendChild( wrap );
+			lastInner = inner;
 		} );
 
 		heading.classList.add( 'foa-lines-ready' );
+
+		// Restore natural unwrapped DOM once the entrance finishes so window resize,
+		// screen readers, and browser translation reflow cleanly.
+		let restored = false;
+		const restoreNaturalHeading = function () {
+			if ( restored ) {
+				return;
+			}
+			restored = true;
+			heading.textContent = '';
+			originalNodes.forEach( function ( node ) {
+				heading.appendChild( node );
+			} );
+			heading.removeAttribute( 'aria-label' );
+		};
+
+		if ( lastInner ) {
+			lastInner.addEventListener( 'animationend', restoreNaturalHeading, { once: true } );
+		}
+		window.setTimeout( restoreNaturalHeading, Math.ceil( ( 0.12 + ( lines.length - 1 ) * 0.14 + 0.95 ) * 1000 ) );
 	}
 
 	function initHeroLines() {
@@ -185,8 +220,8 @@
 				} );
 			},
 			{
-				threshold: 0.12,
-				rootMargin: '0px 0px -32px 0px',
+				threshold: 0.01,
+				rootMargin: '0px 0px -24px 0px',
 			}
 		);
 
@@ -221,15 +256,18 @@
 					counterObserver.unobserve( el );
 
 					const raw = ( el.textContent || '' ).trim();
-					const match = raw.match( /^([^\d-]*)(\d+(?:\.\d+)?)(.*)$/ );
+					const match = raw.match( /^([^\d-]*)(\d[\d,]*(?:\.\d+)?)(.*)$/ );
 					if ( ! match ) {
 						return;
 					}
 
 					const prefix = match[ 1 ];
-					const target = parseFloat( match[ 2 ] );
+					const numStr = match[ 2 ];
+					const useCommas = numStr.indexOf( ',' ) !== -1;
+					const normalized = numStr.replace( /,/g, '' );
+					const target = parseFloat( normalized );
 					const suffix = match[ 3 ];
-					const decimals = match[ 2 ].indexOf( '.' ) !== -1 ? match[ 2 ].split( '.' )[ 1 ].length : 0;
+					const decimals = normalized.indexOf( '.' ) !== -1 ? normalized.split( '.' )[ 1 ].length : 0;
 
 					if ( ! target || target <= 0 ) {
 						return;
@@ -238,13 +276,20 @@
 					const duration = 1100;
 					const start = window.performance.now();
 
+					function formatNumber( val ) {
+						if ( useCommas ) {
+							return val.toLocaleString( undefined, {
+								minimumFractionDigits: decimals,
+								maximumFractionDigits: decimals,
+							} );
+						}
+						return decimals > 0 ? val.toFixed( decimals ) : String( Math.round( val ) );
+					}
+
 					function tick( now ) {
 						const progress = Math.min( ( now - start ) / duration, 1 );
 						const value = easeOutCubic( progress ) * target;
-						el.textContent =
-							prefix +
-							( decimals > 0 ? value.toFixed( decimals ) : String( Math.round( value ) ) ) +
-							suffix;
+						el.textContent = prefix + formatNumber( value ) + suffix;
 						if ( progress < 1 ) {
 							window.requestAnimationFrame( tick );
 						} else {
@@ -295,17 +340,15 @@
 
 					const startHeight = details.offsetHeight + 'px';
 					details.open = true;
-					window.requestAnimationFrame( function () {
-						const endHeight = details.offsetHeight + 'px';
-						animation = details.animate(
-							{ height: [ startHeight, endHeight ] },
-							{ duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
-						);
-						animation.onfinish = function () {
-							animation = null;
-							isExpanding = false;
-						};
-					} );
+					const endHeight = details.offsetHeight + 'px';
+					animation = details.animate(
+						{ height: [ startHeight, endHeight ] },
+						{ duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+					);
+					animation.onfinish = function () {
+						animation = null;
+						isExpanding = false;
+					};
 				} else if ( isExpanding || details.open ) {
 					isClosing = true;
 					isExpanding = false;

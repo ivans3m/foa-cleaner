@@ -41,6 +41,8 @@
 		}
 	}
 
+	let refreshProgress = function () {};
+
 	function applyFocusMode( active ) {
 		if ( active ) {
 			root.setAttribute( 'data-foa-focus', 'on' );
@@ -58,6 +60,15 @@
 				textEl.textContent = active ? labels.exitLabel : labels.focusLabel;
 			}
 		} );
+
+		window.requestAnimationFrame( refreshProgress );
+	}
+
+	function restoreFocusToToggle() {
+		const toggle = document.querySelector( '[data-foa-focus-toggle]' );
+		if ( toggle && typeof toggle.focus === 'function' ) {
+			toggle.focus();
+		}
 	}
 
 	function initFocusMode() {
@@ -71,6 +82,9 @@
 		}
 
 		document.addEventListener( 'click', function ( event ) {
+			if ( ! ( event.target instanceof Element ) ) {
+				return;
+			}
 			const trigger = event.target.closest( '[data-foa-focus-toggle], [data-foa-focus-exit]' );
 			if ( ! trigger ) {
 				return;
@@ -80,13 +94,21 @@
 			const next = isExit ? false : root.getAttribute( 'data-foa-focus' ) !== 'on';
 			writeFocusState( next );
 			applyFocusMode( next );
+			if ( isExit ) {
+				restoreFocusToToggle();
+			}
 		} );
 
 		document.addEventListener( 'keydown', function ( event ) {
-			if ( event.key === 'Escape' && root.getAttribute( 'data-foa-focus' ) === 'on' ) {
-				writeFocusState( false );
-				applyFocusMode( false );
+			if ( event.key !== 'Escape' || root.getAttribute( 'data-foa-focus' ) !== 'on' ) {
+				return;
 			}
+			if ( document.querySelector( '.wp-lightbox-overlay.active, dialog[open]' ) ) {
+				return;
+			}
+			writeFocusState( false );
+			applyFocusMode( false );
+			restoreFocusToToggle();
 		} );
 	}
 
@@ -103,10 +125,14 @@
 			ticking = false;
 			const rect = article.getBoundingClientRect();
 			const articleTop = rect.top + window.scrollY;
-			const scrollable = Math.max( 1, article.offsetHeight - window.innerHeight * 0.7 );
-			const progress = Math.min( 1, Math.max( 0, ( window.scrollY - articleTop ) / scrollable ) );
+			const rawScrollable = article.offsetHeight - window.innerHeight * 0.7;
+			const progress = rawScrollable <= 0
+				? 1
+				: Math.min( 1, Math.max( 0, ( window.scrollY - articleTop ) / rawScrollable ) );
 			bar.style.transform = 'scaleX(' + progress.toFixed( 4 ) + ')';
 		}
+
+		refreshProgress = update;
 
 		function onScroll() {
 			if ( ! ticking ) {

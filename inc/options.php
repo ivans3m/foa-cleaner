@@ -25,7 +25,7 @@ define( 'FOA_CLEANER_OPTION_KEY', 'foa_cleaner_options' );
  */
 function foa_cleaner_option_defaults(): array {
 	return array(
-		'default_color_mode' => 'light',
+		'default_color_mode' => 'auto',
 		'enable_motion'      => true,
 		'toc_mode'           => 'long',
 	);
@@ -104,10 +104,10 @@ function foa_cleaner_active_variation_is_dark(): bool {
 }
 
 /**
- * Get the configured default color mode ('system', 'light', or 'dark').
+ * Get the configured default color mode ('auto', 'system', 'light', or 'dark').
  *
- * When a dark-first style variation (such as Midnight Slate) is active and the
- * user has not explicitly saved a different option, defaults to 'dark'.
+ * In 'auto' mode, the frontend matches the active Global Style Variation's
+ * luminance (e.g. Midnight Slate defaults to dark, Clean Light defaults to light).
  *
  * @since 0.1.0
  *
@@ -115,12 +115,12 @@ function foa_cleaner_active_variation_is_dark(): bool {
  */
 function foa_cleaner_get_default_color_mode(): string {
 	$saved   = get_option( FOA_CLEANER_OPTION_KEY, array() );
-	$allowed = array( 'system', 'light', 'dark' );
+	$allowed = array( 'auto', 'system', 'light', 'dark' );
 
 	if ( is_array( $saved ) && isset( $saved['default_color_mode'] ) && in_array( $saved['default_color_mode'], $allowed, true ) ) {
 		$mode = $saved['default_color_mode'];
 	} else {
-		$mode = foa_cleaner_active_variation_is_dark() ? 'dark' : 'light';
+		$mode = 'auto';
 	}
 
 	/**
@@ -128,7 +128,7 @@ function foa_cleaner_get_default_color_mode(): string {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param string $mode One of 'system', 'light', or 'dark'.
+	 * @param string $mode One of 'auto', 'system', 'light', or 'dark'.
 	 */
 	$filtered = (string) apply_filters( 'foa_cleaner_default_color_mode', $mode );
 
@@ -197,11 +197,10 @@ function foa_cleaner_is_jetpack_portfolio_enabled(): bool {
 	}
 
 	$jp_value = get_option( 'jetpack_portfolio', '' );
-	$enabled  = current_theme_supports( 'jetpack-portfolio' )
+
+	return post_type_exists( 'jetpack-portfolio' )
 		|| '1' === (string) $jp_value
 		|| true === $jp_value;
-
-	return $enabled;
 }
 
 /**
@@ -247,7 +246,7 @@ function foa_cleaner_sanitize_options( $input ): array {
 		return $defaults;
 	}
 
-	$allowed_modes = array( 'system', 'light', 'dark' );
+	$allowed_modes = array( 'auto', 'system', 'light', 'dark' );
 	$mode          = isset( $input['default_color_mode'] ) ? sanitize_key( (string) $input['default_color_mode'] ) : $defaults['default_color_mode'];
 
 	$allowed_toc = array( 'off', 'long', 'always' );
@@ -368,7 +367,8 @@ function foa_cleaner_render_general_section_intro(): void {
 function foa_cleaner_render_color_mode_field(): void {
 	$current = foa_cleaner_get_default_color_mode();
 	$choices = array(
-		'light'  => __( 'Light (Clean Design default)', 'foa-cleaner' ),
+		'auto'   => __( 'Auto (match active style variation)', 'foa-cleaner' ),
+		'light'  => __( 'Light', 'foa-cleaner' ),
 		'system' => __( 'System (follow visitor OS preference)', 'foa-cleaner' ),
 		'dark'   => __( 'Dark', 'foa-cleaner' ),
 	);
@@ -432,7 +432,7 @@ function foa_cleaner_render_toc_mode_field(): void {
 		);
 	}
 	echo '</select>';
-	echo '<p class="description">' . esc_html__( 'Automatically generates an H2/H3 Table of Contents on single blog posts: sticky margin rail on wide desktops (1280px+) and collapsible card on smaller screens.', 'foa-cleaner' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Automatically generates an H2/H3 Table of Contents on single blog posts: sticky margin rail on wide desktops (1520px+) and collapsible card on smaller screens.', 'foa-cleaner' ) . '</p>';
 }
 
 /**
@@ -519,6 +519,7 @@ function foa_cleaner_render_options_page(): void {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'FoA Cleaner Settings', 'foa-cleaner' ); ?></h1>
+		<?php settings_errors(); ?>
 		<?php foa_cleaner_render_recommended_plugins_panel(); ?>
 		<?php foa_cleaner_render_vibetiles_panel(); ?>
 		<form action="options.php" method="post">

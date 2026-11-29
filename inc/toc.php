@@ -4,7 +4,7 @@
  *
  * Parses `<h2>` and `<h3>` headings in `core/post-content`, injects stable
  * anchor IDs where missing, and prepends a semantic `<aside class="foa-toc">`
- * navigation landmark (sticky right-margin rail on 1280px+ desktops, collapsible
+ * navigation landmark (sticky right-margin rail on 1520px+ desktops, collapsible
  * Clean Design `<details>` card on smaller screens).
  *
  * @package FoA_Cleaner
@@ -29,12 +29,12 @@ function foa_cleaner_should_load_toc(): bool {
 }
 
 /**
- * Conditionally enqueue TOC stylesheet and scroll-spy script on single posts.
+ * Enqueue TOC stylesheet and scroll-spy script on demand once a post renders a TOC.
  *
  * @since 1.1.0
  */
 function foa_cleaner_enqueue_toc_assets(): void {
-	if ( ! foa_cleaner_should_load_toc() ) {
+	if ( wp_style_is( 'foa-cleaner-toc', 'enqueued' ) ) {
 		return;
 	}
 
@@ -62,7 +62,6 @@ function foa_cleaner_enqueue_toc_assets(): void {
 		);
 	}
 }
-add_action( 'wp_enqueue_scripts', 'foa_cleaner_enqueue_toc_assets' );
 
 /**
  * Extract `<h2>` and `<h3>` headings, inject unique anchor IDs where missing,
@@ -82,9 +81,16 @@ function foa_cleaner_inject_post_toc( string $block_content ): string {
 		return $block_content;
 	}
 
-	$headings  = array();
-	$used_ids  = array();
-	$index     = 0;
+	$headings = array();
+	$used_ids = array();
+	$index    = 0;
+
+	// Pre-scan all existing IDs in the content so generated heading anchors never collide.
+	if ( preg_match_all( '/\bid=(["\'])([^"\']+)\1/i', $block_content, $existing_ids ) ) {
+		foreach ( $existing_ids[2] as $existing_id ) {
+			$used_ids[ $existing_id ] = true;
+		}
+	}
 
 	$tagged_content = preg_replace_callback(
 		'/<(h[23])(\b[^>]*)>(.*?)<\/\1>/is',
@@ -160,6 +166,8 @@ function foa_cleaner_inject_post_toc( string $block_content ): string {
 			return $block_content;
 		}
 	}
+
+	foa_cleaner_enqueue_toc_assets();
 
 	$count_label = sprintf(
 		/* translators: %d: number of headings in the table of contents */

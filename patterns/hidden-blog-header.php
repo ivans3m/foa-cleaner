@@ -18,7 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 $foa_cleaner_posts_page_id = (int) get_option( 'page_for_posts' );
 $foa_cleaner_blog_title    = $foa_cleaner_posts_page_id > 0
 	? get_the_title( $foa_cleaner_posts_page_id )
-	: __( 'Writing', 'foa-cleaner' );
+	: '';
+
+if ( '' === trim( (string) $foa_cleaner_blog_title ) ) {
+	$foa_cleaner_blog_title = __( 'Writing', 'foa-cleaner' );
+}
 ?>
 <!-- wp:group {"style":{"spacing":{"margin":{"bottom":"var:preset|spacing|2-xl"},"blockGap":"var:preset|spacing|xs"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group" style="margin-bottom:var(--wp--preset--spacing--2-xl)">

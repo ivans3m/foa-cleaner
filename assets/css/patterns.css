@@ -28,11 +28,14 @@
 
 .foa-display-heading {
 	font-family: var(--wp--preset--font-family--display);
-	font-size: clamp(2.625rem, 5.5vw, 5rem) !important;
 	font-weight: 600;
 	letter-spacing: -0.04em;
 	line-height: 0.96;
 	margin: 0;
+}
+
+.foa-display-heading:not([class*="-font-size"]) {
+	font-size: clamp(2.625rem, 5.5vw, 5rem);
 }
 
 .foa-section-split-head {
@@ -47,8 +50,8 @@
 }
 
 .is-style-dark-band .foa-section-split-intro,
-.foa-cta-sub {
-	color: rgba(246, 244, 238, 0.65);
+.is-style-dark-band .foa-cta-sub {
+	color: rgba(246, 244, 238, 0.72);
 }
 
 @media (max-width: 781px) {
@@ -183,10 +186,13 @@
 }
 
 .foa-principle-body h3 {
-	font-size: 1.5rem !important;
 	letter-spacing: -0.02em;
 	line-height: 1.2;
 	margin: 0 0 0.875rem 0;
+}
+
+.foa-principle-body h3:not([class*="-font-size"]) {
+	font-size: 1.5rem;
 }
 
 .foa-principle-body p {
@@ -877,11 +883,14 @@
 /* Monumental Dark Closing CTA */
 .foa-cta-title {
 	font-family: var(--wp--preset--font-family--display);
-	font-size: clamp(3rem, 7vw, 6.75rem) !important;
 	font-weight: 600;
 	letter-spacing: -0.05em;
 	line-height: 0.94;
 	text-wrap: balance;
+}
+
+.foa-cta-title:not([class*="-font-size"]) {
+	font-size: clamp(3rem, 7vw, 6.75rem);
 }
 
 .foa-cta-dark-band .is-style-overline {

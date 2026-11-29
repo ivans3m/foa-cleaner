@@ -13,13 +13,22 @@
 	const STORAGE_KEY = 'foa-cleaner-theme';
 	const root = document.documentElement;
 
+	function hasVibetilesControl() {
+		return (
+			root.hasAttribute( 'data-theme' ) ||
+			root.hasAttribute( 'data-chosen' ) ||
+			root.hasAttribute( 'data-colours' ) ||
+			( document.body && document.body.classList.contains( 'foa-vibetiles-active' ) )
+		);
+	}
+
 	// Yield gracefully if Vibetiles is controlling the color mode.
-	if ( root.hasAttribute( 'data-theme' ) || ( document.body && document.body.classList.contains( 'foa-vibetiles-active' ) ) ) {
+	if ( hasVibetilesControl() ) {
 		return;
 	}
 
 	const config = window.foaCleanerThemeMode || {};
-	const defaultMode = config.defaultMode || root.getAttribute( 'data-foa-default-theme' ) || 'system';
+	const defaultMode = config.defaultMode || root.getAttribute( 'data-foa-default-theme' ) || 'auto';
 	const labels = Object.assign(
 		{
 			switchToDark: 'Switch to dark mode',
@@ -54,6 +63,9 @@
 		if ( defaultMode === 'dark' || defaultMode === 'light' ) {
 			return defaultMode;
 		}
+		if ( defaultMode === 'auto' ) {
+			return root.getAttribute( 'data-foa-variation-scheme' ) === 'dark' ? 'dark' : 'light';
+		}
 		return mediaQuery && mediaQuery.matches ? 'dark' : 'light';
 	}
 
@@ -75,7 +87,7 @@
 	}
 
 	function toggleMode() {
-		if ( root.hasAttribute( 'data-theme' ) ) {
+		if ( hasVibetilesControl() ) {
 			return;
 		}
 		const current = root.getAttribute( 'data-foa-theme' ) === 'dark' ? 'dark' : 'light';
@@ -89,6 +101,9 @@
 		applyMode( initialMode );
 
 		document.addEventListener( 'click', function ( event ) {
+			if ( ! ( event.target instanceof Element ) ) {
+				return;
+			}
 			const trigger = event.target.closest( '[data-foa-theme-toggle]' );
 			if ( ! trigger ) {
 				return;

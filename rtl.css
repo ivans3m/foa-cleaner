@@ -74,8 +74,15 @@ html[dir="rtl"] .foa-copy-code-btn {
 }
 
 /* 7. Avoid positive letter-spacing breaking cursive RTL ligatures (Arabic, Persian, Urdu) */
+html[dir="rtl"] h6,
 html[dir="rtl"] .is-style-overline,
-html[dir="rtl"] .is-style-pill-badge,
+html[dir="rtl"] .is-style-pill,
+html[dir="rtl"] .wp-block-pullquote cite,
+html[dir="rtl"] .wp-block-quote cite,
+html[dir="rtl"] .foa-spec-key,
+html[dir="rtl"] .foa-portfolio-placeholder,
+html[dir="rtl"] .foa-portfolio-meta,
+html[dir="rtl"] .foa-step-index,
 html[dir="rtl"] .foa-toc__title,
 html[dir="rtl"] .foa-post-nav .post-navigation-link__label,
 html[dir="rtl"] .foa-article-content table th,
@@ -90,6 +97,7 @@ html[dir="rtl"] .wc-block-cart-items__header,
 html[dir="rtl"] .wc-block-cart__totals-title,
 html[dir="rtl"] .woocommerce table.shop_table thead th,
 html[dir="rtl"] .woocommerce table.shop_attributes th,
+html[dir="rtl"] .woocommerce div.product form.cart table.variations th label,
 html[dir="rtl"] .woocommerce ul.order_details li,
 html[dir="rtl"] .woocommerce-account fieldset legend {
 	letter-spacing: 0;
@@ -99,9 +107,16 @@ html[dir="rtl"] .woocommerce-account fieldset legend {
 html[dir="rtl"] h1,
 html[dir="rtl"] h2,
 html[dir="rtl"] h3,
+html[dir="rtl"] .wp-block-site-title,
+html[dir="rtl"] .wp-block-post-title,
 html[dir="rtl"] .foa-hero-display-title,
+html[dir="rtl"] .foa-display-heading,
+html[dir="rtl"] .foa-stat-number,
+html[dir="rtl"] .foa-stat-label,
+html[dir="rtl"] .foa-pull-quote-band .wp-block-pullquote blockquote p,
 html[dir="rtl"] .foa-cta-title,
 html[dir="rtl"] .foa-cv-header__name,
-html[dir="rtl"] .foa-archive-year-title {
+html[dir="rtl"] .foa-archive-year-title,
+html[dir="rtl"] .woocommerce div.product .product_title {
 	letter-spacing: 0;
 }

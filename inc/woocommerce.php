@@ -134,11 +134,9 @@ function foa_cleaner_enqueue_woocommerce_assets(): void {
 				array(
 					'cartEndpoint' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
 					'labels'       => array(
-						'empty'    => __( 'Shopping cart', 'foa-cleaner' ),
+						'empty'     => __( 'Shopping cart', 'foa-cleaner' ),
 						/* translators: %d: number of items in the shopping cart. */
-						'singular' => _n( 'Shopping cart, %d item', 'Shopping cart, %d items', 1, 'foa-cleaner' ),
-						/* translators: %d: number of items in the shopping cart. */
-						'plural'   => _n( 'Shopping cart, %d item', 'Shopping cart, %d items', 2, 'foa-cleaner' ),
+						'withCount' => __( 'Shopping cart (%d)', 'foa-cleaner' ),
 					),
 				)
 			) . ';',
@@ -204,7 +202,7 @@ add_filter( 'woocommerce_output_related_products_args', 'foa_cleaner_woocommerce
  * @return array<string, mixed> Modified block data.
  */
 function foa_cleaner_woocommerce_checkout_header( array $parsed_block ): array {
-	if ( ! foa_cleaner_is_woocommerce_active() ) {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || ! foa_cleaner_is_woocommerce_active() ) {
 		return $parsed_block;
 	}
 
@@ -284,12 +282,16 @@ function foa_cleaner_woocommerce_inject_header_cart( string $block_content ): st
 		return $block_content;
 	}
 
-	return (string) preg_replace(
+	$updated = preg_replace_callback(
 		'/(<div\b[^>]*\bfoa-header-actions\b[^>]*>)/i',
-		'$1' . $cart_html,
+		static function ( array $matches ) use ( $cart_html ): string {
+			return $matches[1] . $cart_html;
+		},
 		$block_content,
 		1
 	);
+
+	return is_string( $updated ) ? $updated : $block_content;
 }
 add_filter( 'render_block_core/group', 'foa_cleaner_woocommerce_inject_header_cart', 12, 1 );
 

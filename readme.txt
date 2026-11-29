@@ -16,8 +16,8 @@ FoA Cleaner is a restraint-first WordPress block theme crafted for SaaS product 
 * **Self-Hosted Variable Typography**: Bundles SIL OFL 1.1 variable .woff2 fonts — Geist (display & headings), DM Sans (body & overlines), and Geist Mono (metadata & code) — with zero third-party font CDN requests.
 * **Built-In FOUC-Free Light & Dark Mode**: Includes a minimal Lucide Sun/Moon switcher in the sticky top header, respects visitor OS preferences, and yields automatically when Vibetiles is active.
 * **24 Clean Design Block Patterns**: Built with generous whitespace, 1px hairline grids, and zero floating shadow clutter — Bold Display Hero, Centered SaaS Hero, Spec Strip, Big Stats Grid (monumental borderless numerals), Dark Principles Band (hairline-divided columns), Feature Cards Grid (unified 3×2 hairline matrix), Portfolio Grid, Dynamic Portfolio Query Grid, Portfolio Index List, Portfolio Editorial Gallery, Portfolio Full-Bleed Showcase Strip, Portfolio Image Series (Photo Essay), Portfolio Video Case Study, Portfolio Motion Reel & Video Grid, Case Study Layout, Side-by-Side Comparison Table, Editorial Pull Quote, Testimonials (hairline-divided editorial quotes), Three-Tier Pricing (unified hairline matrix), Native FAQ Accordion, Latest Posts Grid (borderless hairline-anchored cards), Chronological Yearly Archive, CV Header & Contact Strip, and Dark Closing CTA.
-* **4 Curated Global Style Variations**: Default Clean Light (with FoA Blue `#2E70FF`), Swiss Ink, Warm Paper, Midnight Slate (native dark-first), and Forest Studio.
-* **Editorial & Reading Polish**: Conditional copy-to-clipboard buttons on code blocks, single-post Focus Mode with a 1px reading progress bar, Auto-Generated Table of Contents (`Long posts only` / `Always on` / `Off` in Appearance > FoA Cleaner with sticky 1280px+ margin rail and collapsible mobile card), chronological Yearly Archive, Wide Page (`1200px`), and print-ready CV / Resume (`page-cv`, styled for `cv-md/1.1` Markdown & native blocks) custom page templates, and Post Format cards (Aside, Quote, Link, Status).
+* **4 Curated Global Style Variations**: Default Clean Light (with FoA Blue `#2463EB`), Swiss Ink, Warm Paper, Midnight Slate (native dark-first), and Forest Studio.
+* **Editorial & Reading Polish**: Conditional copy-to-clipboard buttons on code blocks, single-post Focus Mode with a 1px reading progress bar, Auto-Generated Table of Contents (`Long posts only` / `Always on` / `Off` in Appearance > FoA Cleaner with sticky 1520px+ margin rail and collapsible mobile card), chronological Yearly Archive, Wide Page (`1200px`), and print-ready CV / Resume (`page-cv`, styled for `cv-md/1.1` Markdown & native blocks) custom page templates, and Post Format cards (Aside, Quote, Link, Status).
 * **Portfolio & Optional Companion Integrations**: Includes native Case Study, Portfolio: Image Series, and Portfolio: Video / Motion page/project templates plus base, gallery, photo-essay, and video/motion portfolio patterns with zero plugins required, plus a non-intrusive Recommended Companion Plugins panel (Vibetiles, Jetpack, and WooCommerce) under Appearance > FoA Cleaner with read-only Jetpack Portfolio and Jetpack Markdown (for CV) status indicators linking directly to Jetpack Settings → Writing and a built-in Create/Edit CV Page Markdown importer (supporting the canonical `cv-md/1.1` format at https://github.com/ivans3m/cv-formatter, optional companion PDF with a subtle `Download CV.md` link beneath it, or a `Download CV.MD` primary button when no PDF is attached).
 * **Optional WooCommerce Support**: Zero hard dependency — when WooCommerce is active, FoA Cleaner automatically declares WooCommerce + product gallery support, enqueues conditional Clean Design assets (`assets/css/woocommerce.css` and `assets/js/woocommerce-cart.js`), adds a live-updating header cart icon (automatically yielding if WooCommerce's Mini-Cart block is placed in the header, and filterable via `foa_cleaner_show_header_cart`), preserves the full site header and footer on Checkout, and styles both modern WooCommerce Blocks and classic/shortcode templates across product grids, single product pages, cart & mini-cart, checkout & order confirmation, and My Account, with full Light/Dark mode, Global Style Variation, Vibetiles, and RTL support.
 * **Progressive Micro-Animations**: Subtle IntersectionObserver scroll-reveal transitions enabled by default, with an easy opt-out under Appearance > FoA Cleaner (or via the `foa_cleaner_enable_motion` filter) and automatic `prefers-reduced-motion` support.
@@ -29,7 +29,7 @@ FoA Cleaner is a restraint-first WordPress block theme crafted for SaaS product 
 2. Upload the `foa-cleaner.zip` archive (or search for "FoA Cleaner" once listed in the WordPress.org directory).
 3. Click "Install Now" and then "Activate".
 4. Customize navigation, header CTA, footer, templates, and Global Style Variations under Appearance > Editor.
-5. Configure the default color mode (Light / System / Dark) and micro-animations toggle under Appearance > FoA Cleaner.
+5. Configure the default color mode (Auto / Light / System / Dark) and micro-animations toggle under Appearance > FoA Cleaner.
 
 == Frequently Asked Questions ==
 
@@ -69,11 +69,11 @@ Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in
 
 = 1.0.0 =
 * Initial public release.
-* Full Site Editing (`theme.json` v3) design system with Clean Design Light palette and signature `foa-blue` (`#2E70FF`) accent.
+* Full Site Editing (`theme.json` v3) design system with Clean Design Light palette and signature `foa-blue` (`#2463EB`) accent.
 * Self-hosted Geist, DM Sans, and Geist Mono variable fonts (SIL OFL 1.1).
 * Standalone FOUC-free Light/Dark mode switcher with Appearance > FoA Cleaner defaults and automatic Vibetiles coexistence.
-* 10 core block templates including Front Page, Home, Single, Page, Page (No Title / Full Canvas), Yearly Archive, Archive, Search, Index, and 404.
-* 15 Clean Design core-block patterns and 14 core block styles.
+* 18 block templates including Front Page, Home, Single, Page, Page (No Title / Full Canvas), Wide Page, Yearly Archive, CV / Resume, Case Study, Portfolio Image Series, Portfolio Video / Motion, Archive, Search, Index, 404, and optional Jetpack Portfolio templates.
+* 24 insertable Clean Design core-block patterns and 15 core block styles.
 * 4 curated Global Style Variations: Swiss Ink, Warm Paper, Midnight Slate, and Forest Studio.
 * Conditional copy-code button, single-post Focus Mode, 1px reading progress bar, Post Format cards, and progressive micro-animations.
 
@@ -95,7 +95,7 @@ GNU General Public License for more details.
 FoA Cleaner bundles the following third-party resources:
 
 Geist & Geist Mono
-Copyright 2023 Vercel, Inc. (https://vercel.com/font)
+Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 License: SIL Open Font License, Version 1.1 (assets/fonts/GEIST-OFL.txt, assets/fonts/GEISTMONO-OFL.txt)
 Source: https://github.com/vercel/geist-font
 

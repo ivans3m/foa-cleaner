@@ -49,7 +49,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- /wp:group -->
 
 	<!-- wp:paragraph {"className":"foa-cv-header__meta"} -->
-	<p class="foa-cv-header__meta"><?php esc_html_e( 'Amsterdam, Netherlands · EU Citizen · 1 month notice · ', 'foa-cleaner' ); ?><a href="mailto:jane@example.com">jane@example.com</a> · <a href="#">GitHub</a> · <a href="#">LinkedIn</a></p>
+	<p class="foa-cv-header__meta"><?php esc_html_e( 'Amsterdam, Netherlands · EU Citizen · 1 month notice ·', 'foa-cleaner' ); ?> <a href="mailto:jane@example.com">jane@example.com</a> · <a href="#">GitHub</a> · <a href="#">LinkedIn</a></p>
 	<!-- /wp:paragraph -->
 </header>
 <!-- /wp:group -->

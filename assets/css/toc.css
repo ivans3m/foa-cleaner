@@ -1,7 +1,7 @@
 /*
  * FoA Cleaner — Auto-Generated Table of Contents
- * Mobile & tablet (< 1280px): collapsible Clean Design card at top of article.
- * Wide desktop (>= 1280px): minimal sticky margin rail with active-section highlight.
+ * Mobile & tablet (< 1520px): collapsible Clean Design card at top of article.
+ * Wide desktop (>= 1520px): minimal sticky margin rail with active-section highlight.
  */
 
 /* Ensure jumped headings clear the sticky header cleanly */
@@ -10,7 +10,7 @@
 }
 
 /* --------------------------------------------------------------------------
- * 1. Base / Collapsible Card (< 1280px)
+ * 1. Base / Collapsible Card (< 1520px)
  * -------------------------------------------------------------------------- */
 
 .foa-toc {
@@ -111,10 +111,10 @@
 }
 
 /* --------------------------------------------------------------------------
- * 2. Wide Desktop Margin Rail (>= 1280px)
+ * 2. Wide Desktop Margin Rail (>= 1520px)
  * -------------------------------------------------------------------------- */
 
-@media (min-width: 1280px) {
+@media (min-width: 1520px) {
 	.foa-toc {
 		position: fixed;
 		top: 7.5rem;
@@ -204,9 +204,8 @@
 }
 
 /* Hide TOC cleanly in Focus Mode & Print */
-body.foa-focus-mode .foa-toc {
-	opacity: 0;
-	pointer-events: none;
+:root[data-foa-focus="on"] .foa-toc {
+	display: none;
 }
 
 @media print {

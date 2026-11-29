@@ -44,7 +44,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<p class="foa-pricing-amount"><?php esc_html_e( '$0', 'foa-cleaner' ); ?></p>
 						<!-- /wp:paragraph -->
 						<!-- wp:paragraph {"textColor":"contrast-secondary","fontSize":"sm"} -->
-						<p class="has-contrast-secondary-color has-text-color has-sm-font-size"><?php esc_html_e( 'For personal blogs, journals, and open-source documentation.', 'foa-cleaner' ); ?></p>
+						<p class="has-contrast-secondary-color has-text-color has-sm-font-size"><?php esc_html_e( 'For solo makers, personal workspaces, and early-stage projects.', 'foa-cleaner' ); ?></p>
 						<!-- /wp:paragraph -->
 					</div>
 					<!-- /wp:group -->
@@ -52,13 +52,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<!-- wp:list {"className":"is-style-checklist","fontSize":"sm"} -->
 					<ul class="wp-block-list is-style-checklist has-sm-font-size">
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'All 10 core templates & 15 patterns', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Up to 3 active workspaces', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Built-in light & dark switcher', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Real-time sync & version history', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Self-hosted Geist & DM Sans fonts', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Community forum & email support', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 					</ul>
 					<!-- /wp:list -->
@@ -95,7 +95,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<p class="foa-pricing-amount"><?php esc_html_e( '$49', 'foa-cleaner' ); ?></p>
 						<!-- /wp:paragraph -->
 						<!-- wp:paragraph {"textColor":"contrast-secondary","fontSize":"sm"} -->
-						<p class="has-contrast-secondary-color has-text-color has-sm-font-size"><?php esc_html_e( 'For growing SaaS teams and independent product studios.', 'foa-cleaner' ); ?></p>
+						<p class="has-contrast-secondary-color has-text-color has-sm-font-size"><?php esc_html_e( 'For growing product teams and independent design studios.', 'foa-cleaner' ); ?></p>
 						<!-- /wp:paragraph -->
 					</div>
 					<!-- /wp:group -->
@@ -106,10 +106,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<li><?php esc_html_e( 'Everything in Starter', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Curated Global Style Variations', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Unlimited projects & team seats', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Priority setup & migration guidance', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Priority onboarding & API access', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 					</ul>
 					<!-- /wp:list -->
@@ -139,7 +139,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<p class="foa-pricing-amount"><?php esc_html_e( 'Custom', 'foa-cleaner' ); ?></p>
 						<!-- /wp:paragraph -->
 						<!-- wp:paragraph {"textColor":"contrast-secondary","fontSize":"sm"} -->
-						<p class="has-contrast-secondary-color has-text-color has-sm-font-size"><?php esc_html_e( 'For multi-brand publishing networks and bespoke design systems.', 'foa-cleaner' ); ?></p>
+						<p class="has-contrast-secondary-color has-text-color has-sm-font-size"><?php esc_html_e( 'For multi-brand organizations with custom compliance needs.', 'foa-cleaner' ); ?></p>
 						<!-- /wp:paragraph -->
 					</div>
 					<!-- /wp:group -->
@@ -147,13 +147,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<!-- wp:list {"className":"is-style-checklist","fontSize":"sm"} -->
 					<ul class="wp-block-list is-style-checklist has-sm-font-size">
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Unlimited multisite deployments', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Single sign-on & audit logs', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Custom pattern library workshops', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Dedicated environment & SLA', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 						<!-- wp:list-item -->
-						<li><?php esc_html_e( 'Dedicated performance & WCAG audits', 'foa-cleaner' ); ?></li>
+						<li><?php esc_html_e( 'Quarterly architecture reviews', 'foa-cleaner' ); ?></li>
 						<!-- /wp:list-item -->
 					</ul>
 					<!-- /wp:list -->

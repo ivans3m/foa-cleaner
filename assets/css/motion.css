@@ -177,6 +177,16 @@ html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-
 	transition-delay: 0.32s;
 }
 
+html.foa-js-motion .foa-reveal-stagger.is-visible:not(.wp-block-query) > *:nth-child(6),
+html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-template > *:nth-child(6) {
+	transition-delay: 0.4s;
+}
+
+html.foa-js-motion .foa-reveal-stagger.is-visible:not(.wp-block-query) > *:nth-child(n+7),
+html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-template > *:nth-child(n+7) {
+	transition-delay: 0.48s;
+}
+
 /* --------------------------------------------------------------------------
  * 4. Button Shimmer Sweep, Lift & Press States
  * -------------------------------------------------------------------------- */
@@ -222,7 +232,11 @@ html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-
 .wp-block-button__link:active,
 .wp-element-button:active {
 	transform: scale(0.98) !important;
-	box-shadow: none !important;
+}
+
+.wp-block-button__link:active:not(:focus-visible),
+.wp-element-button:active:not(:focus-visible) {
+	box-shadow: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -256,7 +270,6 @@ html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-
 	opacity: 0;
 	transform: translate3d(-999px, -999px, 0);
 	transition: opacity 0.3s ease;
-	will-change: transform;
 }
 
 :root[data-foa-theme="dark"] .foa-cursor-glow,
@@ -297,6 +310,9 @@ html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-
 :root[data-foa-motion="off"] .foa-hero-enter h1,
 :root[data-foa-motion="off"] .foa-hero-enter .foa-line-inner,
 :root[data-foa-motion="off"] .foa-hero-enter > *,
+:root[data-foa-motion="off"] .foa-hero-enter .is-style-lead,
+:root[data-foa-motion="off"] .foa-hero-enter .wp-block-buttons,
+:root[data-foa-motion="off"] .foa-hero-enter .foa-hero-proof,
 :root[data-foa-motion="off"] .foa-reveal,
 :root[data-foa-motion="off"] .foa-reveal-left,
 :root[data-foa-motion="off"] .foa-reveal-right,

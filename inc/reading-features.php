@@ -294,12 +294,17 @@ function foa_cleaner_post_nav_aria_label( string $block_content ): string {
 		return $block_content;
 	}
 
-	return (string) preg_replace(
+	$label   = esc_attr__( 'Post navigation', 'foa-cleaner' );
+	$updated = preg_replace_callback(
 		'/<nav\b/',
-		'<nav aria-label="' . esc_attr__( 'Post navigation', 'foa-cleaner' ) . '"',
+		static function () use ( $label ): string {
+			return '<nav aria-label="' . $label . '"';
+		},
 		$block_content,
 		1
 	);
+
+	return is_string( $updated ) ? $updated : $block_content;
 }
 add_filter( 'render_block_core/group', 'foa_cleaner_post_nav_aria_label', 10 );
 

@@ -16,6 +16,7 @@
 
 .foa-cv-header__top {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: flex-start;
 	justify-content: space-between;
 	gap: var(--wp--preset--spacing--sm) var(--wp--preset--spacing--lg);
@@ -197,7 +198,7 @@
 }
 
 /* Paragraphs & Bullet Lists */
-:is(.foa-cv, .is-style-cv) p {
+:where(.foa-cv, .is-style-cv) p {
 	margin-top: 0;
 	margin-bottom: 0.75rem;
 	color: var(--foa-text);
@@ -248,27 +249,15 @@
 		margin: 14mm 16mm;
 	}
 
-	body.page-template-page-cv {
-		background: #ffffff !important;
-		color: #0f0e0c !important;
-	}
-
-	body.page-template-page-cv .foa-site-header,
-	body.page-template-page-cv .foa-site-footer,
-	body.page-template-page-cv .skip-link,
-	body.page-template-page-cv .architrave-panel-opener,
-	body.page-template-page-cv .architrave-panel-rows,
-	.foa-cv-no-print {
-		display: none !important;
-	}
-
-	body.page-template-page-cv .foa-site-main.foa-cv-page {
-		padding-top: 0 !important;
-		padding-bottom: 0 !important;
-		min-height: 0 !important;
-	}
-
+	:root,
 	:is(.foa-cv, .is-style-cv) {
+		--wp--preset--color--base: #ffffff;
+		--wp--preset--color--surface: #f7f6f2;
+		--wp--preset--color--contrast: #0f0e0c;
+		--wp--preset--color--contrast-secondary: #3f3d39;
+		--wp--preset--color--contrast-muted: #6b6760;
+		--wp--preset--color--border: #d9d6cf;
+		--wp--preset--color--border-strong: #b8b4ab;
 		--foa-bg: #ffffff;
 		--foa-surface: #f7f6f2;
 		--foa-text: #0f0e0c;
@@ -277,6 +266,31 @@
 		--foa-border: #d9d6cf;
 		--foa-border-strong: #b8b4ab;
 		--foa-accent: #0f0e0c;
+	}
+
+	body.page-template-page-cv,
+	body:has(.is-style-cv) {
+		background: #ffffff !important;
+		color: #0f0e0c !important;
+	}
+
+	body:is(.page-template-page-cv, :has(.is-style-cv)) .foa-site-header,
+	body:is(.page-template-page-cv, :has(.is-style-cv)) .foa-site-footer,
+	body:is(.page-template-page-cv, :has(.is-style-cv)) .skip-link,
+	body:is(.page-template-page-cv, :has(.is-style-cv)) .architrave-panel-opener,
+	body:is(.page-template-page-cv, :has(.is-style-cv)) .architrave-panel-rows,
+	.foa-cv-no-print {
+		display: none !important;
+	}
+
+	body.page-template-page-cv .foa-site-main.foa-cv-page,
+	body:has(.is-style-cv) .foa-site-main {
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+		min-height: 0 !important;
+	}
+
+	:is(.foa-cv, .is-style-cv) {
 		font-size: 9.5pt;
 		line-height: 1.48;
 	}
