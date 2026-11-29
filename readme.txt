@@ -59,7 +59,7 @@ No. Geist, DM Sans, and Geist Mono are self-hosted directly inside `assets/fonts
 
 = Is FoA Cleaner translation-ready and RTL-ready? =
 
-Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in `languages/foa-cleaner.pot` (496 strings), and ship with 12 complete precompiled `.po`/`.mo` translations (`ar`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja`, `nl_NL`, `pl_PL`, `pt_BR`, `ru_RU`, `sv_SE`, `tr_TR`). All directional layout rules use CSS Logical Properties alongside a dedicated `rtl.css` stylesheet loaded automatically on both frontend and editor for right-to-left locales.
+Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in `languages/foa-cleaner.pot` (405 strings), and ship with 12 complete precompiled `.po`/`.mo` translations (`ar`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja`, `nl_NL`, `pl_PL`, `pt_BR`, `ru_RU`, `sv_SE`, `tr_TR`). All directional layout rules use CSS Logical Properties alongside a dedicated `rtl.css` stylesheet loaded automatically on both frontend and editor for right-to-left locales.
 
 == Changelog ==
 
@@ -67,11 +67,12 @@ Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in
 * Initial public release.
 * Full Site Editing (`theme.json` v3) design system with Clean Design Light palette and signature `foa-blue` (`#2463EB`) accent.
 * Self-hosted Geist, DM Sans, and Geist Mono variable fonts (SIL OFL 1.1).
-* Standalone FOUC-free Light/Dark mode switcher with Appearance > FoA Cleaner defaults and automatic Vibetiles coexistence.
+* Standalone FOUC-free Light/Dark mode switcher with Appearance > FoA Cleaner defaults (Auto / Light / System / Dark) and automatic Vibetiles coexistence.
 * 17 block templates including Front Page, Home, Single, Page, Page (No Title / Full Canvas), Wide Page, Yearly Archive, Case Study, Portfolio Image Series, Portfolio Video / Motion, Archive, Search, Index, 404, and optional Jetpack Portfolio templates.
 * 23 insertable Clean Design core-block patterns and 14 core block styles.
 * 4 curated Global Style Variations: Swiss Ink, Warm Paper, Midnight Slate, and Forest Studio.
-* Conditional copy-code button, single-post Focus Mode, 1px reading progress bar, Post Format cards, and progressive micro-animations.
+* Conditional copy-code button, single-post Focus Mode, 1px reading progress bar, on-demand Auto-Generated Table of Contents (`1520px+` sticky margin rail & collapsible mobile card), Post Format cards, and progressive micro-animations.
+* Optional zero-dependency WooCommerce styling (Blocks + Classic) with live Store API header cart badge and full RTL support across 12 bundled translations.
 
 == Copyright ==
 

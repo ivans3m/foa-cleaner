@@ -23,10 +23,25 @@ FoA Cleaner Extended moves optional workflow and content-generation features out
 2. In WordPress Admin, go to Plugins → Add New → Upload Plugin, install, and activate.
 3. Open **Appearance → FoA Cleaner Extended** and switch to the **Extended** tab.
 
+== Frequently Asked Questions ==
+
+= Does FoA Cleaner Extended require Jetpack or any other plugin? =
+
+No. Uploaded `cv-md/1.1` Markdown files are parsed in pure PHP and serialized directly into native WordPress core blocks (`core/group`, `core/heading`, `core/paragraph`, `core/list`, `core/separator`). Existing pages that already use `jetpack/markdown` also remain styled seamlessly.
+
+= What happens if I deactivate FoA Cleaner Extended? =
+
+FoA Cleaner continues working completely standalone with zero errors. The admin menu reverts to **Appearance → FoA Cleaner**, and any CV pages you generated remain readable, editable native WordPress core blocks.
+
+= How does Markdown media upload work? =
+
+When active, the plugin permits `.md` and `.markdown` (`text/markdown`) uploads for users with the `upload_files` capability after verifying plain-text UTF-8 content without binary NUL bytes.
+
 == Changelog ==
 
 = 1.0.0 =
 * Initial release extracted from FoA Cleaner.
-* Added native `.md` / `.markdown` (`text/markdown`) Media Library upload support.
-* Converted CV Page Builder to emit pure WordPress core blocks with zero Jetpack Markdown dependency.
+* Added native `.md` / `.markdown` (`text/markdown`) Media Library upload support with UTF-8 plain-text verification.
+* Converted CV Page Builder to emit pure WordPress core blocks (headings, paragraphs, unordered & ordered lists, separators) with zero Jetpack Markdown dependency and sanitized source storage.
+* Registered `page-cv` block template via WordPress 6.7+ `register_block_template()` with full WordPress 6.6 lookup fallback.
 * Integrated cleanly as the **Extended** tab inside **Appearance → FoA Cleaner** (renaming the menu to **FoA Cleaner Extended** while active).
