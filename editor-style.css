@@ -277,3 +277,18 @@
 	font-size: var(--wp--preset--font-size--lg);
 	color: var(--foa-text);
 }
+
+/* Editor preview placeholder for dynamic chronological yearly archive slot */
+.editor-styles-wrapper .foa-yearly-archive-slot:empty {
+	padding: var(--wp--preset--spacing--lg);
+	border: 1px dashed var(--foa-border-strong);
+	border-radius: var(--foa-radius-card);
+	background-color: var(--foa-surface);
+	color: var(--foa-text-secondary);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--xs);
+}
+
+.editor-styles-wrapper .foa-yearly-archive-slot:empty::before {
+	content: "Chronological Yearly Archive — renders published posts grouped by year on the frontend.";
+}

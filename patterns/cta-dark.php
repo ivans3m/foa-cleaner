@@ -27,17 +27,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"align":"center","className":"foa-cta-sub","fontSize":"lg"} -->
-		<p class="has-text-align-center foa-cta-sub has-lg-font-size"><?php esc_html_e( 'Install FoA Cleaner in under a minute. Free, open-source GPLv2+, and built for WordPress Site Editor.', 'foa-cleaner' ); ?></p>
+		<p class="has-text-align-center foa-cta-sub has-lg-font-size"><?php esc_html_e( 'Start your next project with calm structure, crisp typography, and generous breathing room.', 'foa-cleaner' ); ?></p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}},"layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->
 		<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--lg)">
 			<!-- wp:button {"className":"is-style-light"} -->
-			<div class="wp-block-button is-style-light"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Download FoA Cleaner', 'foa-cleaner' ); ?></a></div>
+			<div class="wp-block-button is-style-light"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Get Started', 'foa-cleaner' ); ?></a></div>
 			<!-- /wp:button -->
 
 			<!-- wp:button {"className":"is-style-ghost"} -->
-			<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'View on GitHub', 'foa-cleaner' ); ?></a></div>
+			<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'Learn More', 'foa-cleaner' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

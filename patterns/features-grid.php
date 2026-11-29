@@ -48,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<!-- wp:group {"className":"foa-feature-cell","layout":{"type":"default"}} -->
 				<div class="wp-block-group foa-feature-cell">
 					<!-- wp:html -->
-					<div class="foa-feature-icon-wrap"><span data-foa-icon="layers"></span></div>
+					<div class="foa-feature-icon-wrap"><?php echo foa_cleaner_icon( 'layers' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?></div>
 					<!-- /wp:html -->
 					<!-- wp:group {"className":"foa-feature-cell-body","layout":{"type":"default"}} -->
 					<div class="wp-block-group foa-feature-cell-body">
@@ -70,7 +70,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<!-- wp:group {"className":"foa-feature-cell","layout":{"type":"default"}} -->
 				<div class="wp-block-group foa-feature-cell">
 					<!-- wp:html -->
-					<div class="foa-feature-icon-wrap"><span data-foa-icon="sun-moon"></span></div>
+					<div class="foa-feature-icon-wrap"><?php echo foa_cleaner_icon( 'sun-moon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?></div>
 					<!-- /wp:html -->
 					<!-- wp:group {"className":"foa-feature-cell-body","layout":{"type":"default"}} -->
 					<div class="wp-block-group foa-feature-cell-body">
@@ -92,7 +92,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<!-- wp:group {"className":"foa-feature-cell","layout":{"type":"default"}} -->
 				<div class="wp-block-group foa-feature-cell">
 					<!-- wp:html -->
-					<div class="foa-feature-icon-wrap"><span data-foa-icon="zap"></span></div>
+					<div class="foa-feature-icon-wrap"><?php echo foa_cleaner_icon( 'zap' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?></div>
 					<!-- /wp:html -->
 					<!-- wp:group {"className":"foa-feature-cell-body","layout":{"type":"default"}} -->
 					<div class="wp-block-group foa-feature-cell-body">
@@ -118,7 +118,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<!-- wp:group {"className":"foa-feature-cell","layout":{"type":"default"}} -->
 				<div class="wp-block-group foa-feature-cell">
 					<!-- wp:html -->
-					<div class="foa-feature-icon-wrap"><span data-foa-icon="book-open"></span></div>
+					<div class="foa-feature-icon-wrap"><?php echo foa_cleaner_icon( 'book-open' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?></div>
 					<!-- /wp:html -->
 					<!-- wp:group {"className":"foa-feature-cell-body","layout":{"type":"default"}} -->
 					<div class="wp-block-group foa-feature-cell-body">
@@ -140,7 +140,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<!-- wp:group {"className":"foa-feature-cell","layout":{"type":"default"}} -->
 				<div class="wp-block-group foa-feature-cell">
 					<!-- wp:html -->
-					<div class="foa-feature-icon-wrap"><span data-foa-icon="sliders-horizontal"></span></div>
+					<div class="foa-feature-icon-wrap"><?php echo foa_cleaner_icon( 'sliders-horizontal' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?></div>
 					<!-- /wp:html -->
 					<!-- wp:group {"className":"foa-feature-cell-body","layout":{"type":"default"}} -->
 					<div class="wp-block-group foa-feature-cell-body">
@@ -162,7 +162,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<!-- wp:group {"className":"foa-feature-cell","layout":{"type":"default"}} -->
 				<div class="wp-block-group foa-feature-cell">
 					<!-- wp:html -->
-					<div class="foa-feature-icon-wrap"><span data-foa-icon="shield-check"></span></div>
+					<div class="foa-feature-icon-wrap"><?php echo foa_cleaner_icon( 'shield-check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?></div>
 					<!-- /wp:html -->
 					<!-- wp:group {"className":"foa-feature-cell-body","layout":{"type":"default"}} -->
 					<div class="wp-block-group foa-feature-cell-body">

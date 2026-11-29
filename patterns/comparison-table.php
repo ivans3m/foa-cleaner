@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p class="is-style-overline"><?php esc_html_e( 'Comparison', 'foa-cleaner' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- wp:heading {"level":2,"className":"foa-display-heading"} -->
-		<h2 class="wp-block-heading foa-display-heading"><?php esc_html_e( 'How FoA Cleaner compares.', 'foa-cleaner' ); ?></h2>
+		<h2 class="wp-block-heading foa-display-heading"><?php esc_html_e( 'A clearer way to build.', 'foa-cleaner' ); ?></h2>
 		<!-- /wp:heading -->
 	</div>
 	<!-- /wp:group -->
@@ -33,30 +33,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<thead>
 				<tr>
 					<th><?php esc_html_e( 'Dimension', 'foa-cleaner' ); ?></th>
-					<th><?php esc_html_e( 'Heavy Multipurpose Themes', 'foa-cleaner' ); ?></th>
-					<th><?php esc_html_e( 'FoA Cleaner', 'foa-cleaner' ); ?></th>
+					<th><?php esc_html_e( 'Legacy Stack', 'foa-cleaner' ); ?></th>
+					<th><?php esc_html_e( 'Modern Workflow', 'foa-cleaner' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td><strong><?php esc_html_e( 'Block Portability', 'foa-cleaner' ); ?></strong></td>
-					<td><?php esc_html_e( 'Proprietary widgets & shortcodes', 'foa-cleaner' ); ?></td>
-					<td><?php esc_html_e( '100% native WordPress core blocks', 'foa-cleaner' ); ?></td>
+					<td><strong><?php esc_html_e( 'Content Portability', 'foa-cleaner' ); ?></strong></td>
+					<td><?php esc_html_e( 'Proprietary widgets & lock-in', 'foa-cleaner' ); ?></td>
+					<td><?php esc_html_e( 'Open standards & native blocks', 'foa-cleaner' ); ?></td>
 				</tr>
 				<tr>
 					<td><strong><?php esc_html_e( 'Typography & Privacy', 'foa-cleaner' ); ?></strong></td>
-					<td><?php esc_html_e( 'External CDN font requests', 'foa-cleaner' ); ?></td>
-					<td><?php esc_html_e( 'Self-hosted SIL OFL variable .woff2 trio', 'foa-cleaner' ); ?></td>
+					<td><?php esc_html_e( 'External third-party font CDNs', 'foa-cleaner' ); ?></td>
+					<td><?php esc_html_e( 'Self-hosted variable web fonts', 'foa-cleaner' ); ?></td>
 				</tr>
 				<tr>
-					<td><strong><?php esc_html_e( 'Light & Dark Modes', 'foa-cleaner' ); ?></strong></td>
-					<td><?php esc_html_e( 'Extra plugin or flash on load', 'foa-cleaner' ); ?></td>
-					<td><?php esc_html_e( 'Built-in FOUC-free switcher + Vibetiles ready', 'foa-cleaner' ); ?></td>
+					<td><strong><?php esc_html_e( 'Appearance & Modes', 'foa-cleaner' ); ?></strong></td>
+					<td><?php esc_html_e( 'Manual overrides or flash on load', 'foa-cleaner' ); ?></td>
+					<td><?php esc_html_e( 'Instant light & dark token system', 'foa-cleaner' ); ?></td>
 				</tr>
 				<tr>
-					<td><strong><?php esc_html_e( 'Frontend Footprint', 'foa-cleaner' ); ?></strong></td>
-					<td><?php esc_html_e( 'Bundled CSS/JS loaded globally', 'foa-cleaner' ); ?></td>
-					<td><?php esc_html_e( 'Zero jQuery; scripts load conditionally only when needed', 'foa-cleaner' ); ?></td>
+					<td><strong><?php esc_html_e( 'Performance Budget', 'foa-cleaner' ); ?></strong></td>
+					<td><?php esc_html_e( 'Monolithic scripts loaded everywhere', 'foa-cleaner' ); ?></td>
+					<td><?php esc_html_e( 'Conditional assets loaded only when needed', 'foa-cleaner' ); ?></td>
 				</tr>
 			</tbody>
 		</table>

@@ -168,12 +168,12 @@ function foa_cleaner_get_vibetiles_site_default(): array {
 }
 
 /**
- * Render the Vibetiles Live Design & Rollback panel on Appearance → FoA Cleaner
+ * Render a read-only Vibetiles status panel on Appearance → FoA Cleaner
  * whenever Vibetiles is active.
  *
- * Lets administrators see whether a Vibetiles style is currently published as
- * the site-wide default and perform a 1-click soft rollback back to FoA Cleaner's
- * original Clean Design Light default while keeping all saved Vibetiles styles.
+ * Shows whether a Vibetiles style is currently active as the site-wide default
+ * and links directly to the live site where Vibetiles manages styles itself
+ * (FoA Cleaner never mutates third-party plugin options).
  *
  * @since 1.1.0
  */
@@ -186,12 +186,12 @@ function foa_cleaner_render_vibetiles_panel(): void {
 	$has_custom = $info['has_default'];
 	$home_url   = home_url( '/' );
 	?>
-	<section class="foa-admin-panel" aria-labelledby="foa-vibetiles-panel-heading" data-foa-vibetiles-panel>
+	<section class="foa-admin-panel" aria-labelledby="foa-vibetiles-panel-heading">
 		<div class="foa-admin-panel__header">
 			<div class="foa-vibetiles-status-row">
-				<h2 id="foa-vibetiles-panel-heading" class="foa-admin-panel__title"><?php esc_html_e( 'Vibetiles Site Default & Rollback', 'foa-cleaner' ); ?></h2>
+				<h2 id="foa-vibetiles-panel-heading" class="foa-admin-panel__title"><?php esc_html_e( 'Vibetiles Live Design', 'foa-cleaner' ); ?></h2>
 				<?php if ( $has_custom ) : ?>
-					<span class="foa-plugin-badge is-installed" data-foa-vibetiles-badge>
+					<span class="foa-plugin-badge is-installed">
 						<?php
 						printf(
 							/* translators: %s: active Vibetiles site default style label */
@@ -201,33 +201,25 @@ function foa_cleaner_render_vibetiles_panel(): void {
 						?>
 					</span>
 				<?php else : ?>
-					<span class="foa-plugin-badge is-active" data-foa-vibetiles-badge><?php esc_html_e( 'FoA Cleaner Default', 'foa-cleaner' ); ?></span>
+					<span class="foa-plugin-badge is-active"><?php esc_html_e( 'FoA Cleaner Default', 'foa-cleaner' ); ?></span>
 				<?php endif; ?>
 			</div>
 			<p class="foa-admin-panel__subtitle">
-				<?php esc_html_e( 'Open the Vibetiles panel on your live site as an administrator to design and publish a look as the site default for all visitors. Your theme files are never modified, and you can roll back to FoA Cleaner’s original Clean Design Light default here at any time while keeping your saved Vibetiles styles.', 'foa-cleaner' ); ?>
+				<?php esc_html_e( 'Vibetiles is active and manages live color palettes, typography, and light/dark switching on your frontend. Open the Vibetiles panel on your live site as an administrator to publish, edit, or reset styles.', 'foa-cleaner' ); ?>
 			</p>
 		</div>
 
 		<div class="foa-vibetiles-actions">
-			<a href="<?php echo esc_url( $home_url ); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
+			<a href="<?php echo esc_url( $home_url ); ?>" class="button button-secondary" target="_blank" rel="noopener noreferrer">
 				<?php esc_html_e( 'Open Live Customizer', 'foa-cleaner' ); ?>
 			</a>
-			<button
-				type="button"
-				class="button button-secondary"
-				data-foa-vibetiles-restore
-				<?php disabled( ! $has_custom ); ?>
-			>
-				<?php esc_html_e( 'Restore FoA Cleaner Default', 'foa-cleaner' ); ?>
-			</button>
-			<span class="foa-plugin-active-note" data-foa-vibetiles-note>
+			<span class="foa-plugin-active-note">
 				<?php
 				if ( $has_custom ) {
 					$saved_count = (int) $info['saved_count'];
 					printf(
-						/* translators: %d: number of saved Vibetiles styles kept on soft rollback */
-						esc_html( _n( 'Keeps your %d saved Vibetiles style intact.', 'Keeps your %d saved Vibetiles styles intact.', $saved_count, 'foa-cleaner' ) ),
+						/* translators: %d: number of saved Vibetiles styles */
+						esc_html( _n( '%d saved Vibetiles style configured.', '%d saved Vibetiles styles configured.', $saved_count, 'foa-cleaner' ) ),
 						$saved_count
 					);
 				} else {
@@ -236,56 +228,6 @@ function foa_cleaner_render_vibetiles_panel(): void {
 				?>
 			</span>
 		</div>
-		<p class="foa-plugin-card__message" role="status" aria-live="polite" data-foa-vibetiles-message></p>
 	</section>
 	<?php
 }
-
-/**
- * AJAX handler: soft-rollback Vibetiles site default back to FoA Cleaner Default
- * while keeping all saved Vibetiles styles intact.
- *
- * @since 1.1.0
- */
-function foa_cleaner_ajax_restore_vibetiles_default(): void {
-	check_ajax_referer( 'foa_cleaner_vibetiles_action', 'nonce' );
-
-	if ( ! current_user_can( 'edit_theme_options' ) ) {
-		wp_send_json_error(
-			array( 'message' => __( 'You do not have permission to change theme appearance settings.', 'foa-cleaner' ) ),
-			403
-		);
-	}
-
-	if ( ! foa_cleaner_vibetiles_active() ) {
-		wp_send_json_error(
-			array( 'message' => __( 'Vibetiles is not currently active.', 'foa-cleaner' ) ),
-			400
-		);
-	}
-
-	if ( function_exists( 'architrave_site_styles' ) && function_exists( 'architrave_site_styles_write' ) ) {
-		$state            = architrave_site_styles();
-		$state['default'] = '';
-		architrave_site_styles_write( $state );
-
-		if ( function_exists( 'architrave_site_styles_purge' ) ) {
-			architrave_site_styles_purge();
-		}
-	} else {
-		wp_send_json_error(
-			array( 'message' => __( 'Please open the Vibetiles Live Customizer on your site to reset the active style.', 'foa-cleaner' ) ),
-			400
-		);
-	}
-
-	$info = foa_cleaner_get_vibetiles_site_default();
-
-	wp_send_json_success(
-		array(
-			'savedCount' => $info['saved_count'],
-			'message'    => __( 'Restored FoA Cleaner Default for all visitors. Your saved Vibetiles styles remain intact.', 'foa-cleaner' ),
-		)
-	);
-}
-add_action( 'wp_ajax_foa_cleaner_restore_vibetiles_default', 'foa_cleaner_ajax_restore_vibetiles_default' );
