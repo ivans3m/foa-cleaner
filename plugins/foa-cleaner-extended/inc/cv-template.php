@@ -146,12 +146,42 @@ function foa_cleaner_ext_wp66_page_templates( array $templates ): array {
 add_filter( 'theme_page_templates', 'foa_cleaner_ext_wp66_page_templates' );
 
 /**
+ * Build a virtual `WP_Block_Template` object for `page-cv` (WP 6.6 fallback).
+ *
+ * @since 1.0.0
+ *
+ * @return WP_Block_Template|null Template object, or null if template file is unreadable.
+ */
+function foa_cleaner_ext_build_wp66_cv_template(): ?WP_Block_Template {
+	$content = foa_cleaner_ext_get_cv_template_content();
+	if ( '' === $content ) {
+		return null;
+	}
+
+	$template                 = new WP_Block_Template();
+	$template->id             = get_stylesheet() . '//page-cv';
+	$template->theme          = get_stylesheet();
+	$template->content        = $content;
+	$template->slug           = 'page-cv';
+	$template->source         = 'plugin';
+	$template->type           = 'wp_template';
+	$template->title          = __( 'CV / Resume', 'foa-cleaner-extended' );
+	$template->description    = __( 'Print-ready resume and CV layout styled for structured cv-md/1.1 documents and native core blocks.', 'foa-cleaner-extended' );
+	$template->status         = 'publish';
+	$template->has_theme_file = false;
+	$template->is_custom      = true;
+	$template->post_types     = array( 'page' );
+
+	return $template;
+}
+
+/**
  * WordPress 6.6 fallback: inject the virtual `page-cv` WP_Block_Template into block template queries.
  *
  * @since 1.0.0
  *
- * @param WP_Block_Template[]  $query_result Existing templates.
- * @param array<string, mixed> $query        Query arguments.
+ * @param WP_Block_Template[]  $query_result  Existing templates.
+ * @param array<string, mixed> $query         Query arguments.
  * @param string               $template_type Template type (`wp_template` or `wp_template_part`).
  * @return WP_Block_Template[] Updated template list.
  */
@@ -170,30 +200,38 @@ function foa_cleaner_ext_wp66_block_templates( array $query_result, array $query
 		}
 	}
 
-	$content = foa_cleaner_ext_get_cv_template_content();
-	if ( '' === $content ) {
-		return $query_result;
+	$template = foa_cleaner_ext_build_wp66_cv_template();
+	if ( $template instanceof WP_Block_Template ) {
+		$query_result[] = $template;
 	}
-
-	$template                 = new WP_Block_Template();
-	$template->id             = get_stylesheet() . '//page-cv';
-	$template->theme          = get_stylesheet();
-	$template->content        = $content;
-	$template->slug           = 'page-cv';
-	$template->source         = 'plugin';
-	$template->type           = 'wp_template';
-	$template->title          = __( 'CV / Resume', 'foa-cleaner-extended' );
-	$template->description    = __( 'Print-ready resume and CV layout styled for structured cv-md/1.1 documents and native core blocks.', 'foa-cleaner-extended' );
-	$template->status         = 'publish';
-	$template->has_theme_file = false;
-	$template->is_custom      = true;
-	$template->post_types     = array( 'page' );
-
-	$query_result[] = $template;
 
 	return $query_result;
 }
 add_filter( 'get_block_templates', 'foa_cleaner_ext_wp66_block_templates', 10, 3 );
+
+/**
+ * WordPress 6.6 fallback: resolve direct single-template lookups for `page-cv` by ID.
+ *
+ * @since 1.0.0
+ *
+ * @param WP_Block_Template|null $block_template Existing resolved template or null.
+ * @param string                 $id             Template ID (`theme//slug`).
+ * @param string                 $template_type  Template type.
+ * @return WP_Block_Template|null Resolved template.
+ */
+function foa_cleaner_ext_wp66_block_file_template( $block_template, string $id, string $template_type ) {
+	if ( function_exists( 'register_block_template' ) || null !== $block_template || 'wp_template' !== $template_type ) {
+		return $block_template;
+	}
+
+	$parts = explode( '//', $id, 2 );
+	if ( 2 === count( $parts ) && 'page-cv' === $parts[1] ) {
+		return foa_cleaner_ext_build_wp66_cv_template();
+	}
+
+	return $block_template;
+}
+add_filter( 'pre_get_block_file_template', 'foa_cleaner_ext_wp66_block_file_template', 10, 3 );
 
 /**
  * Determine whether the current frontend request should load CV styles/tagging.
@@ -301,6 +339,10 @@ function foa_cleaner_ext_tag_cv_facts_heading( string $block_content, array $blo
 			$label = strtolower( trim( wp_strip_all_tags( $inner ) ) );
 
 			if ( ! in_array( $label, $facts_labels, true ) ) {
+				return $matches[0];
+			}
+
+			if ( false !== strpos( $attrs, 'foa-cv-facts-heading' ) ) {
 				return $matches[0];
 			}
 

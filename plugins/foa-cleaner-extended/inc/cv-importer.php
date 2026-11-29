@@ -380,6 +380,7 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 	$lines      = explode( "\n", str_replace( array( "\r\n", "\r" ), "\n", $markdown ) );
 	$blocks     = array();
 	$list_items = array();
+	$list_type  = '';
 	$para_lines = array();
 
 	$flush_para = static function () use ( &$para_lines, &$blocks ): void {
@@ -391,7 +392,7 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 		$para_lines = array();
 	};
 
-	$flush_list = static function () use ( &$list_items, &$blocks ): void {
+	$flush_list = static function () use ( &$list_items, &$list_type, &$blocks ): void {
 		if ( empty( $list_items ) ) {
 			return;
 		}
@@ -399,8 +400,13 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 		foreach ( $list_items as $item_html ) {
 			$serialized[] = "<!-- wp:list-item -->\n<li>" . $item_html . "</li>\n<!-- /wp:list-item -->";
 		}
-		$blocks[]   = "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . implode( '', $serialized ) . "</ul>\n<!-- /wp:list -->";
+		if ( 'ol' === $list_type ) {
+			$blocks[] = "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\">" . implode( '', $serialized ) . "</ol>\n<!-- /wp:list -->";
+		} else {
+			$blocks[] = "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . implode( '', $serialized ) . "</ul>\n<!-- /wp:list -->";
+		}
 		$list_items = array();
+		$list_type  = '';
 	};
 
 	foreach ( $lines as $line ) {
@@ -436,6 +442,20 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 
 		if ( preg_match( '/^[-*]\s+(.+)$/', $trimmed, $m ) ) {
 			$flush_para();
+			if ( 'ol' === $list_type ) {
+				$flush_list();
+			}
+			$list_type    = 'ul';
+			$list_items[] = foa_cleaner_ext_cv_format_inline_md( $m[1] );
+			continue;
+		}
+
+		if ( preg_match( '/^\d+\.\s+(.+)$/', $trimmed, $m ) ) {
+			$flush_para();
+			if ( 'ul' === $list_type ) {
+				$flush_list();
+			}
+			$list_type    = 'ol';
 			$list_items[] = foa_cleaner_ext_cv_format_inline_md( $m[1] );
 			continue;
 		}
@@ -1057,7 +1077,7 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 	}
 
 	update_post_meta( $page_id, '_wp_page_template', 'page-cv' );
-	update_post_meta( $page_id, '_foa_cleaner_cv_source_markdown', wp_slash( $raw_md ) );
+	update_post_meta( $page_id, '_foa_cleaner_cv_source_markdown', wp_slash( foa_cleaner_ext_build_public_cv_markdown( $parsed ) ) );
 	update_option( FOA_CLEANER_EXT_CV_PAGE_ID_OPTION, $page_id );
 
 	$post = get_post( $page_id );
