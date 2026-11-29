@@ -58,13 +58,6 @@
 				"page",
 				"jetpack-portfolio"
 			]
-		},
-		{
-			"name": "page-cv",
-			"title": "CV / Resume",
-			"postTypes": [
-				"page"
-			]
 		}
 	],
 	"settings": {

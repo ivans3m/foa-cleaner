@@ -36,7 +36,7 @@ function foa_cleaner_get_recommended_plugins(): array {
 			'slug'       => 'jetpack',
 			'file'       => 'jetpack/jetpack.php',
 			'name'       => __( 'Jetpack', 'foa-cleaner' ),
-			'summary'    => __( 'Optional companion for Portfolio Projects (jetpack-portfolio) and the Markdown block for structured CV and documentation pages.', 'foa-cleaner' ),
+			'summary'    => __( 'Optional companion for Portfolio Projects (jetpack-portfolio). FoA Cleaner automatically activates dedicated portfolio archive and single project templates when enabled.', 'foa-cleaner' ),
 			'wp_org_url' => 'https://wordpress.org/plugins/jetpack/',
 		),
 		'woocommerce' => array(
@@ -248,7 +248,7 @@ function foa_cleaner_render_recommended_plugins_panel(): void {
 }
 
 /**
- * Enqueue lightweight admin CSS/JS only on the Appearance → FoA Cleaner page.
+ * Enqueue lightweight admin CSS only on the Appearance → FoA Cleaner page.
  *
  * @since 1.1.0
  *
@@ -264,39 +264,6 @@ function foa_cleaner_enqueue_admin_options_assets( string $hook_suffix ): void {
 		get_theme_file_uri( 'assets/css/admin-options.css' ),
 		array(),
 		foa_cleaner_asset_version( 'assets/css/admin-options.css' )
-	);
-
-	wp_enqueue_script(
-		'foa-cleaner-admin-options',
-		get_theme_file_uri( 'assets/js/admin-options.js' ),
-		array(),
-		foa_cleaner_asset_version( 'assets/js/admin-options.js' ),
-		true
-	);
-
-	wp_add_inline_script(
-		'foa-cleaner-admin-options',
-		'window.foaCleanerAdmin = ' . wp_json_encode(
-			array(
-				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'cvNonce' => wp_create_nonce( 'foa_cleaner_cv_action' ),
-				'labels'  => array(
-					'cvCreating'      => __( 'Creating Draft…', 'foa-cleaner' ),
-					'cvCreateSubmit'  => __( 'Create Draft CV Page', 'foa-cleaner' ),
-					'cvCreateError'   => __( 'Could not create CV page. Check that your Markdown file is valid UTF-8.', 'foa-cleaner' ),
-					'cvPublishing'    => __( 'Publishing…', 'foa-cleaner' ),
-					'cvPublish'       => __( 'Publish', 'foa-cleaner' ),
-					'cvPublished'     => __( 'Published', 'foa-cleaner' ),
-					'cvView'          => __( 'View', 'foa-cleaner' ),
-					'cvPublishError'  => __( 'Could not publish the CV page.', 'foa-cleaner' ),
-					'cvDeleteConfirm' => __( 'Move this CV page to Trash? You can restore it from Pages → Trash or upload a new CV immediately.', 'foa-cleaner' ),
-					'cvDeleting'      => __( 'Moving to Trash…', 'foa-cleaner' ),
-					'cvDelete'        => __( 'Delete', 'foa-cleaner' ),
-					'cvDeleteError'   => __( 'Could not move the CV page to Trash.', 'foa-cleaner' ),
-				),
-			)
-		) . ';',
-		'before'
 	);
 }
 add_action( 'admin_enqueue_scripts', 'foa_cleaner_enqueue_admin_options_assets' );

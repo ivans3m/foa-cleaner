@@ -1,5 +1,6 @@
 # Local development & documentation (never pushed to GitHub — only theme files are public)
 /docs/
+/dist/
 /references/
 /scripts/
 /TODO.md

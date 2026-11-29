@@ -1,15 +1,12 @@
 /**
- * FoA Cleaner — Appearance → FoA Cleaner admin UI interactions.
+ * FoA Cleaner Extended — CV Page Builder modal, upload, publish & delete actions.
  */
 (function () {
 	'use strict';
 
-	var config = window.foaCleanerAdmin || {};
+	var config = window.foaCleanerExtAdmin || {};
 	var labels = config.labels || {};
 
-	/* ----------------------------------------------------------------------
-	 * Create CV Page Modal, Upload, Publish & Delete Actions
-	 * ---------------------------------------------------------------------- */
 	var cvModal = document.getElementById('foa-cv-upload-modal');
 	var cvForm = document.querySelector('[data-foa-cv-upload-form]');
 	var cvModalMsg = document.querySelector('[data-foa-cv-modal-message]');
@@ -24,7 +21,6 @@
 	}
 
 	if (cvModal) {
-		// Close when clicking the native <dialog> backdrop.
 		cvModal.addEventListener('click', function (event) {
 			if (event.target === cvModal) {
 				cvModal.close();
@@ -33,6 +29,10 @@
 	}
 
 	document.addEventListener('click', function (event) {
+		if (!(event.target instanceof Element)) {
+			return;
+		}
+
 		if (event.target.closest('[data-foa-cv-open-modal]') && cvModal) {
 			setCvMsg(cvModalMsg, '', false);
 			if (cvForm) {
@@ -58,7 +58,7 @@
 			setCvMsg(cvPanelMsg, '', false);
 
 			var pubBody = new URLSearchParams();
-			pubBody.set('action', 'foa_cleaner_publish_cv_page');
+			pubBody.set('action', 'foa_cleaner_ext_publish_cv_page');
 			pubBody.set('nonce', config.cvNonce);
 			pubBody.set('page_id', pubId);
 
@@ -112,7 +112,7 @@
 			setCvMsg(cvPanelMsg, '', false);
 
 			var delBody = new URLSearchParams();
-			delBody.set('action', 'foa_cleaner_delete_cv_page');
+			delBody.set('action', 'foa_cleaner_ext_delete_cv_page');
 			delBody.set('nonce', config.cvNonce);
 			delBody.set('page_id', delId);
 
@@ -149,7 +149,7 @@
 
 			var submitBtn = cvForm.querySelector('[data-foa-cv-submit]');
 			var formData = new FormData(cvForm);
-			formData.append('action', 'foa_cleaner_create_cv_page');
+			formData.append('action', 'foa_cleaner_ext_create_cv_page');
 			formData.append('nonce', config.cvNonce);
 
 			if (submitBtn) {

@@ -40,8 +40,6 @@ $foa_cleaner_includes = array(
 	'inc/pattern-categories.php',
 	'inc/reading-features.php',
 	'inc/toc.php',
-	'inc/cv.php',
-	'inc/cv-importer.php',
 	'inc/woocommerce.php',
 );
 
@@ -83,7 +81,6 @@ function foa_cleaner_setup(): void {
 		'editor-style.css',
 		'assets/css/blocks.css',
 		'assets/css/patterns.css',
-		'assets/css/cv.css',
 	);
 
 	if ( is_rtl() ) {

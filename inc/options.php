@@ -204,34 +204,6 @@ function foa_cleaner_is_jetpack_portfolio_enabled(): bool {
 }
 
 /**
- * Check whether Jetpack Markdown is currently enabled (read-only).
- *
- * @since 1.1.0
- *
- * @return bool True when Jetpack Markdown is active.
- */
-function foa_cleaner_is_jetpack_markdown_enabled(): bool {
-	$enabled = false;
-
-	if ( foa_cleaner_is_jetpack_active() ) {
-		if ( class_exists( 'Jetpack' ) && method_exists( 'Jetpack', 'is_module_active' ) ) {
-			$enabled = (bool) Jetpack::is_module_active( 'markdown' );
-		} else {
-			$enabled = '1' === (string) get_option( 'wpcom_publish_posts_with_markdown', '' );
-		}
-	}
-
-	/**
-	 * Filter whether Jetpack Markdown is treated as enabled.
-	 *
-	 * @since 1.1.0
-	 *
-	 * @param bool $enabled True when Jetpack Markdown is active.
-	 */
-	return (bool) apply_filters( 'foa_cleaner_enable_jetpack_markdown', $enabled );
-}
-
-/**
  * Sanitize theme options before saving to the database.
  *
  * @since 0.1.0
@@ -323,14 +295,6 @@ function foa_cleaner_register_settings(): void {
 		'foa-cleaner-options',
 		'foa_cleaner_integrations_section'
 	);
-
-	add_settings_field(
-		'foa_cleaner_enable_jetpack_markdown',
-		__( 'Jetpack Markdown (for CV)', 'foa-cleaner' ),
-		'foa_cleaner_render_jetpack_markdown_field',
-		'foa-cleaner-options',
-		'foa_cleaner_integrations_section'
-	);
 }
 add_action( 'admin_init', 'foa_cleaner_register_settings' );
 
@@ -340,9 +304,27 @@ add_action( 'admin_init', 'foa_cleaner_register_settings' );
  * @since 0.1.0
  */
 function foa_cleaner_add_options_page(): void {
+	/**
+	 * Filter the Appearance submenu title for the theme settings screen.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $menu_title Default menu title.
+	 */
+	$menu_title = (string) apply_filters( 'foa_cleaner_admin_menu_title', __( 'FoA Cleaner', 'foa-cleaner' ) );
+
+	/**
+	 * Filter the page title for the theme settings screen.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $page_title Default page title.
+	 */
+	$page_title = (string) apply_filters( 'foa_cleaner_admin_page_title', __( 'FoA Cleaner Settings', 'foa-cleaner' ) );
+
 	add_theme_page(
-		__( 'FoA Cleaner Settings', 'foa-cleaner' ),
-		__( 'FoA Cleaner', 'foa-cleaner' ),
+		$page_title,
+		$menu_title,
 		'edit_theme_options',
 		'foa-cleaner-options',
 		'foa_cleaner_render_options_page'
@@ -473,42 +455,11 @@ function foa_cleaner_render_jetpack_portfolio_field(): void {
 }
 
 /**
- * Render the Jetpack Markdown (for CV) read-only status & Jetpack settings link.
- *
- * @since 1.1.0
- */
-function foa_cleaner_render_jetpack_markdown_field(): void {
-	$jetpack_active = foa_cleaner_is_jetpack_active();
-	$enabled        = $jetpack_active && foa_cleaner_is_jetpack_markdown_enabled();
-	$settings_url   = admin_url( 'admin.php?page=jetpack#/writing' );
-
-	$ref_url  = function_exists( 'foa_cleaner_get_cv_format_reference_url' ) ? foa_cleaner_get_cv_format_reference_url() : 'https://github.com/ivans3m/cv-formatter';
-	$ref_link = sprintf(
-		' <a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
-		esc_url( $ref_url ),
-		esc_html__( 'Canonical cv-md/1.1 format on GitHub →', 'foa-cleaner' )
-	);
-
-	if ( ! $jetpack_active ) {
-		echo '<span class="foa-plugin-badge is-optional">' . esc_html__( 'Jetpack Inactive', 'foa-cleaner' ) . '</span>';
-		foa_cleaner_render_jetpack_inline_action();
-		echo '<p class="description">' . esc_html__( 'Install and activate Jetpack and enable its Markdown module for CV and documentation pages.', 'foa-cleaner' ) . $ref_link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-	} else {
-		printf(
-			'<span class="foa-plugin-badge %1$s">%2$s</span> <a href="%3$s" class="foa-inline-plugin-action">%4$s</a>',
-			$enabled ? 'is-active' : 'is-optional',
-			$enabled ? esc_html__( 'Enabled in Jetpack', 'foa-cleaner' ) : esc_html__( 'Disabled in Jetpack', 'foa-cleaner' ),
-			esc_url( $settings_url ),
-			esc_html__( 'Configure in Jetpack Settings → Writing →', 'foa-cleaner' )
-		);
-		echo '<p class="description">' . esc_html__( 'Managed in Jetpack Settings → Writing (Composing → Markdown). Enables the Jetpack Markdown block for pasting structured CV Markdown directly in the Block Editor.', 'foa-cleaner' ) . $ref_link . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
-	}
-
-	foa_cleaner_render_cv_builder_panel();
-}
-
-/**
  * Render the Appearance → FoA Cleaner settings page.
+ *
+ * Supports optional extension tabs via `foa_cleaner_admin_tabs` and
+ * `foa_cleaner_admin_tab_{$slug}` while rendering a clean single-screen UI
+ * when no extra tabs are registered.
  *
  * @since 0.1.0
  */
@@ -516,20 +467,78 @@ function foa_cleaner_render_options_page(): void {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
+
+	/**
+	 * Filter the page heading displayed on the theme settings screen.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param string $page_title Default heading text.
+	 */
+	$page_title = (string) apply_filters( 'foa_cleaner_admin_page_title', __( 'FoA Cleaner Settings', 'foa-cleaner' ) );
+
+	/**
+	 * Filter the tabs registered on the theme settings screen.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param array<string, string> $tabs Tab slug => translated label.
+	 */
+	$tabs = (array) apply_filters(
+		'foa_cleaner_admin_tabs',
+		array(
+			'general' => __( 'General', 'foa-cleaner' ),
+		)
+	);
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only navigation tab selection.
+	$requested_tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( (string) $_GET['tab'] ) ) : 'general';
+	$active_tab    = isset( $tabs[ $requested_tab ] ) ? $requested_tab : 'general';
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'FoA Cleaner Settings', 'foa-cleaner' ); ?></h1>
+		<h1><?php echo esc_html( $page_title ); ?></h1>
+		<?php if ( count( $tabs ) > 1 ) : ?>
+			<nav class="nav-tab-wrapper" aria-label="<?php esc_attr_e( 'Settings sections', 'foa-cleaner' ); ?>">
+				<?php foreach ( $tabs as $tab_slug => $tab_label ) : ?>
+					<?php
+					$tab_url   = add_query_arg(
+						array(
+							'page' => 'foa-cleaner-options',
+							'tab'  => $tab_slug,
+						),
+						admin_url( 'themes.php' )
+					);
+					$tab_class = $active_tab === $tab_slug ? 'nav-tab nav-tab-active' : 'nav-tab';
+					?>
+					<a href="<?php echo esc_url( $tab_url ); ?>" class="<?php echo esc_attr( $tab_class ); ?>">
+						<?php echo esc_html( (string) $tab_label ); ?>
+					</a>
+				<?php endforeach; ?>
+			</nav>
+		<?php endif; ?>
+
 		<?php settings_errors(); ?>
-		<?php foa_cleaner_render_recommended_plugins_panel(); ?>
-		<?php foa_cleaner_render_vibetiles_panel(); ?>
-		<form action="options.php" method="post">
+
+		<?php if ( 'general' === $active_tab ) : ?>
+			<?php foa_cleaner_render_recommended_plugins_panel(); ?>
+			<?php foa_cleaner_render_vibetiles_panel(); ?>
+			<form action="options.php" method="post">
+				<?php
+				settings_fields( 'foa_cleaner_settings_group' );
+				do_settings_sections( 'foa-cleaner-options' );
+				submit_button();
+				?>
+			</form>
+		<?php else : ?>
 			<?php
-			settings_fields( 'foa_cleaner_settings_group' );
-			do_settings_sections( 'foa-cleaner-options' );
-			submit_button();
+			/**
+			 * Render a registered custom tab on the FoA Cleaner settings screen.
+			 *
+			 * @since 1.1.0
+			 */
+			do_action( 'foa_cleaner_admin_tab_' . $active_tab );
 			?>
-		</form>
-		<?php foa_cleaner_render_cv_upload_modal(); ?>
+		<?php endif; ?>
 	</div>
 	<?php
 }

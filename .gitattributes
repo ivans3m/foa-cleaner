@@ -8,3 +8,5 @@
 /package.json export-ignore
 /package-lock.json export-ignore
 /phpcs.xml.dist export-ignore
+/plugins export-ignore
+/dist export-ignore
