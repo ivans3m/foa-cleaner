@@ -250,3 +250,29 @@
 	border-top: 1px solid #e2e4e7;
 	background: #f9f9fa;
 }
+
+/* Theme-Inactive Fallback State */
+.foa-theme-inactive-panel {
+	border-inline-start: 4px solid #dba617;
+}
+
+.foa-ext-paused-list {
+	margin: 0 0 16px;
+	padding-inline-start: 20px;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.6;
+	list-style: disc;
+}
+
+.foa-ext-paused-list li {
+	margin-bottom: 6px;
+}
+
+.foa-ext-paused-list strong {
+	color: #1d2327;
+}
+
+.foa-ext-theme-actions {
+	margin: 0;
+}

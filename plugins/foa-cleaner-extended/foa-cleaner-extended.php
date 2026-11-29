@@ -40,13 +40,94 @@ function foa_cleaner_ext_asset_version( string $relative_path ): string {
 	return FOA_CLEANER_EXT_VERSION;
 }
 
-$foa_cleaner_ext_includes = array(
-	'inc/markdown-mimes.php',
-	'inc/cv-template.php',
-	'inc/cv-importer.php',
-	'inc/admin-page.php',
-);
+/**
+ * Determine whether the FoA Cleaner theme — or any child theme of FoA Cleaner —
+ * is currently active.
+ *
+ * Uses WordPress's parent template slug (`get_template()`), `WP_Theme` metadata
+ * (including parent theme inspection for renamed theme folders), and the theme's
+ * `FOA_CLEANER_VERSION` constant once loaded.
+ *
+ * @since 1.0.0
+ *
+ * @return bool True when FoA Cleaner or a child theme of FoA Cleaner is active.
+ */
+function foa_cleaner_ext_is_theme_active(): bool {
+	$active = defined( 'FOA_CLEANER_VERSION' ) || 'foa-cleaner' === get_template();
 
-foreach ( $foa_cleaner_ext_includes as $foa_cleaner_ext_file ) {
-	require_once FOA_CLEANER_EXT_DIR . $foa_cleaner_ext_file;
+	if ( ! $active && function_exists( 'wp_get_theme' ) ) {
+		$theme  = wp_get_theme();
+		$parent = $theme->parent();
+
+		if (
+			'foa-cleaner' === $theme->get_stylesheet()
+			|| 'foa-cleaner' === $theme->get( 'TextDomain' )
+			|| ( $parent instanceof WP_Theme && ( 'foa-cleaner' === $parent->get_stylesheet() || 'foa-cleaner' === $parent->get( 'TextDomain' ) ) )
+		) {
+			$active = true;
+		}
+	}
+
+	/**
+	 * Filter whether FoA Cleaner Extended treats the FoA Cleaner theme (or a child theme) as active.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param bool $active Detection result.
+	 */
+	return (bool) apply_filters( 'foa_cleaner_ext_is_theme_active', $active );
 }
+
+/**
+ * Determine whether the FoA Cleaner theme is installed on this WordPress site
+ * (even if another theme is currently active).
+ *
+ * @since 1.0.0
+ *
+ * @return bool True when FoA Cleaner is installed.
+ */
+function foa_cleaner_ext_is_theme_installed(): bool {
+	if ( foa_cleaner_ext_is_theme_active() ) {
+		return true;
+	}
+
+	if ( ! function_exists( 'wp_get_theme' ) ) {
+		return false;
+	}
+
+	$theme = wp_get_theme( 'foa-cleaner' );
+	if ( $theme->exists() ) {
+		return true;
+	}
+
+	if ( function_exists( 'wp_get_themes' ) ) {
+		foreach ( wp_get_themes() as $installed_theme ) {
+			if ( 'foa-cleaner' === $installed_theme->get( 'TextDomain' ) ) {
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+// Theme-independent modules (always active regardless of active theme).
+require_once FOA_CLEANER_EXT_DIR . 'inc/markdown-mimes.php';
+require_once FOA_CLEANER_EXT_DIR . 'inc/admin-page.php';
+
+/**
+ * Load theme-dependent modules only when FoA Cleaner (or a child theme of it)
+ * is active. Runs on `after_setup_theme` so the active theme's `functions.php`
+ * has already loaded.
+ *
+ * @since 1.0.0
+ */
+function foa_cleaner_ext_boot_theme_features(): void {
+	if ( ! foa_cleaner_ext_is_theme_active() ) {
+		return;
+	}
+
+	require_once FOA_CLEANER_EXT_DIR . 'inc/cv-template.php';
+	require_once FOA_CLEANER_EXT_DIR . 'inc/cv-importer.php';
+}
+add_action( 'after_setup_theme', 'foa_cleaner_ext_boot_theme_features', 20 );

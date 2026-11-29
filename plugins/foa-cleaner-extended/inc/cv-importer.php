@@ -67,18 +67,6 @@ function foa_cleaner_ext_get_managed_cv_page(): ?WP_Post {
 }
 
 /**
- * Check whether WordPress currently allows `.md` uploads.
- *
- * @since 1.0.0
- *
- * @return bool True when `.md` is permitted by active MIME rules.
- */
-function foa_cleaner_ext_is_markdown_upload_allowed(): bool {
-	$checked = wp_check_filetype( 'cv.md' );
-	return ! empty( $checked['ext'] ) && ! empty( $checked['type'] );
-}
-
-/**
  * Strip surrounding YAML quotes from a scalar string.
  *
  * @since 1.0.0

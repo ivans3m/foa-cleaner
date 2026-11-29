@@ -11,11 +11,18 @@ Optional GitHub companion plugin for the FoA Cleaner block theme adding Markdown
 
 == Description ==
 
-FoA Cleaner Extended moves optional workflow and content-generation features out of the core FoA Cleaner WordPress.org theme into a clean companion plugin:
+FoA Cleaner Extended moves optional workflow and content-generation features out of the core FoA Cleaner WordPress.org theme into a clean GitHub-only companion plugin with strictly one-way dependencies (the plugin may depend on the theme; the theme never mentions or depends on the plugin).
+
+**Theme-Independent Features (Active on Any Theme):**
 
 * **Native Markdown Upload MIME Support**: Permits `.md` and `.markdown` (`text/markdown`) uploads in the WordPress Media Library with plain-text UTF-8 safety checks.
+
+**Theme-Dependent Features (Active Only with FoA Cleaner or a Child Theme of FoA Cleaner):**
+
 * **CV / Resume Block Template & Styles**: Registers the `page-cv` (`CV / Resume`) template, the `CV Header & Contact Strip` pattern, the `CV Document` (`is-style-cv`) block style, print-ready A4/Letter CSS, automatic frontend hiding of trailing `## Facts` sections, and `download="cv.md"` attributes.
-* **Zero-Dependency CV Page Builder (`cv-md/1.1`)**: Upload a canonical `cv-md/1.1` Markdown file (https://github.com/ivans3m/cv-formatter) and optional companion PDF directly from **Appearance → FoA Cleaner Extended → Extended**. Generates 100% native WordPress core blocks with zero Jetpack dependency — so your CV page stays readable and editable even if the plugin is later deactivated.
+* **Zero-Dependency CV Page Builder (`cv-md/1.1`)**: Upload a canonical `cv-md/1.1` Markdown file (https://github.com/ivans3m/cv-formatter) and optional companion PDF directly from **Appearance → FoA Cleaner Extended → Extended**. Generates 100% native WordPress core blocks with zero Jetpack dependency — so your CV page stays readable and editable even if the plugin or theme is later deactivated.
+
+If FoA Cleaner (or a child theme of FoA Cleaner) is not installed or active, theme-dependent features are automatically paused without errors while Markdown Media Uploads remains available.
 
 == Installation ==
 
@@ -28,6 +35,14 @@ FoA Cleaner Extended moves optional workflow and content-generation features out
 = Does FoA Cleaner Extended require Jetpack or any other plugin? =
 
 No. Uploaded `cv-md/1.1` Markdown files are parsed in pure PHP and serialized directly into native WordPress core blocks (`core/group`, `core/heading`, `core/paragraph`, `core/list`, `core/separator`). Existing pages that already use `jetpack/markdown` also remain styled seamlessly.
+
+= Does FoA Cleaner Extended work with child themes of FoA Cleaner? =
+
+Yes. Theme detection checks WordPress's parent template (`get_template()`), `WP_Theme::parent()`, and the parent theme's text domain / version constant, so all theme-dependent features activate automatically for both FoA Cleaner and any child theme of FoA Cleaner.
+
+= What happens if FoA Cleaner is not installed or another theme is active? =
+
+All theme-dependent features (the `page-cv` block template, `CV Document` block style, `CV Header & Contact Strip` pattern, `cv.css`, and the CV Page Builder) are automatically turned off without errors so they never conflict with another theme's design system. Theme-independent **Markdown Media Uploads** (`.md` / `.markdown`) continues working on any theme.
 
 = What happens if I deactivate FoA Cleaner Extended? =
 

@@ -88,3 +88,15 @@ function foa_cleaner_ext_check_markdown_filetype( array $data, string $file, str
 	return $data;
 }
 add_filter( 'wp_check_filetype_and_ext', 'foa_cleaner_ext_check_markdown_filetype', 10, 4 );
+
+/**
+ * Check whether WordPress currently allows `.md` uploads.
+ *
+ * @since 1.0.0
+ *
+ * @return bool True when `.md` is permitted by active MIME rules.
+ */
+function foa_cleaner_ext_is_markdown_upload_allowed(): bool {
+	$checked = wp_check_filetype( 'cv.md' );
+	return ! empty( $checked['ext'] ) && ! empty( $checked['type'] );
+}

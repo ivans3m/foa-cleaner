@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FoA Cleaner 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ivans3m/foa-cleaner/issues\n"
-"POT-Creation-Date: 2026-11-29 06:07+0100\n"
-"PO-Revision-Date: 2026-11-28 22:05+0100\n"
+"POT-Creation-Date: 2026-11-29 12:11+0100\n"
+"PO-Revision-Date: 2026-11-29 12:19+0100\n"
 "Last-Translator: Ivan Diuldia <https://ivan.diuldia.com>\n"
 "Language-Team: Spanish\n"
 "Language: es_ES\n"
@@ -16,11 +16,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: foa-cleaner\n"
 
-#: functions.php:186
+#: functions.php:190
 msgid "Switch to dark mode"
 msgstr "Cambiar al modo oscuro"
 
-#: functions.php:187
+#: functions.php:191
 msgid "Switch to light mode"
 msgstr "Cambiar al modo claro"
 
@@ -64,363 +64,59 @@ msgstr "Banda oscura"
 msgid "Hairline Top"
 msgstr "Línea superior fina"
 
-#: inc/block-styles.php:74
-msgid "CV Document"
-msgstr "Documento de CV"
-
-#: inc/block-styles.php:80
+#: inc/block-styles.php:76
 msgid "Hairline Grid"
 msgstr "Cuadrícula de línea fina"
 
-#: inc/block-styles.php:86
+#: inc/block-styles.php:82
 msgid "Checklist"
 msgstr "Lista de verificación"
 
-#: inc/block-styles.php:92
+#: inc/block-styles.php:88
 msgid "Clean Accordion"
 msgstr "Acordeón limpio"
 
-#: inc/block-styles.php:98
+#: inc/block-styles.php:94
 msgid "Comparison Table"
 msgstr "Tabla comparativa"
-
-#: inc/cv-importer.php:132
-msgid "The uploaded Markdown file is empty."
-msgstr "El archivo Markdown subido está vacío."
-
-#: inc/cv-importer.php:136
-msgid ""
-"Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md "
-"or .txt) file."
-msgstr "No se permiten archivos binarios. Sube un archivo Markdown de texto plano UTF-8 (.md o .txt)."
-
-#: inc/cv-importer.php:145
-msgid "The uploaded file is not valid UTF-8 text."
-msgstr "El archivo subido no es un texto UTF-8 válido."
-
-#: inc/cv-importer.php:167
-msgid ""
-"Malformed YAML frontmatter: found opening \"---\" without a matching closing "
-"\"---\" delimiter."
-msgstr ""
-"Frontmatter YAML mal formado: se encontró un delimitador de apertura \"---\" "
-"sin su correspondiente cierre \"---\"."
-
-#: inc/cv-importer.php:295
-msgid ""
-"No CV body content found after the frontmatter. Include at least one "
-"Markdown section (e.g. ## Experience)."
-msgstr ""
-"No se encontró contenido del cuerpo del CV después del frontmatter. Incluye "
-"al menos una sección Markdown (p. ej., ## Experiencia)."
-
-#: inc/cv-importer.php:562
-msgid "You do not have permission to upload files."
-msgstr "No tienes permisos para subir archivos."
-
-#: inc/cv-importer.php:586
-msgid "Could not save the Markdown file to the uploads directory."
-msgstr "No se pudo guardar el archivo Markdown en el directorio de subidas."
-
-#: inc/cv-importer.php:639
-msgid "Curriculum Vitae"
-msgstr "Currículum vítae"
-
-#: inc/cv-importer.php:683 inc/cv-importer.php:1111 patterns/cv-header.php:38
-msgid "Download PDF"
-msgstr "Descargar PDF"
-
-#: inc/cv-importer.php:697 patterns/cv-header.php:44
-msgid "Download CV.md"
-msgstr "Descargar CV.md"
-
-#: inc/cv-importer.php:745
-msgid "You do not have permission to upload PDF files."
-msgstr "No tienes permisos para subir archivos PDF."
-
-#: inc/cv-importer.php:749
-msgid "PDF upload failed. Please try again."
-msgstr "Error al subir el PDF. Inténtalo de nuevo."
-
-#: inc/cv-importer.php:754
-msgid "PDF file must be smaller than 10 MB."
-msgstr "El archivo PDF debe pesar menos de 10 MB."
-
-#: inc/cv-importer.php:759
-msgid "Invalid PDF upload."
-msgstr "Subida de PDF no válida."
-
-#: inc/cv-importer.php:766
-msgid "The uploaded PDF file is not a valid PDF document."
-msgstr "El archivo PDF subido no es un documento PDF válido."
-
-#: inc/cv-importer.php:785
-msgid "Could not store PDF file."
-msgstr "No se pudo almacenar el archivo PDF."
-
-#: inc/cv-importer.php:830
-msgid "Edit CV Page"
-msgstr "Editar página de CV"
-
-#: inc/cv-importer.php:831
-msgid "Create CV Page"
-msgstr "Crear página de CV"
-
-#: inc/cv-importer.php:844
-msgid "Requires Jetpack Markdown"
-msgstr "Requiere Jetpack Markdown"
-
-#: inc/cv-importer.php:847 inc/recommended-plugins.php:321
-msgid "Published"
-msgstr "Publicada"
-
-#: inc/cv-importer.php:849
-msgid "Draft"
-msgstr "Borrador"
-
-#: inc/cv-importer.php:854
-msgid ""
-"Import a canonical Markdown CV (cv-md/1.1) to generate a print-ready CV page "
-"with structured header metadata and a Jetpack Markdown body."
-msgstr ""
-"Importa un CV canónico en Markdown (cv-md/1.1) para generar una página de CV "
-"lista para imprimir con metadatos de cabecera estructurados y un cuerpo en "
-"Jetpack Markdown."
-
-#: inc/cv-importer.php:855
-msgid "CV Markdown format reference →"
-msgstr "Referencia del formato CV Markdown →"
-
-#: inc/cv-importer.php:861 inc/cv-importer.php:904
-msgid "Upload CV Markdown"
-msgstr "Subir CV en Markdown"
-
-#: inc/cv-importer.php:862
-msgid ""
-"Activate Jetpack and enable Markdown in Jetpack Settings → Writing to unlock "
-"CV import."
-msgstr "Activa Jetpack y habilita Markdown en Ajustes de Jetpack → Escritura para desbloquear la importación del CV."
-
-#: inc/cv-importer.php:880 inc/recommended-plugins.php:320
-msgid "Publish"
-msgstr "Publicar"
-
-#: inc/cv-importer.php:885
-msgid "Preview"
-msgstr "Vista previa"
-
-#: inc/cv-importer.php:885 inc/recommended-plugins.php:322
-msgid "View"
-msgstr "Ver"
-
-#: inc/cv-importer.php:890
-msgid "Edit"
-msgstr "Editar"
-
-#: inc/cv-importer.php:895 inc/recommended-plugins.php:326
-msgid "Delete"
-msgstr "Eliminar"
-
-#: inc/cv-importer.php:906
-msgid "Creates a Draft page at /cv/ using the CV / Resume template."
-msgstr ""
-"Crea una página en borrador en /cv/ usando la plantilla de CV / Currículum."
-
-#: inc/cv-importer.php:908
-msgid "You need permission to publish pages to create a CV page."
-msgstr "Necesitas permisos para publicar páginas para crear una página de CV."
-
-#: inc/cv-importer.php:934 inc/cv-importer.php:1064
-msgid ""
-".md file upload is not allowed by server settings, use a .txt file instead."
-msgstr "La subida de archivos .md no está permitida por la configuración del servidor; utiliza un archivo .txt en su lugar."
-
-#: inc/cv-importer.php:938
-msgid "Create CV Page from Markdown"
-msgstr "Crear página de CV desde Markdown"
-
-#: inc/cv-importer.php:939
-msgid "Close modal"
-msgstr "Cerrar ventana modal"
-
-#: inc/cv-importer.php:945
-msgid ""
-"Upload a UTF-8 Markdown file following our cv-md/1.1 schema. Frontmatter "
-"fields populate the CV Header block; the Markdown body is inserted into a "
-"Jetpack Markdown block."
-msgstr ""
-"Sube un archivo Markdown en UTF-8 siguiendo nuestro esquema cv-md/1.1. Los "
-"campos del frontmatter rellenan el bloque de cabecera del CV y el cuerpo "
-"Markdown se inserta en un bloque de Jetpack Markdown."
-
-#: inc/cv-importer.php:946
-msgid "View format reference →"
-msgstr "Ver referencia del formato →"
-
-#: inc/cv-importer.php:951
-msgid "CV Markdown File (.md)"
-msgstr "Archivo CV Markdown (.md)"
-
-#: inc/cv-importer.php:951
-msgid "CV Markdown File (.txt)"
-msgstr "Archivo Markdown del CV (.txt)"
-
-#: inc/cv-importer.php:968
-msgid "Visitors will still download it as cv.md."
-msgstr "Los visitantes seguirán descargándolo como cv.md."
-
-#: inc/cv-importer.php:971
-msgid ""
-"UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden "
-"automatically on the frontend."
-msgstr ""
-"Markdown de texto plano UTF-8, máx. 512 KB. Las secciones finales ## Facts "
-"se ocultan automáticamente en la portada."
-
-#: inc/cv-importer.php:977
-msgid "Companion PDF File (optional)"
-msgstr "Archivo PDF complementario (opcional)"
-
-#: inc/cv-importer.php:979
-msgid ""
-"Uploaded to the Media Library and linked to the \"Download PDF\" button in "
-"the CV Header, with a subtle \"Download CV.md\" link right beneath it. If "
-"left blank, the button becomes \"Download CV.MD\" linking to your uploaded "
-"Markdown file."
-msgstr ""
-"Se sube a la biblioteca de medios y se enlaza al botón «Descargar PDF» en la "
-"cabecera del CV, con un enlace discreto «Descargar CV.md» justo debajo. Si "
-"se deja vacío, el botón pasa a ser «Descargar CV.MD» enlazando a tu archivo "
-"Markdown subido."
-
-#: inc/cv-importer.php:983
-msgid "Page Slug"
-msgstr "Slug de la página"
-
-#: inc/cv-importer.php:985
-msgid ""
-"Defaults to /cv/. The page is created as a Draft so you can preview it "
-"before publishing."
-msgstr ""
-"Por defecto es /cv/. La página se crea como borrador para que puedas "
-"previsualizarla antes de publicarla."
-
-#: inc/cv-importer.php:992
-msgid "Cancel"
-msgstr "Cancelar"
-
-#: inc/cv-importer.php:993 inc/recommended-plugins.php:317
-msgid "Create Draft CV Page"
-msgstr "Crear borrador de página de CV"
-
-#: inc/cv-importer.php:1010
-msgid "You do not have permission to create CV pages."
-msgstr "No tienes permisos para crear páginas de CV."
-
-#: inc/cv-importer.php:1017
-msgid "Enable Jetpack and Jetpack Markdown (for CV) first."
-msgstr "Habilita primero Jetpack y Jetpack Markdown (para CV)."
-
-#: inc/cv-importer.php:1024
-msgid "A CV page already exists. Delete it first before uploading a new one."
-msgstr ""
-"Ya existe una página de CV. Elimínala primero antes de subir una nueva."
-
-#: inc/cv-importer.php:1034
-msgid "Please select a Markdown (.md or .txt) file to upload."
-msgstr "Selecciona un archivo Markdown (.md o .txt) para subir."
-
-#: inc/cv-importer.php:1035
-msgid "Please select a plain-text (.txt) CV Markdown file to upload."
-msgstr "Selecciona un archivo Markdown del CV en texto plano (.txt) para subir."
-
-#: inc/cv-importer.php:1044
-msgid "File upload failed. Please try again."
-msgstr "Error al subir el archivo. Inténtalo de nuevo."
-
-#: inc/cv-importer.php:1052
-msgid "Markdown file must be between 1 byte and 512 KB."
-msgstr "El archivo Markdown debe tener un tamaño de entre 1 byte y 512 KB."
-
-#: inc/cv-importer.php:1063
-msgid "Only .md, .markdown, or .txt files are allowed."
-msgstr "Solo se permiten archivos .md, .markdown o .txt."
-
-#: inc/cv-importer.php:1075
-msgid "Could not read the uploaded Markdown file."
-msgstr "No se pudo leer el archivo Markdown subido."
-
-#: inc/cv-importer.php:1115
-msgid "Download CV.MD"
-msgstr "Descargar CV.MD"
-
-#. translators: %s: candidate name from CV frontmatter
-#: inc/cv-importer.php:1122
-#, php-format
-msgid "%s — CV"
-msgstr "%s — CV"
-
-#: inc/cv-importer.php:1125
-msgid "CV"
-msgstr "CV"
-
-#: inc/cv-importer.php:1177
-msgid "Managed CV page not found."
-msgstr "No se encontró la página de CV gestionada."
-
-#: inc/cv-importer.php:1184
-msgid "You do not have permission to publish this page."
-msgstr "No tienes permisos para publicar esta página."
-
-#: inc/cv-importer.php:1229
-msgid "You do not have permission to delete this page."
-msgstr "No tienes permisos para eliminar esta página."
-
-#: inc/cv-importer.php:1237 inc/recommended-plugins.php:327
-msgid "Could not move the CV page to Trash."
-msgstr "No se pudo mover la página de CV a la papelera."
 
 #: inc/icons.php:139
 msgid "Switch color mode"
 msgstr "Cambiar modo de color"
 
-#: inc/options.php:281
+#: inc/options.php:252
 msgid "Appearance & Experience"
 msgstr "Apariencia y experiencia"
 
-#: inc/options.php:288
+#: inc/options.php:259
 msgid "Default Color Mode"
 msgstr "Modo de color predeterminado"
 
-#: inc/options.php:297
+#: inc/options.php:268
 msgid "Micro-Animations"
 msgstr "Microanimaciones"
 
-#: inc/options.php:306
+#: inc/options.php:277
 msgid "Table of Contents"
 msgstr "Tabla de contenidos"
 
-#: inc/options.php:315
+#: inc/options.php:286
 msgid "Optional Integrations"
 msgstr "Integraciones opcionales"
 
-#: inc/options.php:322
+#: inc/options.php:293
 msgid "Jetpack Portfolio"
 msgstr "Portafolio de Jetpack"
 
-#: inc/options.php:330
-msgid "Jetpack Markdown (for CV)"
-msgstr "Jetpack Markdown (para CV)"
-
-#: inc/options.php:345 inc/options.php:521
-msgid "FoA Cleaner Settings"
-msgstr "Ajustes de FoA Cleaner"
-
-#: inc/options.php:346 patterns/comparison-table.php:37
+#: inc/options.php:314
 msgid "FoA Cleaner"
 msgstr "FoA Cleaner"
 
-#: inc/options.php:360
+#: inc/options.php:323 inc/options.php:478
+msgid "FoA Cleaner Settings"
+msgstr "Ajustes de FoA Cleaner"
+
+#: inc/options.php:341
 msgid ""
 "Configure standalone appearance defaults and motion preferences. Typography, "
 "colors, and layouts are managed directly in the Site Editor."
@@ -429,19 +125,23 @@ msgstr ""
 "preferencias de movimiento. La tipografía, los colores y los diseños se "
 "gestionan directamente en el editor del sitio."
 
-#: inc/options.php:371
-msgid "Light (Clean Design default)"
-msgstr "Claro (predeterminado de diseño limpio)"
+#: inc/options.php:352
+msgid "Auto (match active style variation)"
+msgstr "Automático (coincidir con la variación de estilo activa)"
 
-#: inc/options.php:372
+#: inc/options.php:353
+msgid "Light"
+msgstr "Claro"
+
+#: inc/options.php:354
 msgid "System (follow visitor OS preference)"
 msgstr "Sistema (seguir preferencia del SO del visitante)"
 
-#: inc/options.php:373
+#: inc/options.php:355
 msgid "Dark"
 msgstr "Oscuro"
 
-#: inc/options.php:388
+#: inc/options.php:370
 msgid ""
 "Vibetiles is currently active and manages live light/dark switching on the "
 "frontend."
@@ -449,7 +149,7 @@ msgstr ""
 "Vibetiles está activo actualmente y gestiona el cambio claro/oscuro en vivo "
 "en la portada."
 
-#: inc/options.php:390
+#: inc/options.php:372
 msgid ""
 "Applies to first-time visitors before they use the header light/dark "
 "switcher."
@@ -457,12 +157,12 @@ msgstr ""
 "Se aplica a los visitantes primerizos antes de que usen el selector claro/"
 "oscuro de la cabecera."
 
-#: inc/options.php:407
+#: inc/options.php:389
 msgid "Enable subtle scroll-reveal and interaction micro-animations"
 msgstr ""
 "Activar microanimaciones sutiles de aparición al desplazarse e interacción"
 
-#: inc/options.php:409
+#: inc/options.php:391
 msgid ""
 "Always disabled automatically for visitors who prefer reduced motion in "
 "their OS settings."
@@ -470,29 +170,29 @@ msgstr ""
 "Se desactiva siempre automáticamente para los visitantes que prefieren "
 "movimiento reducido en los ajustes de su sistema operativo."
 
-#: inc/options.php:420
+#: inc/options.php:402
 msgid "Long posts only (4+ headings or 2,500+ characters)"
 msgstr "Solo entradas largas (4 o más encabezados o más de 2500 caracteres)"
 
-#: inc/options.php:421
+#: inc/options.php:403
 msgid "Always on (any post with 2+ headings)"
 msgstr "Siempre activada (cualquier entrada con 2 o más encabezados)"
 
-#: inc/options.php:422
+#: inc/options.php:404
 msgid "Off"
 msgstr "Desactivada"
 
-#: inc/options.php:435
+#: inc/options.php:417
 msgid ""
 "Automatically generates an H2/H3 Table of Contents on single blog posts: "
-"sticky margin rail on wide desktops (1280px+) and collapsible card on "
+"sticky margin rail on wide desktops (1520px+) and collapsible card on "
 "smaller screens."
 msgstr ""
 "Genera automáticamente una tabla de contenidos H2/H3 en las entradas "
-"individuales del blog: barra lateral fija en escritorios amplios (1280px+) y "
+"individuales del blog: barra lateral fija en escritorios amplios (1520px+) y "
 "tarjeta desplegable en pantallas más pequeñas."
 
-#: inc/options.php:444
+#: inc/options.php:426
 msgid ""
 "FoA Cleaner has zero required plugins. Enable optional integrations below "
 "only if you use them on your site."
@@ -500,51 +200,49 @@ msgstr ""
 "FoA Cleaner no requiere ningún plugin obligatorio. Activa las integraciones "
 "opcionales a continuación solo si las utilizas en tu sitio."
 
-#: inc/options.php:458 inc/options.php:493
+#: inc/options.php:440
 msgid "Jetpack Inactive"
 msgstr "Jetpack inactivo"
 
-#: inc/options.php:460
+#: inc/options.php:442
 msgid ""
 "Install and activate Jetpack to enable Portfolio Projects, or build "
 "portfolios natively using Pages and FoA Cleaner portfolio patterns."
-msgstr "Instala y activa Jetpack para habilitar Proyectos de portafolio, o crea portafolios de forma nativa con Páginas y los patrones de portafolio de FoA Cleaner."
+msgstr ""
+"Instala y activa Jetpack para habilitar Proyectos de portafolio, o crea "
+"portafolios de forma nativa con Páginas y los patrones de portafolio de FoA "
+"Cleaner."
 
-#: inc/options.php:467 inc/options.php:500
-msgid "Disabled in Jetpack"
-msgstr "Desactivado en Jetpack"
-
-#: inc/options.php:467 inc/options.php:500
+#: inc/options.php:449
 msgid "Enabled in Jetpack"
 msgstr "Activado en Jetpack"
 
-#: inc/options.php:469 inc/options.php:502
+#: inc/options.php:449
+msgid "Disabled in Jetpack"
+msgstr "Desactivado en Jetpack"
+
+#: inc/options.php:451
 msgid "Configure in Jetpack Settings → Writing →"
 msgstr "Configurar en Ajustes de Jetpack → Escritura →"
 
-#: inc/options.php:472
+#: inc/options.php:454
 msgid ""
 "Managed in Jetpack Settings → Writing (Custom content types → Portfolios). "
 "When enabled, FoA Cleaner automatically activates its portfolio archive and "
 "single project templates."
-msgstr "Se gestiona en Ajustes de Jetpack → Escritura (Tipos de contenido personalizados → Portafolios). Cuando está activado, FoA Cleaner activa automáticamente sus plantillas de archivo de portafolio y proyecto individual."
+msgstr ""
+"Se gestiona en Ajustes de Jetpack → Escritura (Tipos de contenido "
+"personalizados → Portafolios). Cuando está activado, FoA Cleaner activa "
+"automáticamente sus plantillas de archivo de portafolio y proyecto "
+"individual."
 
-#: inc/options.php:489
-msgid "Canonical cv-md/1.1 format on GitHub →"
-msgstr "Formato canónico cv-md/1.1 en GitHub →"
+#: inc/options.php:490
+msgid "General"
+msgstr "General"
 
-#: inc/options.php:495
-msgid ""
-"Install and activate Jetpack and enable its Markdown module for CV and "
-"documentation pages."
-msgstr "Instala y activa Jetpack y habilita su módulo Markdown para páginas de CV y documentación."
-
-#: inc/options.php:504
-msgid ""
-"Managed in Jetpack Settings → Writing (Composing → Markdown). Enables the "
-"Jetpack Markdown block for pasting structured CV Markdown directly in the "
-"Block Editor."
-msgstr "Se gestiona en Ajustes de Jetpack → Escritura (Redacción → Markdown). Habilita el bloque Markdown de Jetpack para pegar CV en Markdown estructurado directamente en el editor de bloques."
+#: inc/options.php:501
+msgid "Settings sections"
+msgstr "Secciones de ajustes"
 
 #: inc/pattern-categories.php:25
 msgid "FoA Cleaner: Heroes"
@@ -659,15 +357,15 @@ msgid_plural "%d min read"
 msgstr[0] "%d min de lectura"
 msgstr[1] "%d min de lectura"
 
-#: inc/reading-features.php:299
+#: inc/reading-features.php:297
 msgid "Post navigation"
 msgstr "Navegación de entradas"
 
-#: inc/reading-features.php:357
+#: inc/reading-features.php:362
 msgid "Page navigation"
 msgstr "Navegación de páginas"
 
-#: inc/reading-features.php:357
+#: inc/reading-features.php:362
 msgid "Pages:"
 msgstr "Páginas:"
 
@@ -691,11 +389,13 @@ msgstr "Jetpack"
 
 #: inc/recommended-plugins.php:39
 msgid ""
-"Optional companion for Portfolio Projects (jetpack-portfolio) and the "
-"Markdown block for structured CV and documentation pages."
+"Optional companion for Portfolio Projects (jetpack-portfolio). FoA Cleaner "
+"automatically activates dedicated portfolio archive and single project "
+"templates when enabled."
 msgstr ""
-"Complemento opcional para proyectos de portafolio (jetpack-portfolio) y el "
-"bloque Markdown para páginas estructuradas de CV y documentación."
+"Complemento opcional para proyectos de portafolio (jetpack-portfolio). FoA "
+"Cleaner activa automáticamente plantillas dedicadas para el archivo de "
+"portafolio y proyectos individuales cuando está habilitado."
 
 #: inc/recommended-plugins.php:45
 msgid "WooCommerce"
@@ -710,250 +410,131 @@ msgstr ""
 "estilo Clean Design para cuadrículas de productos, páginas de producto, "
 "carrito, pago y cuenta."
 
-#: inc/recommended-plugins.php:173
-msgid "Install Jetpack"
-msgstr "Instalar Jetpack"
+#: inc/recommended-plugins.php:170
+msgid "Install Jetpack in Plugins →"
+msgstr "Instalar Jetpack en Plugins →"
 
-#: inc/recommended-plugins.php:183 inc/recommended-plugins.php:309
-msgid "Activate Jetpack"
-msgstr "Activar Jetpack"
+#: inc/recommended-plugins.php:179
+msgid "Activate Jetpack in Plugins →"
+msgstr "Activar Jetpack en Plugins →"
 
-#: inc/recommended-plugins.php:188
+#: inc/recommended-plugins.php:184
 msgid "(Requires Jetpack)"
 msgstr "(Requiere Jetpack)"
 
-#: inc/recommended-plugins.php:202
+#: inc/recommended-plugins.php:198
 msgid "Recommended Companion Plugins"
 msgstr "Plugins complementarios recomendados"
 
-#: inc/recommended-plugins.php:203
+#: inc/recommended-plugins.php:199
 msgid ""
 "FoA Cleaner works completely standalone with zero required plugins. Install "
-"any optional companion below to unlock extra workflows."
+"any optional companion below from WordPress Plugins if you want extra "
+"workflows."
 msgstr ""
 "FoA Cleaner funciona de forma totalmente independiente sin plugins "
-"obligatorios. Instala cualquier complemento opcional a continuación para "
-"desbloquear flujos de trabajo adicionales."
+"obligatorios. Instala cualquier complemento opcional a continuación desde "
+"Plugins de WordPress si deseas flujos de trabajo adicionales."
 
-#: inc/recommended-plugins.php:223 inc/recommended-plugins.php:310
+#: inc/recommended-plugins.php:218
 msgid "Active"
 msgstr "Activo"
 
-#: inc/recommended-plugins.php:225 inc/recommended-plugins.php:311
+#: inc/recommended-plugins.php:220
 msgid "Installed"
 msgstr "Instalado"
 
-#: inc/recommended-plugins.php:227
+#: inc/recommended-plugins.php:222
 msgid "Optional"
 msgstr "Opcional"
 
-#: inc/recommended-plugins.php:235 inc/recommended-plugins.php:312
+#: inc/recommended-plugins.php:230
 msgid "Installed and active."
 msgstr "Instalado y activo."
 
-#: inc/recommended-plugins.php:245 inc/recommended-plugins.php:308
-msgid "Activate"
-msgstr "Activar"
+#: inc/recommended-plugins.php:233
+msgid "Manage in Plugins"
+msgstr "Gestionar en Plugins"
 
-#: inc/recommended-plugins.php:256
-msgid "Install"
-msgstr "Instalar"
+#: inc/recommended-plugins.php:237
+msgid "Find in Plugins"
+msgstr "Buscar en Plugins"
 
-#: inc/recommended-plugins.php:259
+#: inc/recommended-plugins.php:240
 msgid "Ask a site administrator to install or activate this plugin."
 msgstr "Pide a un administrador del sitio que instale o active este plugin."
 
-#: inc/recommended-plugins.php:306
-msgid "Installing…"
-msgstr "Instalando…"
-
-#: inc/recommended-plugins.php:307
-msgid "Activating…"
-msgstr "Activando…"
-
-#: inc/recommended-plugins.php:313
-msgid "Activated. Reloading settings…"
-msgstr "Activado. Recargando ajustes…"
-
-#: inc/recommended-plugins.php:314
-msgid "Installation failed. Try again from Plugins → Add New."
-msgstr ""
-"Error en la instalación. Inténtalo de nuevo desde Plugins → Añadir nuevo."
-
-#: inc/recommended-plugins.php:315
-msgid "Activation failed. Try activating from the Plugins screen."
-msgstr ""
-"Error en la activación. Intenta activarlo desde la pantalla de Plugins."
-
-#: inc/recommended-plugins.php:316
-msgid "Creating Draft…"
-msgstr "Creando borrador…"
-
-#: inc/recommended-plugins.php:318
-msgid "Could not create CV page. Check that your Markdown file is valid UTF-8."
-msgstr ""
-"No se pudo crear la página de CV. Comprueba que tu archivo Markdown sea "
-"UTF-8 válido."
-
-#: inc/recommended-plugins.php:319
-msgid "Publishing…"
-msgstr "Publicando…"
-
-#: inc/recommended-plugins.php:323
-msgid "Could not publish the CV page."
-msgstr "No se pudo publicar la página de CV."
-
-#: inc/recommended-plugins.php:324
-msgid ""
-"Move this CV page to Trash? You can restore it from Pages → Trash or upload "
-"a new CV immediately."
-msgstr ""
-"¿Mover esta página de CV a la papelera? Puedes restaurarla desde Páginas → "
-"Papelera o subir un nuevo CV de inmediato."
-
-#: inc/recommended-plugins.php:325
-msgid "Moving to Trash…"
-msgstr "Moviendo a la papelera…"
-
-#: inc/recommended-plugins.php:328
-msgid ""
-"Restore FoA Cleaner’s original Clean Design Light default for all visitors? "
-"Your saved Vibetiles styles will be kept."
-msgstr ""
-"¿Restaurar el modo claro de diseño limpio original de FoA Cleaner para todos "
-"los visitantes? Tus estilos guardados de Vibetiles se conservarán."
-
-#: inc/recommended-plugins.php:329
-msgid "Restoring…"
-msgstr "Restaurando…"
-
-#: inc/recommended-plugins.php:330 inc/vibetiles.php:195
-msgid "Restore FoA Cleaner Default"
-msgstr "Restaurar el estilo predeterminado de FoA Cleaner"
-
-#: inc/recommended-plugins.php:331 inc/vibetiles.php:177
-msgid "FoA Cleaner Default"
-msgstr "Predeterminado de FoA Cleaner"
-
-#: inc/recommended-plugins.php:332 inc/vibetiles.php:207
-msgid ""
-"Visitors currently see FoA Cleaner’s original Clean Design Light default."
-msgstr ""
-"Los visitantes ven actualmente el modo claro de diseño limpio original de "
-"FoA Cleaner."
-
-#: inc/recommended-plugins.php:333
-msgid "Could not restore FoA Cleaner Default."
-msgstr "No se pudo restaurar el estilo predeterminado de FoA Cleaner."
-
-#: inc/recommended-plugins.php:352
-msgid "You do not have permission to activate plugins."
-msgstr "No tienes permisos para activar plugins."
-
-#: inc/recommended-plugins.php:362
-msgid "Unsupported plugin slug."
-msgstr "Slug de plugin no compatible."
-
-#: inc/recommended-plugins.php:371
-msgid "Plugin is not installed yet."
-msgstr "El plugin aún no está instalado."
-
-#: inc/recommended-plugins.php:442
-msgid "Welcome to FoA Cleaner."
-msgstr "Te damos la bienvenida a FoA Cleaner."
-
-#: inc/recommended-plugins.php:443
-msgid ""
-"Configure default light/dark mode, micro-animations, and optional companion "
-"plugins (Vibetiles, Jetpack, WooCommerce) in theme settings."
-msgstr ""
-"Configura el modo claro/oscuro predeterminado, las microanimaciones y los "
-"plugins complementarios opcionales (Vibetiles, Jetpack, WooCommerce) en los "
-"ajustes del tema."
-
-#: inc/recommended-plugins.php:444
-msgid "Open FoA Cleaner Settings"
-msgstr "Abrir ajustes de FoA Cleaner"
-
 #. translators: %d: number of headings in the table of contents
-#: inc/toc.php:166
+#: inc/toc.php:174
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
 msgstr[0] "%d sección"
 msgstr[1] "%d secciones"
 
-#: inc/toc.php:192
+#: inc/toc.php:200
 msgid "Table of contents"
 msgstr "Tabla de contenidos"
 
-#: inc/toc.php:193
+#: inc/toc.php:201
 msgid "On this page"
 msgstr "En esta página"
 
-#: inc/vibetiles.php:165
-msgid "Vibetiles Site Default & Rollback"
-msgstr "Estilo predeterminado del sitio con Vibetiles y reversión"
+#: inc/vibetiles.php:192
+msgid "Vibetiles Live Design"
+msgstr "Diseño en vivo de Vibetiles"
 
 #. translators: %s: active Vibetiles site default style label
-#: inc/vibetiles.php:171
+#: inc/vibetiles.php:198
 #, php-format
 msgid "Site Default: %s"
 msgstr "Predeterminado del sitio: %s"
 
-#: inc/vibetiles.php:181
-msgid ""
-"Open the Vibetiles panel on your live site as an administrator to design and "
-"publish a look as the site default for all visitors. Your theme files are "
-"never modified, and you can roll back to FoA Cleaner’s original Clean Design "
-"Light default here at any time while keeping your saved Vibetiles styles."
-msgstr ""
-"Abre el panel de Vibetiles en tu sitio publicado como administrador para "
-"diseñar y publicar una apariencia predeterminada para todos los visitantes. "
-"Los archivos de tu tema nunca se modifican y puedes volver aquí en cualquier "
-"momento al modo claro de diseño limpio original de FoA Cleaner conservando "
-"tus estilos guardados de Vibetiles."
+#: inc/vibetiles.php:204
+msgid "FoA Cleaner Default"
+msgstr "Predeterminado de FoA Cleaner"
 
-#: inc/vibetiles.php:187
+#: inc/vibetiles.php:208
+msgid ""
+"Vibetiles is active and manages live color palettes, typography, and light/"
+"dark switching on your frontend. Open the Vibetiles panel on your live site "
+"as an administrator to publish, edit, or reset styles."
+msgstr ""
+"Vibetiles está activo y gestiona paletas de colores en vivo, tipografía y el "
+"cambio entre modo claro y oscuro en tu sitio. Abre el panel de Vibetiles en "
+"tu sitio como administrador para publicar, editar o restablecer estilos."
+
+#: inc/vibetiles.php:214
 msgid "Open Live Customizer"
 msgstr "Abrir personalizador en vivo"
 
-#. translators: %d: number of saved Vibetiles styles kept on soft rollback
-#: inc/vibetiles.php:203
+#. translators: %d: number of saved Vibetiles styles
+#: inc/vibetiles.php:222
 #, php-format
-msgid "Keeps your %d saved Vibetiles style intact."
-msgid_plural "Keeps your %d saved Vibetiles styles intact."
-msgstr[0] "Mantiene intacto tu %d estilo guardado de Vibetiles."
-msgstr[1] "Mantiene intactos tus %d estilos guardados de Vibetiles."
+msgid "%d saved Vibetiles style configured."
+msgid_plural "%d saved Vibetiles styles configured."
+msgstr[0] "%d estilo guardado de Vibetiles configurado."
+msgstr[1] "%d estilos guardados de Vibetiles configurados."
 
-#: inc/vibetiles.php:228
-msgid "You do not have permission to change theme appearance settings."
-msgstr "No tienes permisos para cambiar los ajustes de apariencia del tema."
-
-#: inc/vibetiles.php:235
-msgid "Vibetiles is not currently active."
-msgstr "Vibetiles no está activo actualmente."
-
-#: inc/vibetiles.php:250
+#: inc/vibetiles.php:226
 msgid ""
-"Please open the Vibetiles Live Customizer on your site to reset the active "
-"style."
-msgstr "Abre el personalizador en vivo de Vibetiles en tu sitio para restablecer el estilo activo."
-
-#: inc/vibetiles.php:260
-msgid ""
-"Restored FoA Cleaner Default for all visitors. Your saved Vibetiles styles "
-"remain intact."
+"Visitors currently see FoA Cleaner’s original Clean Design Light default."
 msgstr ""
-"Se ha restaurado el estilo predeterminado de FoA Cleaner para todos los "
-"visitantes. Tus estilos guardados de Vibetiles permanecen intactos."
+"Los visitantes ven actualmente el modo claro de diseño limpio original de "
+"FoA Cleaner."
 
-#: inc/woocommerce.php:137 inc/woocommerce.php:246
+#: inc/woocommerce.php:137 inc/woocommerce.php:244
 msgid "Shopping cart"
 msgstr "Carrito de compras"
 
 #. translators: %d: number of items in the shopping cart.
-#: inc/woocommerce.php:139 inc/woocommerce.php:141 inc/woocommerce.php:243
+#: inc/woocommerce.php:139
+#, php-format
+msgid "Shopping cart (%d)"
+msgstr "Carrito de compras (%d)"
+
+#. translators: %d: number of items in the shopping cart.
+#: inc/woocommerce.php:241
 #, php-format
 msgid "Shopping cart, %d item"
 msgid_plural "Shopping cart, %d items"
@@ -981,65 +562,68 @@ msgid "Comparison"
 msgstr "Comparativa"
 
 #: patterns/comparison-table.php:25
-msgid "How FoA Cleaner compares."
-msgstr "Cómo se compara FoA Cleaner."
+msgid "A clearer way to build."
+msgstr "Una forma más clara de construir."
 
 #: patterns/comparison-table.php:35
 msgid "Dimension"
 msgstr "Aspecto"
 
 #: patterns/comparison-table.php:36
-msgid "Heavy Multipurpose Themes"
-msgstr "Temas multipropósito pesados"
+msgid "Legacy Stack"
+msgstr "Stack heredado"
+
+#: patterns/comparison-table.php:37
+msgid "Modern Workflow"
+msgstr "Flujo de trabajo moderno"
 
 #: patterns/comparison-table.php:42
-msgid "Block Portability"
-msgstr "Portabilidad de bloques"
+msgid "Content Portability"
+msgstr "Portabilidad de contenido"
 
 #: patterns/comparison-table.php:43
-msgid "Proprietary widgets & shortcodes"
-msgstr "Widgets y shortcodes propietarios"
+msgid "Proprietary widgets & lock-in"
+msgstr "Widgets propietarios y dependencia del proveedor"
 
 #: patterns/comparison-table.php:44
-msgid "100% native WordPress core blocks"
-msgstr "100 % bloques nativos del núcleo de WordPress"
+msgid "Open standards & native blocks"
+msgstr "Estándares abiertos y bloques nativos"
 
 #: patterns/comparison-table.php:47
 msgid "Typography & Privacy"
 msgstr "Tipografía y privacidad"
 
 #: patterns/comparison-table.php:48
-msgid "External CDN font requests"
-msgstr "Peticiones de fuentes a CDN externos"
+msgid "External third-party font CDNs"
+msgstr "CDN de fuentes externas de terceros"
 
 #: patterns/comparison-table.php:49
-msgid "Self-hosted SIL OFL variable .woff2 trio"
-msgstr "Trío de fuentes variables .woff2 SIL OFL autoalojadas"
+msgid "Self-hosted variable web fonts"
+msgstr "Fuentes web variables autoalojadas"
 
 #: patterns/comparison-table.php:52
-msgid "Light & Dark Modes"
-msgstr "Modos claro y oscuro"
+msgid "Appearance & Modes"
+msgstr "Apariencia y modos"
 
 #: patterns/comparison-table.php:53
-msgid "Extra plugin or flash on load"
-msgstr "Plugin adicional o parpadeo al cargar"
+msgid "Manual overrides or flash on load"
+msgstr "Anulaciones manuales o parpadeo al cargar"
 
 #: patterns/comparison-table.php:54
-msgid "Built-in FOUC-free switcher + Vibetiles ready"
-msgstr "Selector integrado sin FOUC + listo para Vibetiles"
+msgid "Instant light & dark token system"
+msgstr "Sistema instantáneo de tokens claro y oscuro"
 
 #: patterns/comparison-table.php:57
-msgid "Frontend Footprint"
-msgstr "Peso en la portada"
+msgid "Performance Budget"
+msgstr "Presupuesto de rendimiento"
 
 #: patterns/comparison-table.php:58
-msgid "Bundled CSS/JS loaded globally"
-msgstr "CSS/JS empaquetados cargados globalmente"
+msgid "Monolithic scripts loaded everywhere"
+msgstr "Scripts monolíticos cargados en todas partes"
 
 #: patterns/comparison-table.php:59
-msgid "Zero jQuery; scripts load conditionally only when needed"
-msgstr ""
-"Sin jQuery; los scripts se cargan condicionalmente solo cuando se necesitan"
+msgid "Conditional assets loaded only when needed"
+msgstr "Recursos condicionales cargados solo cuando se necesitan"
 
 #: patterns/cta-dark.php:22
 msgid "Ready When You Are"
@@ -1051,31 +635,19 @@ msgstr "Publica páginas más limpias."
 
 #: patterns/cta-dark.php:30
 msgid ""
-"Install FoA Cleaner in under a minute. Free, open-source GPLv2+, and built "
-"for WordPress Site Editor."
+"Start your next project with calm structure, crisp typography, and generous "
+"breathing room."
 msgstr ""
-"Instala FoA Cleaner en menos de un minuto. Gratuito, de código abierto "
-"GPLv2+ y creado para el editor del sitio de WordPress."
+"Comienza tu próximo proyecto con una estructura serena, tipografía nítida y "
+"amplio espacio visual."
 
 #: patterns/cta-dark.php:36
-msgid "Download FoA Cleaner"
-msgstr "Descargar FoA Cleaner"
+msgid "Get Started"
+msgstr "Comenzar"
 
 #: patterns/cta-dark.php:40
-msgid "View on GitHub"
-msgstr "Ver en GitHub"
-
-#: patterns/cv-header.php:24
-msgid "Jane Doe"
-msgstr "Jane Doe"
-
-#: patterns/cv-header.php:28
-msgid "Senior Backend Engineer"
-msgstr "Ingeniera Backend Sénior"
-
-#: patterns/cv-header.php:52
-msgid "Amsterdam, Netherlands · EU Citizen · 1 month notice · "
-msgstr "Ámsterdam, Países Bajos · Ciudadana de la UE · 1 mes de preaviso · "
+msgid "Learn More"
+msgstr "Saber más"
 
 #: patterns/faq-accordion.php:24
 msgid "FAQ"
@@ -1328,11 +900,11 @@ msgstr "Buscar en el sitio…"
 msgid "Back to home"
 msgstr "Volver al inicio"
 
-#: patterns/hidden-blog-header.php:21
+#: patterns/hidden-blog-header.php:24
 msgid "Writing"
 msgstr "Escritos"
 
-#: patterns/hidden-blog-header.php:26 patterns/hidden-front-page.php:28
+#: patterns/hidden-blog-header.php:30 patterns/hidden-front-page.php:28
 msgid "Journal"
 msgstr "Diario"
 
@@ -2058,20 +1630,22 @@ msgid "$0"
 msgstr "0 €"
 
 #: patterns/pricing.php:47
-msgid "For personal blogs, journals, and open-source documentation."
-msgstr "Para blogs personales, diarios y documentación de código abierto."
+msgid "For solo makers, personal workspaces, and early-stage projects."
+msgstr ""
+"Para creadores independientes, espacios de trabajo personales y proyectos en "
+"fase inicial."
 
 #: patterns/pricing.php:55
-msgid "All 10 core templates & 15 patterns"
-msgstr "Las 10 plantillas principales y 15 patrones"
+msgid "Up to 3 active workspaces"
+msgstr "Hasta 3 espacios de trabajo activos"
 
 #: patterns/pricing.php:58
-msgid "Built-in light & dark switcher"
-msgstr "Selector integrado de modo claro y oscuro"
+msgid "Real-time sync & version history"
+msgstr "Sincronización en tiempo real e historial de versiones"
 
 #: patterns/pricing.php:61
-msgid "Self-hosted Geist & DM Sans fonts"
-msgstr "Fuentes Geist y DM Sans autoalojadas"
+msgid "Community forum & email support"
+msgstr "Foro de la comunidad y soporte por correo electrónico"
 
 #: patterns/pricing.php:69
 msgid "Choose Starter"
@@ -2090,21 +1664,21 @@ msgid "$49"
 msgstr "49 €"
 
 #: patterns/pricing.php:98
-msgid "For growing SaaS teams and independent product studios."
+msgid "For growing product teams and independent design studios."
 msgstr ""
-"Para equipos SaaS en crecimiento y estudios de producto independientes."
+"Para equipos de producto en crecimiento y estudios de diseño independientes."
 
 #: patterns/pricing.php:106
 msgid "Everything in Starter"
 msgstr "Todo lo incluido en Inicial"
 
 #: patterns/pricing.php:109
-msgid "Curated Global Style Variations"
-msgstr "Variaciones de estilos globales seleccionadas"
+msgid "Unlimited projects & team seats"
+msgstr "Proyectos y puestos de equipo ilimitados"
 
 #: patterns/pricing.php:112
-msgid "Priority setup & migration guidance"
-msgstr "Asesoramiento prioritario de configuración y migración"
+msgid "Priority onboarding & API access"
+msgstr "Incorporación prioritaria y acceso a la API"
 
 #: patterns/pricing.php:120
 msgid "Choose Studio"
@@ -2119,20 +1693,22 @@ msgid "Custom"
 msgstr "A medida"
 
 #: patterns/pricing.php:142
-msgid "For multi-brand publishing networks and bespoke design systems."
-msgstr "Para redes editoriales multimarca y sistemas de diseño a medida."
+msgid "For multi-brand organizations with custom compliance needs."
+msgstr ""
+"Para organizaciones multimarca con necesidades de cumplimiento "
+"personalizadas."
 
 #: patterns/pricing.php:150
-msgid "Unlimited multisite deployments"
-msgstr "Despliegues multisitio ilimitados"
+msgid "Single sign-on & audit logs"
+msgstr "Inicio de sesión único y registros de auditoría"
 
 #: patterns/pricing.php:153
-msgid "Custom pattern library workshops"
-msgstr "Talleres de biblioteca de patrones a medida"
+msgid "Dedicated environment & SLA"
+msgstr "Entorno dedicado y SLA"
 
 #: patterns/pricing.php:156
-msgid "Dedicated performance & WCAG audits"
-msgstr "Auditorías dedicadas de rendimiento y WCAG"
+msgid "Quarterly architecture reviews"
+msgstr "Revisiones trimestrales de arquitectura"
 
 #: patterns/pricing.php:164
 msgid "Contact sales"
@@ -2209,16 +1785,16 @@ msgstr ""
 "permanezcan limpias, rápidas e intactas en cada futura actualización."
 
 #: patterns/pull-quote.php:20
-msgid "Elena Kovacs · Principal Designer at Northwind"
-msgstr "Elena Kovacs · Diseñadora principal en Northwind"
-
-#: patterns/pull-quote.php:20
 msgid ""
 "Good typography is invisible until you remove the noise around it — then the "
 "writing carries the entire page."
 msgstr ""
 "La buena tipografía es invisible hasta que eliminas el ruido que la rodea; "
 "entonces el texto sostiene toda la página."
+
+#: patterns/pull-quote.php:20
+msgid "Elena Kovacs · Principal Designer at Northwind"
+msgstr "Elena Kovacs · Diseñadora principal en Northwind"
 
 #: patterns/spec-strip.php:24
 msgid "Architecture"

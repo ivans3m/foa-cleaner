@@ -2,14 +2,17 @@
 /**
  * Admin UI integration for FoA Cleaner Extended.
  *
- * When the FoA Cleaner theme is active:
+ * When the FoA Cleaner theme (or a child theme of FoA Cleaner) is active:
  * - Renames Appearance → FoA Cleaner to Appearance → FoA Cleaner Extended via theme filters.
  * - Adds an "Extended" tab to the theme settings page housing the CV Page Builder
  *   and Markdown MIME status.
  *
  * When another theme is active:
- * - Provides a standalone Appearance → FoA Cleaner Extended screen so the plugin
- *   remains usable independently.
+ * - Theme-dependent features (CV / Resume template & styles, CV Page Builder) are
+ *   automatically turned off.
+ * - Provides a standalone Appearance → FoA Cleaner Extended screen explaining the
+ *   paused theme-dependent features while showing the active theme-independent
+ *   Markdown Media Uploads status.
  *
  * @package FoA_Cleaner_Extended
  * @since   1.0.0
@@ -18,6 +21,24 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+/**
+ * Register FoA Cleaner theme settings tab & title filters only when
+ * FoA Cleaner (or a child theme of FoA Cleaner) is active.
+ *
+ * @since 1.0.0
+ */
+function foa_cleaner_ext_register_theme_admin_hooks(): void {
+	if ( ! foa_cleaner_ext_is_theme_active() ) {
+		return;
+	}
+
+	add_filter( 'foa_cleaner_admin_menu_title', 'foa_cleaner_ext_admin_menu_title' );
+	add_filter( 'foa_cleaner_admin_page_title', 'foa_cleaner_ext_admin_page_title' );
+	add_filter( 'foa_cleaner_admin_tabs', 'foa_cleaner_ext_register_admin_tab' );
+	add_action( 'foa_cleaner_admin_tab_extended', 'foa_cleaner_ext_render_extended_tab' );
+}
+add_action( 'after_setup_theme', 'foa_cleaner_ext_register_theme_admin_hooks', 20 );
 
 /**
  * Rename Appearance → FoA Cleaner menu item to FoA Cleaner Extended while active.
@@ -29,7 +50,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 function foa_cleaner_ext_admin_menu_title(): string {
 	return __( 'FoA Cleaner Extended', 'foa-cleaner-extended' );
 }
-add_filter( 'foa_cleaner_admin_menu_title', 'foa_cleaner_ext_admin_menu_title' );
 
 /**
  * Rename Appearance → FoA Cleaner page heading to FoA Cleaner Extended while active.
@@ -41,7 +61,6 @@ add_filter( 'foa_cleaner_admin_menu_title', 'foa_cleaner_ext_admin_menu_title' )
 function foa_cleaner_ext_admin_page_title(): string {
 	return __( 'FoA Cleaner Extended', 'foa-cleaner-extended' );
 }
-add_filter( 'foa_cleaner_admin_page_title', 'foa_cleaner_ext_admin_page_title' );
 
 /**
  * Register the Extended tab on the FoA Cleaner settings screen.
@@ -55,21 +74,14 @@ function foa_cleaner_ext_register_admin_tab( array $tabs ): array {
 	$tabs['extended'] = __( 'Extended', 'foa-cleaner-extended' );
 	return $tabs;
 }
-add_filter( 'foa_cleaner_admin_tabs', 'foa_cleaner_ext_register_admin_tab' );
 
 /**
- * Render the Extended tab contents (CV Page Builder + Markdown MIME status).
+ * Render the Markdown Media Uploads status panel (theme-independent).
  *
  * @since 1.0.0
  */
-function foa_cleaner_ext_render_extended_tab(): void {
-	if ( ! current_user_can( 'edit_theme_options' ) ) {
-		return;
-	}
-
+function foa_cleaner_ext_render_markdown_mimes_panel(): void {
 	$md_allowed = foa_cleaner_ext_is_markdown_upload_allowed();
-
-	foa_cleaner_ext_render_cv_builder_panel();
 	?>
 	<section class="foa-admin-panel" aria-labelledby="foa-ext-mime-heading">
 		<div class="foa-admin-panel__header">
@@ -82,22 +94,41 @@ function foa_cleaner_ext_render_extended_tab(): void {
 				<?php endif; ?>
 			</div>
 			<p class="foa-admin-panel__subtitle">
-				<?php esc_html_e( 'Allows authorized editors to upload plain-text UTF-8 .md and .markdown files directly into the WordPress Media Library.', 'foa-cleaner-extended' ); ?>
+				<?php esc_html_e( 'Allows authorized editors to upload plain-text UTF-8 .md and .markdown files directly into the WordPress Media Library. Works with any active theme.', 'foa-cleaner-extended' ); ?>
 			</p>
 		</div>
 	</section>
 	<?php
-	foa_cleaner_ext_render_cv_upload_modal();
 }
-add_action( 'foa_cleaner_admin_tab_extended', 'foa_cleaner_ext_render_extended_tab' );
 
 /**
- * Standalone fallback admin page if FoA Cleaner theme is not currently active.
+ * Render the Extended tab contents (CV Page Builder + Markdown MIME status).
+ *
+ * @since 1.0.0
+ */
+function foa_cleaner_ext_render_extended_tab(): void {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+
+	if ( foa_cleaner_ext_is_theme_active() && function_exists( 'foa_cleaner_ext_render_cv_builder_panel' ) ) {
+		foa_cleaner_ext_render_cv_builder_panel();
+	}
+
+	foa_cleaner_ext_render_markdown_mimes_panel();
+
+	if ( foa_cleaner_ext_is_theme_active() && function_exists( 'foa_cleaner_ext_render_cv_upload_modal' ) ) {
+		foa_cleaner_ext_render_cv_upload_modal();
+	}
+}
+
+/**
+ * Standalone fallback admin page if FoA Cleaner (or a child theme) is not currently active.
  *
  * @since 1.0.0
  */
 function foa_cleaner_ext_fallback_menu(): void {
-	if ( function_exists( 'foa_cleaner_add_options_page' ) ) {
+	if ( foa_cleaner_ext_is_theme_active() && function_exists( 'foa_cleaner_add_options_page' ) ) {
 		return;
 	}
 
@@ -120,10 +151,63 @@ function foa_cleaner_ext_render_fallback_page(): void {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
+
+	$theme_installed = foa_cleaner_ext_is_theme_installed();
+	$themes_url      = $theme_installed || ! current_user_can( 'install_themes' )
+		? admin_url( 'themes.php' )
+		: add_query_arg( array( 'search' => 'FoA Cleaner' ), admin_url( 'theme-install.php' ) );
+	$cta_label       = $theme_installed
+		? __( 'Activate FoA Cleaner in Themes', 'foa-cleaner-extended' )
+		: __( 'Install FoA Cleaner Theme', 'foa-cleaner-extended' );
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'FoA Cleaner Extended', 'foa-cleaner-extended' ); ?></h1>
-		<?php foa_cleaner_ext_render_extended_tab(); ?>
+
+		<section class="foa-admin-panel foa-theme-inactive-panel" aria-labelledby="foa-ext-theme-req-heading">
+			<div class="foa-admin-panel__header">
+				<div class="foa-cv-panel__title-row">
+					<h2 id="foa-ext-theme-req-heading" class="foa-admin-panel__title">
+						<?php esc_html_e( 'Theme-Dependent Features Paused', 'foa-cleaner-extended' ); ?>
+					</h2>
+					<span class="foa-plugin-badge is-draft">
+						<?php
+						echo $theme_installed
+							? esc_html__( 'FoA Cleaner Inactive', 'foa-cleaner-extended' )
+							: esc_html__( 'FoA Cleaner Not Installed', 'foa-cleaner-extended' );
+						?>
+					</span>
+				</div>
+				<p class="foa-admin-panel__subtitle">
+					<?php
+					esc_html_e(
+						'Features that rely on the FoA Cleaner design system and block templates are automatically disabled until FoA Cleaner (or a child theme of FoA Cleaner) is active.',
+						'foa-cleaner-extended'
+					);
+					?>
+				</p>
+			</div>
+
+			<ul class="foa-ext-paused-list">
+				<li>
+					<strong><?php esc_html_e( 'CV / Resume Block Template, Pattern & Styles', 'foa-cleaner-extended' ); ?></strong>
+					— <?php esc_html_e( 'Requires FoA Cleaner template parts, design tokens, and block styles.', 'foa-cleaner-extended' ); ?>
+				</li>
+				<li>
+					<strong><?php esc_html_e( 'CV Page Builder (cv-md/1.1)', 'foa-cleaner-extended' ); ?></strong>
+					— <?php esc_html_e( 'Generates pages targeting the CV / Resume template and FoA Cleaner styles. Existing CV pages remain standard readable core blocks.', 'foa-cleaner-extended' ); ?>
+				</li>
+			</ul>
+
+			<?php if ( current_user_can( 'switch_themes' ) ) : ?>
+				<p class="foa-ext-theme-actions">
+					<a href="<?php echo esc_url( $themes_url ); ?>" class="button button-primary">
+						<?php echo esc_html( $cta_label ); ?>
+					</a>
+				</p>
+			<?php endif; ?>
+		</section>
+
+		<?php foa_cleaner_ext_render_markdown_mimes_panel(); ?>
 	</div>
 	<?php
 }
@@ -146,6 +230,11 @@ function foa_cleaner_ext_enqueue_admin_assets( string $hook_suffix ): void {
 		array(),
 		foa_cleaner_ext_asset_version( 'assets/css/admin.css' )
 	);
+
+	// CV Page Builder script is only needed when FoA Cleaner (or a child theme) is active.
+	if ( ! foa_cleaner_ext_is_theme_active() ) {
+		return;
+	}
 
 	wp_enqueue_script(
 		'foa-cleaner-ext-admin',
