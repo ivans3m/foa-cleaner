@@ -269,7 +269,8 @@ function foa_cleaner_focus_toggle_markup(): string {
 }
 
 /**
- * Print the 1px reading progress bar and Focus Mode exit pill on single posts.
+ * Print the 1px reading progress bar, Focus Mode floating bar, and Reading
+ * Preferences micro-popover on single posts.
  *
  * @since 0.1.0
  */
@@ -279,9 +280,43 @@ function foa_cleaner_single_post_reading_chrome(): void {
 	}
 
 	echo '<div class="foa-reading-progress" aria-hidden="true"><div class="foa-reading-progress__bar"></div></div>';
-	echo '<button type="button" class="foa-focus-exit" data-foa-focus-exit aria-label="' . esc_attr__( 'Exit focus mode', 'foa-cleaner' ) . '">'
-		. foa_cleaner_icon( 'minimize-2', array( 'width' => '14', 'height' => '14' ) ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper.
-		. '<span>' . esc_html__( 'Exit focus', 'foa-cleaner' ) . '</span></button>';
+	?>
+	<div class="foa-focus-bar" data-foa-focus-bar>
+		<div class="foa-reading-prefs" id="foa-reading-prefs" role="region" aria-label="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>" hidden>
+			<div class="foa-reading-prefs__row">
+				<span class="foa-reading-prefs__label"><?php esc_html_e( 'Width', 'foa-cleaner' ); ?></span>
+				<div class="foa-reading-prefs__group" role="group" aria-label="<?php esc_attr_e( 'Line measure', 'foa-cleaner' ); ?>">
+					<button type="button" class="foa-reading-prefs__btn" data-foa-pref-measure="narrow" aria-pressed="false"><?php esc_html_e( 'Narrow', 'foa-cleaner' ); ?></button>
+					<button type="button" class="foa-reading-prefs__btn is-active" data-foa-pref-measure="standard" aria-pressed="true"><?php esc_html_e( 'Standard', 'foa-cleaner' ); ?></button>
+				</div>
+			</div>
+			<div class="foa-reading-prefs__row">
+				<span class="foa-reading-prefs__label"><?php esc_html_e( 'Size', 'foa-cleaner' ); ?></span>
+				<div class="foa-reading-prefs__group" role="group" aria-label="<?php esc_attr_e( 'Text size', 'foa-cleaner' ); ?>">
+					<button type="button" class="foa-reading-prefs__btn" data-foa-pref-size="sm" aria-pressed="false" aria-label="<?php esc_attr_e( 'Smaller text', 'foa-cleaner' ); ?>">A−</button>
+					<button type="button" class="foa-reading-prefs__btn is-active" data-foa-pref-size="md" aria-pressed="true" aria-label="<?php esc_attr_e( 'Default text size', 'foa-cleaner' ); ?>">A</button>
+					<button type="button" class="foa-reading-prefs__btn" data-foa-pref-size="lg" aria-pressed="false" aria-label="<?php esc_attr_e( 'Larger text', 'foa-cleaner' ); ?>">A+</button>
+				</div>
+			</div>
+			<div class="foa-reading-prefs__row">
+				<span class="foa-reading-prefs__label"><?php esc_html_e( 'Type', 'foa-cleaner' ); ?></span>
+				<div class="foa-reading-prefs__group" role="group" aria-label="<?php esc_attr_e( 'Typeface', 'foa-cleaner' ); ?>">
+					<button type="button" class="foa-reading-prefs__btn is-active" data-foa-pref-font="sans" aria-pressed="true"><?php esc_html_e( 'Sans', 'foa-cleaner' ); ?></button>
+					<button type="button" class="foa-reading-prefs__btn" data-foa-pref-font="serif" aria-pressed="false"><?php esc_html_e( 'Serif', 'foa-cleaner' ); ?></button>
+				</div>
+			</div>
+		</div>
+
+		<button type="button" class="foa-focus-prefs-toggle" data-foa-reading-prefs-toggle aria-expanded="false" aria-controls="foa-reading-prefs" aria-label="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>" title="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>">
+			<span>Aa</span>
+		</button>
+
+		<button type="button" class="foa-focus-exit" data-foa-focus-exit aria-label="<?php esc_attr_e( 'Exit focus mode', 'foa-cleaner' ); ?>">
+			<?php echo foa_cleaner_icon( 'minimize-2', array( 'width' => '14', 'height' => '14' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?>
+			<span><?php esc_html_e( 'Exit focus', 'foa-cleaner' ); ?></span>
+		</button>
+	</div>
+	<?php
 }
 add_action( 'wp_body_open', 'foa_cleaner_single_post_reading_chrome' );
 

@@ -98,7 +98,11 @@ html[dir="rtl"] .woocommerce table.shop_table thead th,
 html[dir="rtl"] .woocommerce table.shop_attributes th,
 html[dir="rtl"] .woocommerce div.product form.cart table.variations th label,
 html[dir="rtl"] .woocommerce ul.order_details li,
-html[dir="rtl"] .woocommerce-account fieldset legend {
+html[dir="rtl"] .woocommerce-account fieldset legend,
+html[dir="rtl"] .foa-changelog-date,
+html[dir="rtl"] .foa-changelog-group-label,
+html[dir="rtl"] .foa-reading-prefs__label,
+html[dir="rtl"] .wp-lightbox-overlay figcaption {
 	letter-spacing: 0;
 }
 

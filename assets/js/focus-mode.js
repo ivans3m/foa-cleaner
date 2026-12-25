@@ -10,6 +10,7 @@
 	'use strict';
 
 	const SESSION_KEY = 'foa-cleaner-focus-mode';
+	const PREFS_KEY = 'foa-cleaner-reading-prefs';
 	const root = document.documentElement;
 	const labels = Object.assign(
 		{
@@ -43,11 +44,133 @@
 
 	let refreshProgress = function () {};
 
+	function readPrefs() {
+		var defaults = { measure: 'standard', size: 'md', font: 'sans' };
+		try {
+			var raw = window.localStorage.getItem( PREFS_KEY );
+			if ( ! raw ) {
+				return defaults;
+			}
+			var parsed = JSON.parse( raw );
+			return {
+				measure: parsed && parsed.measure === 'narrow' ? 'narrow' : 'standard',
+				size: parsed && ( parsed.size === 'sm' || parsed.size === 'lg' ) ? parsed.size : 'md',
+				font: parsed && parsed.font === 'serif' ? 'serif' : 'sans',
+			};
+		} catch ( err ) {
+			return defaults;
+		}
+	}
+
+	function writePrefs( prefs ) {
+		try {
+			window.localStorage.setItem( PREFS_KEY, JSON.stringify( prefs ) );
+		} catch ( err ) {
+			// Ignore storage restrictions.
+		}
+	}
+
+	function applyReadingPrefs( prefs ) {
+		if ( prefs.measure === 'narrow' ) {
+			root.setAttribute( 'data-foa-read-measure', 'narrow' );
+		} else {
+			root.removeAttribute( 'data-foa-read-measure' );
+		}
+
+		if ( prefs.size === 'sm' || prefs.size === 'lg' ) {
+			root.setAttribute( 'data-foa-read-size', prefs.size );
+		} else {
+			root.removeAttribute( 'data-foa-read-size' );
+		}
+
+		if ( prefs.font === 'serif' ) {
+			root.setAttribute( 'data-foa-read-font', 'serif' );
+		} else {
+			root.removeAttribute( 'data-foa-read-font' );
+		}
+
+		var map = [
+			{ attr: 'data-foa-pref-measure', val: prefs.measure },
+			{ attr: 'data-foa-pref-size', val: prefs.size },
+			{ attr: 'data-foa-pref-font', val: prefs.font },
+		];
+		map.forEach( function ( item ) {
+			document.querySelectorAll( '[' + item.attr + ']' ).forEach( function ( btn ) {
+				var active = btn.getAttribute( item.attr ) === item.val;
+				btn.classList.toggle( 'is-active', active );
+				btn.setAttribute( 'aria-pressed', active ? 'true' : 'false' );
+			} );
+		} );
+	}
+
+	function closePrefsPopover() {
+		var popover = document.getElementById( 'foa-reading-prefs' );
+		var toggle = document.querySelector( '[data-foa-reading-prefs-toggle]' );
+		if ( popover ) {
+			popover.setAttribute( 'hidden', '' );
+		}
+		if ( toggle ) {
+			toggle.setAttribute( 'aria-expanded', 'false' );
+		}
+	}
+
+	function initReadingPrefs() {
+		var popover = document.getElementById( 'foa-reading-prefs' );
+		var toggle = document.querySelector( '[data-foa-reading-prefs-toggle]' );
+		if ( ! popover || ! toggle ) {
+			return;
+		}
+
+		var prefs = readPrefs();
+		applyReadingPrefs( prefs );
+
+		toggle.addEventListener( 'click', function ( event ) {
+			event.stopPropagation();
+			var isOpen = ! popover.hasAttribute( 'hidden' );
+			if ( isOpen ) {
+				closePrefsPopover();
+			} else {
+				popover.removeAttribute( 'hidden' );
+				toggle.setAttribute( 'aria-expanded', 'true' );
+			}
+		} );
+
+		popover.addEventListener( 'click', function ( event ) {
+			if ( ! ( event.target instanceof Element ) ) {
+				return;
+			}
+			var btn = event.target.closest( '[data-foa-pref-measure], [data-foa-pref-size], [data-foa-pref-font]' );
+			if ( ! btn ) {
+				return;
+			}
+			if ( btn.hasAttribute( 'data-foa-pref-measure' ) ) {
+				prefs.measure = btn.getAttribute( 'data-foa-pref-measure' ) || 'standard';
+			} else if ( btn.hasAttribute( 'data-foa-pref-size' ) ) {
+				prefs.size = btn.getAttribute( 'data-foa-pref-size' ) || 'md';
+			} else if ( btn.hasAttribute( 'data-foa-pref-font' ) ) {
+				prefs.font = btn.getAttribute( 'data-foa-pref-font' ) || 'sans';
+			}
+			writePrefs( prefs );
+			applyReadingPrefs( prefs );
+			window.requestAnimationFrame( refreshProgress );
+		} );
+
+		document.addEventListener( 'click', function ( event ) {
+			if ( popover.hasAttribute( 'hidden' ) || ! ( event.target instanceof Node ) ) {
+				return;
+			}
+			if ( ! popover.contains( event.target ) && ! toggle.contains( event.target ) ) {
+				closePrefsPopover();
+			}
+		} );
+	}
+
 	function applyFocusMode( active ) {
 		if ( active ) {
 			root.setAttribute( 'data-foa-focus', 'on' );
 		} else {
 			root.removeAttribute( 'data-foa-focus' );
+			closePrefsPopover();
 		}
 
 		const toggles = document.querySelectorAll( '[data-foa-focus-toggle]' );
@@ -106,6 +229,15 @@
 			if ( document.querySelector( '.wp-lightbox-overlay.active, dialog[open]' ) ) {
 				return;
 			}
+			var popover = document.getElementById( 'foa-reading-prefs' );
+			if ( popover && ! popover.hasAttribute( 'hidden' ) ) {
+				closePrefsPopover();
+				var prefsToggle = document.querySelector( '[data-foa-reading-prefs-toggle]' );
+				if ( prefsToggle && typeof prefsToggle.focus === 'function' ) {
+					prefsToggle.focus();
+				}
+				return;
+			}
 			writeFocusState( false );
 			applyFocusMode( false );
 			restoreFocusToToggle();
@@ -152,6 +284,7 @@
 	}
 
 	function init() {
+		initReadingPrefs();
 		initFocusMode();
 		initProgressBar();
 	}

@@ -81,9 +81,21 @@
 		} );
 	}
 
+	function syncThemeColorMeta() {
+		var meta = document.querySelector( 'meta[name="theme-color"]' );
+		if ( ! meta ) {
+			return;
+		}
+		var bg = window.getComputedStyle( root ).getPropertyValue( '--wp--preset--color--base' ).trim();
+		if ( bg ) {
+			meta.setAttribute( 'content', bg );
+		}
+	}
+
 	function applyMode( mode ) {
 		root.setAttribute( 'data-foa-theme', mode );
 		syncButtons( mode );
+		syncThemeColorMeta();
 	}
 
 	function toggleMode() {

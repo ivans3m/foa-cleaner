@@ -96,14 +96,22 @@ body.admin-bar .foa-reading-progress {
 	display: none;
 }
 
-/* Floating exit pill (shown only when Focus Mode is active) */
-.foa-focus-exit {
+/* Floating Focus Mode controls bar (shown only when Focus Mode is active) */
+.foa-focus-bar {
 	position: fixed;
 	bottom: 1.5rem;
 	inset-inline-end: 1.5rem;
 	z-index: 950;
 	display: none;
 	align-items: center;
+	gap: 0.5rem;
+}
+
+.foa-focus-prefs-toggle,
+.foa-focus-exit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	gap: 0.5rem;
 	padding: 0.5625rem 1rem;
 	border: 1px solid var(--foa-border-strong);
@@ -115,15 +123,99 @@ body.admin-bar .foa-reading-progress {
 	font-weight: 500;
 	box-shadow: var(--foa-shadow-elevated);
 	cursor: pointer;
-	transition: transform var(--foa-transition), border-color var(--foa-transition), background-color var(--foa-transition);
+	transition: transform var(--foa-transition), border-color var(--foa-transition), background-color var(--foa-transition), color var(--foa-transition);
 }
 
+.foa-focus-prefs-toggle {
+	padding-inline: 0.875rem;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: 0.8125rem;
+}
+
+.foa-focus-prefs-toggle:hover,
 .foa-focus-exit:hover {
 	background-color: var(--foa-surface);
 }
 
+.foa-focus-prefs-toggle[aria-expanded="true"] {
+	border-color: var(--foa-accent);
+	color: var(--foa-accent);
+}
+
+.foa-focus-prefs-toggle:active,
 .foa-focus-exit:active {
 	transform: scale(0.97);
+}
+
+/* Reading Preferences micro-popover */
+.foa-reading-prefs {
+	position: absolute;
+	bottom: calc(100% + 0.625rem);
+	inset-inline-end: 0;
+	width: 15.75rem;
+	padding: 0.875rem;
+	border: 1px solid var(--foa-border-strong);
+	border-radius: var(--foa-radius-card);
+	background-color: var(--foa-bg);
+	color: var(--foa-text);
+	box-shadow: var(--foa-shadow-elevated);
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+}
+
+.foa-reading-prefs[hidden] {
+	display: none;
+}
+
+.foa-reading-prefs__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.foa-reading-prefs__label {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--foa-text-muted);
+}
+
+.foa-reading-prefs__group {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.1875rem;
+	padding: 0.1875rem;
+	border: 1px solid var(--foa-border);
+	border-radius: var(--foa-radius-control);
+	background-color: var(--foa-surface);
+}
+
+.foa-reading-prefs__btn {
+	appearance: none;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--foa-text-secondary);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.2;
+	padding: 0.3125rem 0.5625rem;
+	cursor: pointer;
+	transition: background-color var(--foa-transition), color var(--foa-transition), border-color var(--foa-transition);
+}
+
+.foa-reading-prefs__btn:hover {
+	color: var(--foa-text);
+}
+
+.foa-reading-prefs__btn.is-active {
+	background-color: var(--foa-bg);
+	border-color: var(--foa-border-strong);
+	color: var(--foa-text);
 }
 
 /* Active Focus Mode state */
@@ -153,14 +245,33 @@ body.admin-bar .foa-reading-progress {
 	color: var(--foa-accent);
 }
 
-:root[data-foa-focus="on"] .foa-focus-exit {
+:root[data-foa-focus="on"] .foa-focus-bar {
 	display: inline-flex;
+}
+
+/* Focus Mode Reading Preferences overrides */
+:root[data-foa-focus="on"][data-foa-read-measure="narrow"] .foa-single-article > :not(.alignwide):not(.alignfull),
+:root[data-foa-focus="on"][data-foa-read-measure="narrow"] .foa-article-content > :not(.alignwide):not(.alignfull) {
+	max-width: 60ch;
+}
+
+:root[data-foa-focus="on"][data-foa-read-size="sm"] .foa-article-content {
+	font-size: 0.9375rem;
+}
+
+:root[data-foa-focus="on"][data-foa-read-size="lg"] .foa-article-content {
+	font-size: 1.1875rem;
+	line-height: 1.72;
+}
+
+:root[data-foa-focus="on"][data-foa-read-font="serif"] .foa-article-content {
+	font-family: "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, "Times New Roman", serif;
 }
 
 @media print {
 	.foa-reading-progress,
 	.foa-focus-toggle,
-	.foa-focus-exit {
+	.foa-focus-bar {
 		display: none !important;
 	}
 }

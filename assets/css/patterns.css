@@ -948,6 +948,59 @@
 	transform: scale(1.02);
 }
 
+/* Changelog / Release Notes Timeline */
+.foa-changelog-entry {
+	border-top: 1px solid var(--foa-border);
+	padding-block: var(--wp--preset--spacing--xl);
+}
+
+.foa-changelog-entry:last-child {
+	border-bottom: 1px solid var(--foa-border);
+}
+
+.foa-changelog-meta {
+	position: sticky;
+	top: 6rem;
+}
+
+.foa-changelog-date {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--xs);
+	letter-spacing: 0.04em;
+	color: var(--foa-text-muted);
+	margin: 0.5rem 0 0;
+}
+
+.foa-changelog-group-label {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.6875rem;
+	font-weight: 600;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--foa-text-muted);
+	margin: var(--wp--preset--spacing--md) 0 0.5rem;
+}
+
+.foa-changelog-list {
+	margin: 0;
+	padding-inline-start: 1.15rem;
+	color: var(--foa-text-secondary);
+}
+
+.foa-changelog-list li {
+	margin-bottom: 0.375rem;
+}
+
+.foa-changelog-list li strong {
+	color: var(--foa-text);
+}
+
+@media (max-width: 781px) {
+	.foa-changelog-meta {
+		position: static;
+	}
+}
+
 /* --------------------------------------------------------------------------
  * 8. Responsive Section Refinements
  * -------------------------------------------------------------------------- */

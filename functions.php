@@ -40,6 +40,7 @@ $foa_cleaner_includes = array(
 	'inc/pattern-categories.php',
 	'inc/reading-features.php',
 	'inc/toc.php',
+	'inc/search-modal.php',
 	'inc/woocommerce.php',
 );
 
@@ -106,6 +107,12 @@ function foa_cleaner_early_head_script(): void {
 	$motion_enabled    = foa_cleaner_is_motion_enabled();
 	$variation_is_dark = foa_cleaner_active_variation_is_dark();
 	$accent_palette    = foa_cleaner_get_dark_accent_tokens();
+	$base_color        = foa_cleaner_resolve_palette_color( 'base' );
+	$light_theme_color = ( ! $variation_is_dark && '' !== $base_color ) ? $base_color : '#FFFFFF';
+	$dark_theme_color  = ( $variation_is_dark && '' !== $base_color ) ? $base_color : '#0F0E0C';
+	$initial_meta      = $variation_is_dark ? $dark_theme_color : $light_theme_color;
+
+	echo '<meta name="theme-color" content="' . esc_attr( $initial_meta ) . '">' . "\n";
 
 	$lines = array(
 		'(function(){',
@@ -136,11 +143,14 @@ function foa_cleaner_early_head_script(): void {
 
 	if ( ! $vibetiles_active ) {
 		$lines[] = 'var def=' . wp_json_encode( $default_mode ) . ';';
+		$lines[] = 'var tcLight=' . wp_json_encode( $light_theme_color ) . ';';
+		$lines[] = 'var tcDark=' . wp_json_encode( $dark_theme_color ) . ';';
 		$lines[] = 'root.setAttribute("data-foa-default-theme",def);';
 		$lines[] = 'var saved=null;try{saved=localStorage.getItem("foa-cleaner-theme");}catch(e){}';
 		$lines[] = 'var fallback=def==="auto"?(root.getAttribute("data-foa-variation-scheme")==="dark"?"dark":"light"):(def==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):def);';
 		$lines[] = 'var mode=(saved==="dark"||saved==="light")?saved:fallback;';
 		$lines[] = 'root.setAttribute("data-foa-theme",mode);';
+		$lines[] = 'var mc=document.querySelector(\'meta[name="theme-color"]\');if(mc){mc.setAttribute("content",mode==="dark"?tcDark:tcLight);}';
 	}
 
 	$lines[] = '})();';

@@ -920,3 +920,58 @@ body:not(.block-editor-page) .foa-author-box:not(:has(.wp-block-post-author)) {
 body:has(.foa-site-header .is-menu-open) .architrave-panel-opener {
 	display: none !important;
 }
+
+/* --------------------------------------------------------------------------
+ * 12. Native Core Image Lightbox Polish (EXIF-Style Clean Frame)
+ * -------------------------------------------------------------------------- */
+
+.wp-lightbox-overlay .scrim {
+	background-color: color-mix(in srgb, var(--foa-bg) 94%, transparent) !important;
+	backdrop-filter: blur(18px) saturate(140%);
+	-webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.wp-lightbox-overlay .close-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 1px solid var(--foa-border-strong) !important;
+	border-radius: var(--foa-radius-control) !important;
+	background-color: var(--foa-bg) !important;
+	color: var(--foa-text) !important;
+	box-shadow: var(--foa-shadow-card);
+	transition: background-color var(--foa-transition), border-color var(--foa-transition), color var(--foa-transition);
+}
+
+.wp-lightbox-overlay .close-button:hover {
+	background-color: var(--foa-surface) !important;
+	border-color: var(--foa-text) !important;
+}
+
+.wp-lightbox-overlay .close-button svg {
+	fill: currentColor !important;
+}
+
+.wp-lightbox-overlay .lightbox-image-container img {
+	border-radius: var(--foa-radius-card);
+	border: 1px solid var(--foa-border);
+	box-shadow: var(--foa-shadow-elevated);
+}
+
+.wp-lightbox-overlay figcaption {
+	margin-top: var(--wp--preset--spacing--sm);
+	padding: 0.5rem 0.875rem;
+	border: 1px solid var(--foa-border);
+	border-radius: var(--foa-radius-pill);
+	background-color: var(--foa-surface);
+	color: var(--foa-text-secondary) !important;
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--xs);
+	letter-spacing: 0.03em;
+	width: fit-content;
+	max-width: min(44rem, 90vw);
+	margin-inline: auto;
+	text-align: center;
+}

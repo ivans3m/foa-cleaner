@@ -25,9 +25,10 @@ define( 'FOA_CLEANER_OPTION_KEY', 'foa_cleaner_options' );
  */
 function foa_cleaner_option_defaults(): array {
 	return array(
-		'default_color_mode' => 'auto',
-		'enable_motion'      => true,
-		'toc_mode'           => 'long',
+		'default_color_mode'  => 'auto',
+		'enable_motion'       => true,
+		'toc_mode'            => 'long',
+		'enable_search_modal' => true,
 	);
 }
 
@@ -326,6 +327,27 @@ function foa_cleaner_get_toc_mode(): string {
 }
 
 /**
+ * Check whether the keyboard command-style search modal (`/` or `Cmd/Ctrl+K`) is enabled.
+ *
+ * @since 1.1.0
+ *
+ * @return bool True when enabled.
+ */
+function foa_cleaner_is_search_modal_enabled(): bool {
+	$options = foa_cleaner_get_options();
+	$enabled = ! empty( $options['enable_search_modal'] );
+
+	/**
+	 * Filter whether FoA Cleaner enables the keyboard shortcut search modal.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param bool $enabled Default true.
+	 */
+	return (bool) apply_filters( 'foa_cleaner_enable_search_modal', $enabled );
+}
+
+/**
  * Check whether optional Jetpack Portfolio support is currently active.
  *
  * Read-only check against declared `jetpack-portfolio` theme support and
@@ -370,9 +392,10 @@ function foa_cleaner_sanitize_options( $input ): array {
 	$toc_mode    = isset( $input['toc_mode'] ) ? sanitize_key( (string) $input['toc_mode'] ) : $defaults['toc_mode'];
 
 	return array(
-		'default_color_mode' => in_array( $mode, $allowed_modes, true ) ? $mode : $defaults['default_color_mode'],
-		'enable_motion'      => ! empty( $input['enable_motion'] ),
-		'toc_mode'           => in_array( $toc_mode, $allowed_toc, true ) ? $toc_mode : $defaults['toc_mode'],
+		'default_color_mode'  => in_array( $mode, $allowed_modes, true ) ? $mode : $defaults['default_color_mode'],
+		'enable_motion'       => ! empty( $input['enable_motion'] ),
+		'toc_mode'            => in_array( $toc_mode, $allowed_toc, true ) ? $toc_mode : $defaults['toc_mode'],
+		'enable_search_modal' => ! empty( $input['enable_search_modal'] ),
 	);
 }
 
@@ -424,6 +447,15 @@ function foa_cleaner_register_settings(): void {
 		'foa-cleaner-options',
 		'foa_cleaner_general_section',
 		array( 'label_for' => 'foa-cleaner-toc-mode' )
+	);
+
+	add_settings_field(
+		'foa_cleaner_enable_search_modal',
+		__( 'Quick Search Shortcut', 'foa-cleaner' ),
+		'foa_cleaner_render_search_modal_field',
+		'foa-cleaner-options',
+		'foa_cleaner_general_section',
+		array( 'label_for' => 'foa-cleaner-enable-search-modal' )
 	);
 
 	add_settings_section(
@@ -560,6 +592,24 @@ function foa_cleaner_render_toc_mode_field(): void {
 	}
 	echo '</select>';
 	echo '<p class="description">' . esc_html__( 'Automatically generates an H2/H3 Table of Contents on single blog posts: sticky margin rail on wide desktops (1520px+) and collapsible card on smaller screens.', 'foa-cleaner' ) . '</p>';
+}
+
+/**
+ * Render the Quick Search Shortcut checkbox control.
+ *
+ * @since 1.1.0
+ */
+function foa_cleaner_render_search_modal_field(): void {
+	$options = foa_cleaner_get_options();
+	$checked = ! empty( $options['enable_search_modal'] );
+
+	printf(
+		'<label for="foa-cleaner-enable-search-modal"><input type="checkbox" id="foa-cleaner-enable-search-modal" name="%1$s[enable_search_modal]" value="1"%2$s /> %3$s</label>',
+		esc_attr( FOA_CLEANER_OPTION_KEY ),
+		checked( $checked, true, false ),
+		esc_html__( 'Enable keyboard quick-search overlay (/ or Cmd/Ctrl+K)', 'foa-cleaner' )
+	);
+	echo '<p class="description">' . esc_html__( 'Opens a clean native dialog wrapping WordPress search when visitors press / or Cmd/Ctrl+K outside text fields.', 'foa-cleaner' ) . '</p>';
 }
 
 /**

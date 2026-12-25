@@ -45,6 +45,10 @@ function foa_cleaner_register_pattern_categories(): void {
 			'label'       => __( 'FoA Cleaner: Call to Action', 'foa-cleaner' ),
 			'description' => __( 'High-impact closing bands and newsletter prompts.', 'foa-cleaner' ),
 		),
+		'foa-cleaner-pages'        => array(
+			'label'       => __( 'FoA Cleaner: Full Pages', 'foa-cleaner' ),
+			'description' => __( 'Complete starter page compositions for SaaS launches, portfolios, changelogs, and about pages.', 'foa-cleaner' ),
+		),
 	);
 
 	foreach ( $categories as $slug => $properties ) {
