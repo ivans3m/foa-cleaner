@@ -9,8 +9,41 @@
 
 	var cvModal = document.getElementById('foa-cv-upload-modal');
 	var cvForm = document.querySelector('[data-foa-cv-upload-form]');
+	var cvModalTitle = document.querySelector('[data-foa-cv-modal-title]');
+	var cvSlugField = document.querySelector('[data-foa-cv-slug-field]');
+	var cvKeepPdfField = document.querySelector('[data-foa-cv-keep-pdf-field]');
 	var cvModalMsg = document.querySelector('[data-foa-cv-modal-message]');
 	var cvPanelMsg = document.querySelector('[data-foa-cv-panel-message]');
+
+	function openCvModal(mode) {
+		if (!cvModal || !cvForm) {
+			return;
+		}
+		var isUpdate = mode === 'update';
+		cvForm.setAttribute('data-mode', isUpdate ? 'update' : 'create');
+		cvForm.reset();
+		setCvMsg(cvModalMsg, '', false);
+
+		if (cvModalTitle) {
+			cvModalTitle.textContent = isUpdate
+				? (labels.cvUpdateTitle || 'Update CV Page from Markdown')
+				: (labels.cvCreateTitle || 'Create CV Page from Markdown');
+		}
+		if (cvSlugField) {
+			cvSlugField.hidden = isUpdate;
+		}
+		if (cvKeepPdfField) {
+			cvKeepPdfField.hidden = !isUpdate;
+		}
+		var submitBtn = cvForm.querySelector('[data-foa-cv-submit]');
+		if (submitBtn) {
+			submitBtn.disabled = false;
+			submitBtn.textContent = isUpdate
+				? (labels.cvUpdateSubmit || 'Update CV Page')
+				: (labels.cvCreateSubmit || 'Create Draft CV Page');
+		}
+		cvModal.showModal();
+	}
 
 	function setCvMsg(el, text, isError) {
 		if (!el) {
@@ -34,11 +67,12 @@
 		}
 
 		if (event.target.closest('[data-foa-cv-open-modal]') && cvModal) {
-			setCvMsg(cvModalMsg, '', false);
-			if (cvForm) {
-				cvForm.reset();
-			}
-			cvModal.showModal();
+			openCvModal('create');
+			return;
+		}
+
+		if (event.target.closest('[data-foa-cv-open-update-modal]') && cvModal) {
+			openCvModal('update');
 			return;
 		}
 
@@ -147,14 +181,17 @@
 				return;
 			}
 
+			var isUpdate = cvForm.getAttribute('data-mode') === 'update';
 			var submitBtn = cvForm.querySelector('[data-foa-cv-submit]');
 			var formData = new FormData(cvForm);
-			formData.append('action', 'foa_cleaner_ext_create_cv_page');
+			formData.append('action', isUpdate ? 'foa_cleaner_ext_update_cv_page' : 'foa_cleaner_ext_create_cv_page');
 			formData.append('nonce', config.cvNonce);
 
 			if (submitBtn) {
 				submitBtn.disabled = true;
-				submitBtn.textContent = labels.cvCreating || 'Creating Draft…';
+				submitBtn.textContent = isUpdate
+					? (labels.cvUpdating || 'Updating CV…')
+					: (labels.cvCreating || 'Creating Draft…');
 			}
 			setCvMsg(cvModalMsg, '', false);
 
@@ -174,16 +211,26 @@
 					}
 					if (submitBtn) {
 						submitBtn.disabled = false;
-						submitBtn.textContent = labels.cvCreateSubmit || 'Create Draft CV Page';
+						submitBtn.textContent = isUpdate
+							? (labels.cvUpdateSubmit || 'Update CV Page')
+							: (labels.cvCreateSubmit || 'Create Draft CV Page');
 					}
-					setCvMsg(cvModalMsg, (json && json.data && json.data.message) || labels.cvCreateError || 'Upload failed.', true);
+					var fallbackErr = isUpdate
+						? (labels.cvUpdateError || 'Update failed.')
+						: (labels.cvCreateError || 'Upload failed.');
+					setCvMsg(cvModalMsg, (json && json.data && json.data.message) || fallbackErr, true);
 				})
 				.catch(function () {
 					if (submitBtn) {
 						submitBtn.disabled = false;
-						submitBtn.textContent = labels.cvCreateSubmit || 'Create Draft CV Page';
+						submitBtn.textContent = isUpdate
+							? (labels.cvUpdateSubmit || 'Update CV Page')
+							: (labels.cvCreateSubmit || 'Create Draft CV Page');
 					}
-					setCvMsg(cvModalMsg, labels.cvCreateError || 'Upload failed.', true);
+					var fallbackErr = isUpdate
+						? (labels.cvUpdateError || 'Update failed.')
+						: (labels.cvCreateError || 'Upload failed.');
+					setCvMsg(cvModalMsg, fallbackErr, true);
 				});
 		});
 	}

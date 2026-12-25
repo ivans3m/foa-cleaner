@@ -933,6 +933,11 @@ function foa_cleaner_ext_render_cv_builder_panel(): void {
 								<?php esc_html_e( 'Publish', 'foa-cleaner-extended' ); ?>
 							</button>
 						<?php endif; ?>
+						<?php if ( current_user_can( 'edit_post', $cv_page->ID ) ) : ?>
+							<button type="button" class="button button-secondary" data-foa-cv-open-update-modal data-page-id="<?php echo esc_attr( (string) $cv_page->ID ); ?>">
+								<?php esc_html_e( 'Update from Markdown', 'foa-cleaner-extended' ); ?>
+							</button>
+						<?php endif; ?>
 						<?php if ( $view_url ) : ?>
 							<a href="<?php echo esc_url( $view_url ); ?>" class="button button-secondary" target="_blank" rel="noopener noreferrer" data-foa-cv-view-link>
 								<?php echo $is_draft ? esc_html__( 'Preview', 'foa-cleaner-extended' ) : esc_html__( 'View', 'foa-cleaner-extended' ); ?>
@@ -978,15 +983,18 @@ function foa_cleaner_ext_render_cv_upload_modal(): void {
 		return;
 	}
 
-	$ref_url = foa_cleaner_ext_get_cv_format_reference_url();
+	$ref_url          = foa_cleaner_ext_get_cv_format_reference_url();
+	$managed_cv       = foa_cleaner_ext_get_managed_cv_page();
+	$has_existing_pdf = $managed_cv instanceof WP_Post
+		&& absint( get_post_meta( $managed_cv->ID, '_foa_cleaner_cv_pdf_attachment_id', true ) ) > 0;
 	?>
 	<dialog class="foa-modal" id="foa-cv-upload-modal" aria-labelledby="foa-cv-modal-title">
 		<div class="foa-modal__header">
-			<h3 id="foa-cv-modal-title" class="foa-modal__title"><?php esc_html_e( 'Create CV Page from Markdown', 'foa-cleaner-extended' ); ?></h3>
+			<h3 id="foa-cv-modal-title" class="foa-modal__title" data-foa-cv-modal-title><?php esc_html_e( 'Create CV Page from Markdown', 'foa-cleaner-extended' ); ?></h3>
 			<button type="button" class="foa-modal__close" data-foa-cv-close-modal aria-label="<?php esc_attr_e( 'Close modal', 'foa-cleaner-extended' ); ?>">&times;</button>
 		</div>
 
-		<form class="foa-modal__form" data-foa-cv-upload-form enctype="multipart/form-data">
+		<form class="foa-modal__form" data-foa-cv-upload-form data-mode="create" enctype="multipart/form-data">
 			<div class="foa-modal__body">
 				<p class="foa-modal__intro">
 					<?php esc_html_e( 'Upload a UTF-8 Markdown file following the cv-md/1.1 schema. Frontmatter populates the CV Header; the body is converted into clean native WordPress core blocks.', 'foa-cleaner-extended' ); ?>
@@ -1016,7 +1024,16 @@ function foa_cleaner_ext_render_cv_upload_modal(): void {
 					<p class="description"><?php esc_html_e( 'Uploaded to the Media Library and linked to the "Download PDF" button in the CV Header, with a subtle "Download CV.md" link right beneath it. If left blank, the button becomes "Download CV.MD".', 'foa-cleaner-extended' ); ?></p>
 				</div>
 
-				<div class="foa-modal__field">
+				<?php if ( $has_existing_pdf ) : ?>
+					<div class="foa-modal__field" data-foa-cv-keep-pdf-field hidden>
+						<label for="foa-cv-keep-pdf">
+							<input type="checkbox" id="foa-cv-keep-pdf" name="keep_existing_pdf" value="1" checked />
+							<?php esc_html_e( 'Keep current companion PDF if no replacement PDF is uploaded', 'foa-cleaner-extended' ); ?>
+						</label>
+					</div>
+				<?php endif; ?>
+
+				<div class="foa-modal__field" data-foa-cv-slug-field>
 					<label for="foa-cv-slug"><?php esc_html_e( 'Page Slug', 'foa-cleaner-extended' ); ?></label>
 					<input type="text" id="foa-cv-slug" name="cv_slug" value="cv" class="regular-text" placeholder="cv" />
 					<p class="description"><?php esc_html_e( 'Defaults to /cv/. The page is created as a Draft so you can preview it before publishing.', 'foa-cleaner-extended' ); ?></p>
@@ -1194,6 +1211,182 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 	);
 }
 add_action( 'wp_ajax_foa_cleaner_ext_create_cv_page', 'foa_cleaner_ext_ajax_create_cv_page' );
+
+/**
+ * AJAX handler: re-sync / update the existing managed CV page in-place from a
+ * fresh Markdown upload (preserving page ID, slug, publish status, and menus).
+ *
+ * @since 1.1.0
+ */
+function foa_cleaner_ext_ajax_update_cv_page(): void {
+	check_ajax_referer( 'foa_cleaner_ext_cv_action', 'nonce' );
+
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'You do not have permission to update CV pages.', 'foa-cleaner-extended' ) ),
+			403
+		);
+	}
+
+	$managed = foa_cleaner_ext_get_managed_cv_page();
+	if ( ! $managed instanceof WP_Post ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Managed CV page not found.', 'foa-cleaner-extended' ) ),
+			404
+		);
+	}
+
+	if ( ! current_user_can( 'edit_post', $managed->ID ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'You do not have permission to edit this CV page.', 'foa-cleaner-extended' ) ),
+			403
+		);
+	}
+
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated below.
+	$md_file = isset( $_FILES['cv_markdown'] ) && is_array( $_FILES['cv_markdown'] ) ? $_FILES['cv_markdown'] : null;
+	if ( ! $md_file || empty( $md_file['tmp_name'] ) || ! is_uploaded_file( (string) $md_file['tmp_name'] ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Please select a Markdown (.md, .markdown, or .txt) file to upload.', 'foa-cleaner-extended' ) ),
+			400
+		);
+	}
+
+	if ( ! empty( $md_file['error'] ) && UPLOAD_ERR_OK !== (int) $md_file['error'] ) {
+		wp_send_json_error(
+			array( 'message' => __( 'File upload failed. Please try again.', 'foa-cleaner-extended' ) ),
+			400
+		);
+	}
+
+	$md_size = isset( $md_file['size'] ) ? (int) $md_file['size'] : 0;
+	if ( $md_size <= 0 || $md_size > FOA_CLEANER_EXT_CV_MAX_MD_BYTES ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Markdown file must be between 1 byte and 512 KB.', 'foa-cleaner-extended' ) ),
+			400
+		);
+	}
+
+	$md_name = isset( $md_file['name'] ) ? sanitize_file_name( wp_unslash( (string) $md_file['name'] ) ) : '';
+	$md_ext  = strtolower( pathinfo( $md_name, PATHINFO_EXTENSION ) );
+	if ( ! in_array( $md_ext, array( 'md', 'markdown', 'txt' ), true ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Only .md, .markdown, or .txt files are allowed.', 'foa-cleaner-extended' ) ),
+			400
+		);
+	}
+
+	$raw_md = file_get_contents( (string) $md_file['tmp_name'] ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading validated uploaded temp file.
+	if ( ! is_string( $raw_md ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'Could not read the uploaded Markdown file.', 'foa-cleaner-extended' ) ),
+			400
+		);
+	}
+
+	$parsed = foa_cleaner_ext_parse_cv_markdown( $raw_md );
+	if ( is_wp_error( $parsed ) ) {
+		wp_send_json_error( array( 'message' => $parsed->get_error_message() ), 400 );
+	}
+
+	$old_md_id         = absint( get_post_meta( $managed->ID, '_foa_cleaner_cv_md_attachment_id', true ) );
+	$old_pdf_id        = absint( get_post_meta( $managed->ID, '_foa_cleaner_cv_pdf_attachment_id', true ) );
+	$keep_existing_pdf = ! empty( $_POST['keep_existing_pdf'] );
+	$new_pdf_id        = 0;
+	$pdf_url           = '';
+
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated in helper.
+	if ( isset( $_FILES['cv_pdf'] ) && is_array( $_FILES['cv_pdf'] ) && ! empty( $_FILES['cv_pdf']['name'] ) ) {
+		$pdf_result = foa_cleaner_ext_handle_cv_pdf_upload( $_FILES['cv_pdf'] );
+		if ( is_wp_error( $pdf_result ) ) {
+			wp_send_json_error( array( 'message' => $pdf_result->get_error_message() ), 400 );
+		}
+		$new_pdf_id = (int) $pdf_result['id'];
+		$pdf_url    = (string) $pdf_result['url'];
+	} elseif ( $keep_existing_pdf && $old_pdf_id > 0 ) {
+		$existing_url = wp_get_attachment_url( $old_pdf_id );
+		if ( is_string( $existing_url ) && '' !== $existing_url ) {
+			$pdf_url = $existing_url;
+		}
+	}
+
+	$md_base   = pathinfo( $md_name, PATHINFO_FILENAME );
+	$md_result = foa_cleaner_ext_store_cv_markdown_file( $parsed, '' !== $md_base ? $md_base : $managed->post_name );
+	if ( is_wp_error( $md_result ) ) {
+		if ( $new_pdf_id > 0 ) {
+			wp_delete_attachment( $new_pdf_id, true );
+		}
+		wp_send_json_error( array( 'message' => $md_result->get_error_message() ), 400 );
+	}
+	$new_md_id = (int) $md_result['id'];
+	$md_url    = (string) $md_result['url'];
+
+	if ( '' !== $pdf_url ) {
+		$download_url     = $pdf_url;
+		$download_label   = __( 'Download PDF', 'foa-cleaner-extended' );
+		$secondary_md_url = $md_url;
+	} else {
+		$download_url     = $md_url;
+		$download_label   = __( 'Download CV.MD', 'foa-cleaner-extended' );
+		$secondary_md_url = '';
+	}
+
+	$page_title = ! empty( $parsed['meta']['name'] )
+		? sprintf(
+			/* translators: %s: candidate name from CV frontmatter */
+			__( '%s — CV', 'foa-cleaner-extended' ),
+			$parsed['meta']['name']
+		)
+		: html_entity_decode( wp_strip_all_tags( get_the_title( $managed ) ), ENT_QUOTES, 'UTF-8' );
+
+	$content = foa_cleaner_ext_build_cv_page_blocks( $parsed, $download_url, $download_label, $secondary_md_url );
+
+	$updated = wp_update_post(
+		array(
+			'ID'           => $managed->ID,
+			'post_title'   => $page_title,
+			'post_content' => wp_slash( $content ),
+		),
+		true
+	);
+
+	if ( is_wp_error( $updated ) ) {
+		if ( $new_pdf_id > 0 ) {
+			wp_delete_attachment( $new_pdf_id, true );
+		}
+		if ( $new_md_id > 0 ) {
+			wp_delete_attachment( $new_md_id, true );
+		}
+		wp_send_json_error( array( 'message' => $updated->get_error_message() ), 500 );
+	}
+
+	update_post_meta( $managed->ID, '_foa_cleaner_cv_source_markdown', wp_slash( foa_cleaner_ext_build_public_cv_markdown( $parsed ) ) );
+	update_post_meta( $managed->ID, '_foa_cleaner_cv_md_attachment_id', $new_md_id );
+
+	if ( $old_md_id > 0 && $old_md_id !== $new_md_id ) {
+		wp_delete_attachment( $old_md_id, true );
+	}
+
+	if ( $new_pdf_id > 0 ) {
+		update_post_meta( $managed->ID, '_foa_cleaner_cv_pdf_attachment_id', $new_pdf_id );
+		if ( $old_pdf_id > 0 && $old_pdf_id !== $new_pdf_id ) {
+			wp_delete_attachment( $old_pdf_id, true );
+		}
+	} elseif ( ! $keep_existing_pdf && $old_pdf_id > 0 ) {
+		delete_post_meta( $managed->ID, '_foa_cleaner_cv_pdf_attachment_id' );
+		wp_delete_attachment( $old_pdf_id, true );
+	}
+
+	wp_send_json_success(
+		array(
+			'pageId' => $managed->ID,
+			'title'  => html_entity_decode( wp_strip_all_tags( get_the_title( $managed->ID ) ), ENT_QUOTES, 'UTF-8' ),
+			'slug'   => $managed->post_name,
+			'status' => $managed->post_status,
+		)
+	);
+}
+add_action( 'wp_ajax_foa_cleaner_ext_update_cv_page', 'foa_cleaner_ext_ajax_update_cv_page' );
 
 /**
  * AJAX handler: publish the managed Draft CV page in one click.

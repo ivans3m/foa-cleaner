@@ -127,6 +127,7 @@ add_action( 'init', 'foa_cleaner_ext_load_textdomain' );
 
 // Theme-independent modules (always active regardless of active theme).
 require_once FOA_CLEANER_EXT_DIR . 'inc/markdown-mimes.php';
+require_once FOA_CLEANER_EXT_DIR . 'inc/markdown-export.php';
 require_once FOA_CLEANER_EXT_DIR . 'inc/admin-page.php';
 
 /**

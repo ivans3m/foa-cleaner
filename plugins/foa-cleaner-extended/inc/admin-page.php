@@ -102,7 +102,89 @@ function foa_cleaner_ext_render_markdown_mimes_panel(): void {
 }
 
 /**
- * Render the Extended tab contents (CV Page Builder + Markdown MIME status).
+ * Render the opt-in Markdown Export & AI Discovery settings panel (theme-independent).
+ *
+ * @since 1.1.0
+ */
+function foa_cleaner_ext_render_markdown_export_panel(): void {
+	$options  = foa_cleaner_ext_get_options();
+	$llms_url = home_url( '/llms.txt' );
+	?>
+	<section class="foa-admin-panel" aria-labelledby="foa-ext-export-heading">
+		<div class="foa-admin-panel__header">
+			<div class="foa-cv-panel__title-row">
+				<h2 id="foa-ext-export-heading" class="foa-admin-panel__title"><?php esc_html_e( 'Markdown Export & AI Discovery', 'foa-cleaner-extended' ); ?></h2>
+				<?php if ( ! empty( $options['enable_md_endpoint'] ) || ! empty( $options['enable_llms_txt'] ) || ! empty( $options['show_copy_md_link'] ) ) : ?>
+					<span class="foa-plugin-badge is-active"><?php esc_html_e( 'Active', 'foa-cleaner-extended' ); ?></span>
+				<?php else : ?>
+					<span class="foa-plugin-badge is-optional"><?php esc_html_e( 'Opt-in', 'foa-cleaner-extended' ); ?></span>
+				<?php endif; ?>
+			</div>
+			<p class="foa-admin-panel__subtitle">
+				<?php esc_html_e( 'Optionally expose clean CommonMark versions of public posts and pages for readers, scripts, and AI agents.', 'foa-cleaner-extended' ); ?>
+			</p>
+		</div>
+
+		<form action="options.php" method="post" class="foa-ext-settings-form">
+			<?php settings_fields( 'foa_cleaner_ext_settings_group' ); ?>
+
+			<div class="foa-ext-checkbox-list">
+				<label class="foa-ext-checkbox-item" for="foa-ext-enable-md-endpoint">
+					<input
+						type="checkbox"
+						id="foa-ext-enable-md-endpoint"
+						name="<?php echo esc_attr( FOA_CLEANER_EXT_OPTION_KEY ); ?>[enable_md_endpoint]"
+						value="1"
+						<?php checked( ! empty( $options['enable_md_endpoint'] ) ); ?>
+					/>
+					<span>
+						<strong><?php esc_html_e( 'Enable ?format=md Markdown endpoint', 'foa-cleaner-extended' ); ?></strong>
+						<span class="description"><?php esc_html_e( 'Serves public posts, pages, and portfolio projects as text/markdown with YAML frontmatter when ?format=md is requested, and adds a <link rel="alternate" type="text/markdown"> discovery tag.', 'foa-cleaner-extended' ); ?></span>
+					</span>
+				</label>
+
+				<label class="foa-ext-checkbox-item" for="foa-ext-enable-llms-txt">
+					<input
+						type="checkbox"
+						id="foa-ext-enable-llms-txt"
+						name="<?php echo esc_attr( FOA_CLEANER_EXT_OPTION_KEY ); ?>[enable_llms_txt]"
+						value="1"
+						<?php checked( ! empty( $options['enable_llms_txt'] ) ); ?>
+					/>
+					<span>
+						<strong><?php esc_html_e( 'Serve /llms.txt discovery index', 'foa-cleaner-extended' ); ?></strong>
+						<span class="description">
+							<?php esc_html_e( 'Generates a cached plain-text index of published pages, articles, and portfolio projects at /llms.txt.', 'foa-cleaner-extended' ); ?>
+							<?php if ( ! empty( $options['enable_llms_txt'] ) ) : ?>
+								<a href="<?php echo esc_url( $llms_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Preview /llms.txt →', 'foa-cleaner-extended' ); ?></a>
+							<?php endif; ?>
+						</span>
+					</span>
+				</label>
+
+				<label class="foa-ext-checkbox-item" for="foa-ext-show-copy-md-link">
+					<input
+						type="checkbox"
+						id="foa-ext-show-copy-md-link"
+						name="<?php echo esc_attr( FOA_CLEANER_EXT_OPTION_KEY ); ?>[show_copy_md_link]"
+						value="1"
+						<?php checked( ! empty( $options['show_copy_md_link'] ) ); ?>
+					/>
+					<span>
+						<strong><?php esc_html_e( 'Show subtle "Copy MD" button on single posts', 'foa-cleaner-extended' ); ?></strong>
+						<span class="description"><?php esc_html_e( 'Adds a minimal Copy MD button next to the single-post Focus Mode control so readers can copy the clean Markdown version in one click.', 'foa-cleaner-extended' ); ?></span>
+					</span>
+				</label>
+			</div>
+
+			<?php submit_button( __( 'Save Extended Settings', 'foa-cleaner-extended' ), 'secondary', 'submit', false ); ?>
+		</form>
+	</section>
+	<?php
+}
+
+/**
+ * Render the Extended tab contents (CV Page Builder + Markdown Export + Markdown MIME status).
  *
  * @since 1.0.0
  */
@@ -115,6 +197,7 @@ function foa_cleaner_ext_render_extended_tab(): void {
 		foa_cleaner_ext_render_cv_builder_panel();
 	}
 
+	foa_cleaner_ext_render_markdown_export_panel();
 	foa_cleaner_ext_render_markdown_mimes_panel();
 
 	if ( foa_cleaner_ext_is_theme_active() && function_exists( 'foa_cleaner_ext_render_cv_upload_modal' ) ) {
@@ -207,6 +290,9 @@ function foa_cleaner_ext_render_fallback_page(): void {
 			<?php endif; ?>
 		</section>
 
+		<?php settings_errors(); ?>
+
+		<?php foa_cleaner_ext_render_markdown_export_panel(); ?>
 		<?php foa_cleaner_ext_render_markdown_mimes_panel(); ?>
 	</div>
 	<?php
@@ -251,9 +337,14 @@ function foa_cleaner_ext_enqueue_admin_assets( string $hook_suffix ): void {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'cvNonce' => wp_create_nonce( 'foa_cleaner_ext_cv_action' ),
 				'labels'  => array(
+					'cvCreateTitle'   => __( 'Create CV Page from Markdown', 'foa-cleaner-extended' ),
+					'cvUpdateTitle'   => __( 'Update CV Page from Markdown', 'foa-cleaner-extended' ),
 					'cvCreating'      => __( 'Creating Draft…', 'foa-cleaner-extended' ),
 					'cvCreateSubmit'  => __( 'Create Draft CV Page', 'foa-cleaner-extended' ),
+					'cvUpdating'      => __( 'Updating CV…', 'foa-cleaner-extended' ),
+					'cvUpdateSubmit'  => __( 'Update CV Page', 'foa-cleaner-extended' ),
 					'cvCreateError'   => __( 'Could not create CV page. Check that your Markdown file is valid UTF-8.', 'foa-cleaner-extended' ),
+					'cvUpdateError'   => __( 'Could not update CV page. Check that your Markdown file is valid UTF-8.', 'foa-cleaner-extended' ),
 					'cvPublishing'    => __( 'Publishing…', 'foa-cleaner-extended' ),
 					'cvPublish'       => __( 'Publish', 'foa-cleaner-extended' ),
 					'cvPublished'     => __( 'Published', 'foa-cleaner-extended' ),
