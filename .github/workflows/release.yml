@@ -1,0 +1,127 @@
+name: Release & QA
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  qa:
+    name: Lint, Validate & Build ZIPs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: none
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install gettext tools
+        run: sudo apt-get update && sudo apt-get install -y gettext zip rsync
+
+      - name: PHP syntax lint
+        run: |
+          find . -maxdepth 5 -name '*.php' -not -path './references/*' -not -path './scripts/*' -print0 | xargs -0 -n1 php -l
+
+      - name: JavaScript syntax check
+        run: |
+          for f in assets/js/*.js plugins/foa-cleaner-extended/assets/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: Validate JSON files (theme.json & style variations)
+        run: |
+          php -r '
+          $files = array_merge(["theme.json"], glob("styles/*.json"), glob("styles/blocks/*.json"));
+          foreach ($files as $f) {
+            json_decode(file_get_contents($f), true, 512, JSON_THROW_ON_ERROR);
+            echo "Valid JSON: $f\n";
+          }
+          '
+
+      - name: Validate translation files (.po)
+        run: |
+          for f in languages/*.po; do
+            msgfmt -c -o /dev/null "$f"
+          done
+
+      - name: Build clean release ZIP archives
+        run: |
+          STAGE_DIR="$(mktemp -d)"
+          mkdir -p dist "${STAGE_DIR}/foa-cleaner"
+          rsync -a \
+            --exclude '.git/' \
+            --exclude '.gitignore' \
+            --exclude '.gitattributes' \
+            --exclude '.github/' \
+            --exclude '.env' \
+            --exclude '.env.*' \
+            --exclude '.DS_Store' \
+            --exclude '.vscode/' \
+            --exclude '.idea/' \
+            --exclude '.cursor/' \
+            --exclude 'docs/' \
+            --exclude 'dist/' \
+            --exclude 'plugins/' \
+            --exclude 'references/' \
+            --exclude 'scripts/' \
+            --exclude 'TODO.md' \
+            --exclude 'node_modules/' \
+            --exclude 'vendor/' \
+            --exclude '*.zip' \
+            --exclude '*.log' \
+            ./ "${STAGE_DIR}/foa-cleaner/"
+          (cd "${STAGE_DIR}" && zip -rq "${GITHUB_WORKSPACE}/dist/foa-cleaner.zip" foa-cleaner)
+
+          if [ -d plugins/foa-cleaner-extended ]; then
+            mkdir -p "${STAGE_DIR}/foa-cleaner-extended"
+            rsync -a --exclude '.DS_Store' plugins/foa-cleaner-extended/ "${STAGE_DIR}/foa-cleaner-extended/"
+            (cd "${STAGE_DIR}" && zip -rq "${GITHUB_WORKSPACE}/dist/foa-cleaner-extended.zip" foa-cleaner-extended)
+          fi
+
+          rm -rf "${STAGE_DIR}"
+          ls -lh dist/*.zip
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: foa-cleaner-zips
+          path: |
+            dist/foa-cleaner.zip
+            dist/foa-cleaner-extended.zip
+
+  release:
+    name: Publish GitHub Release
+    needs: qa
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built ZIPs
+        uses: actions/download-artifact@v4
+        with:
+          name: foa-cleaner-zips
+          path: dist
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/foa-cleaner.zip
+            dist/foa-cleaner-extended.zip

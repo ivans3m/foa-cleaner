@@ -1,0 +1,58 @@
+/*
+ * FoA Cleaner — WordPress 6.9+ Native core/accordion Clean Design Styles
+ * Loaded conditionally via wp_enqueue_block_style( 'core/accordion' ).
+ */
+
+.wp-block-accordion {
+	border-top: 1px solid var(--foa-border);
+}
+
+.wp-block-accordion-item {
+	border-bottom: 1px solid var(--foa-border);
+}
+
+.wp-block-accordion-heading {
+	margin: 0;
+}
+
+.wp-block-accordion-heading__toggle {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 1.25rem;
+	padding-inline: 0;
+	background: transparent;
+	border: none;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--lg);
+	font-weight: 500;
+	line-height: 1.35;
+	color: var(--foa-text);
+	text-align: start;
+	cursor: pointer;
+	transition: color var(--foa-transition);
+}
+
+.wp-block-accordion-heading__toggle:hover {
+	color: var(--foa-accent);
+}
+
+.wp-block-accordion-heading__toggle-icon {
+	color: var(--foa-text-muted);
+	transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color var(--foa-transition);
+}
+
+.wp-block-accordion-item.is-open .wp-block-accordion-heading__toggle-icon {
+	color: var(--foa-text);
+}
+
+.wp-block-accordion-panel {
+	padding-block: 0 1.25rem;
+	color: var(--foa-text-secondary);
+}
+
+.wp-block-accordion-panel > :last-child {
+	margin-bottom: 0;
+}

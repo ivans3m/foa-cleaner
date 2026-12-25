@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Pill Badge",
+	"slug": "pill",
+	"blockTypes": [ "core/paragraph" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|surface",
+			"text": "var:preset|color|contrast-secondary"
+		},
+		"border": {
+			"color": "var:preset|color|border",
+			"radius": "9999px",
+			"style": "solid",
+			"width": "1px"
+		},
+		"spacing": {
+			"padding": {
+				"top": "0.25rem",
+				"right": "0.75rem",
+				"bottom": "0.25rem",
+				"left": "0.75rem"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|mono",
+			"fontSize": "var:preset|font-size|xs",
+			"fontWeight": "500",
+			"lineHeight": "1.4"
+		}
+	}
+}

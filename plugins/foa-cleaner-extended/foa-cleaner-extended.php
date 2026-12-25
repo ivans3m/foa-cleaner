@@ -111,6 +111,20 @@ function foa_cleaner_ext_is_theme_installed(): bool {
 	return false;
 }
 
+/**
+ * Load plugin textdomain on init (WordPress 6.7+ compliant timing).
+ *
+ * @since 1.1.0
+ */
+function foa_cleaner_ext_load_textdomain(): void {
+	load_plugin_textdomain(
+		'foa-cleaner-extended',
+		false,
+		dirname( plugin_basename( FOA_CLEANER_EXT_FILE ) ) . '/languages'
+	);
+}
+add_action( 'init', 'foa_cleaner_ext_load_textdomain' );
+
 // Theme-independent modules (always active regardless of active theme).
 require_once FOA_CLEANER_EXT_DIR . 'inc/markdown-mimes.php';
 require_once FOA_CLEANER_EXT_DIR . 'inc/admin-page.php';

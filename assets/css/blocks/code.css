@@ -1,0 +1,57 @@
+/*
+ * FoA Cleaner — core/code Copy-to-Clipboard Polish
+ * Loaded conditionally via wp_enqueue_block_style( 'core/code' ).
+ */
+
+pre.wp-block-code.foa-has-copy-btn {
+	position: relative;
+	padding-top: 2.75rem;
+	overflow: hidden;
+}
+
+pre.wp-block-code.foa-has-copy-btn > code {
+	display: block;
+	overflow-x: auto;
+}
+
+.foa-copy-code-btn {
+	position: absolute;
+	top: 0.625rem;
+	inset-inline-end: 0.625rem;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	padding: 0.25rem 0.625rem;
+	border: 1px solid var(--foa-border);
+	border-radius: 6px;
+	background-color: var(--foa-bg);
+	color: var(--foa-text-secondary);
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: 0.75rem;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: border-color var(--foa-transition), color var(--foa-transition), background-color var(--foa-transition);
+}
+
+.foa-copy-code-btn .foa-icon-check {
+	display: none;
+}
+
+.foa-copy-code-btn:hover {
+	border-color: var(--foa-border-strong);
+	color: var(--foa-text);
+}
+
+.foa-copy-code-btn.is-copied {
+	border-color: var(--foa-accent);
+	color: var(--foa-accent);
+}
+
+.foa-copy-code-btn.is-copied .foa-icon-copy {
+	display: none;
+}
+
+.foa-copy-code-btn.is-copied .foa-icon-check {
+	display: inline-block;
+}

@@ -1,0 +1,69 @@
+/*
+ * FoA Cleaner — core/table Comparison Style
+ * Loaded conditionally via wp_enqueue_block_style( 'core/table' ).
+ */
+
+.wp-block-table.is-style-comparison {
+	border: 1px solid var(--foa-border);
+	border-radius: var(--wp--custom--radius--lg, 16px);
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	background-color: var(--foa-bg);
+}
+
+.wp-block-table.is-style-comparison table {
+	width: 100%;
+	border-collapse: collapse;
+	border: none;
+}
+
+.wp-block-table.is-style-comparison th,
+.wp-block-table.is-style-comparison td {
+	padding: 1.375rem 1.75rem;
+	border: none;
+	border-bottom: 1px solid var(--foa-border);
+	border-inline-end: 1px solid var(--foa-border);
+	text-align: start;
+	vertical-align: middle;
+	font-size: 0.9375rem;
+	line-height: 1.45;
+}
+
+.wp-block-table.is-style-comparison :is(th, td):last-child {
+	border-inline-end: none;
+}
+
+.wp-block-table.is-style-comparison tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.wp-block-table.is-style-comparison thead th {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--xs);
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--foa-text-muted);
+	background-color: var(--foa-surface);
+	padding: 1rem 1.75rem;
+}
+
+.wp-block-table.is-style-comparison tbody td:first-child {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--xs);
+	letter-spacing: 0.04em;
+	color: var(--foa-text-muted);
+	background-color: var(--foa-surface);
+}
+
+.wp-block-table.is-style-comparison tbody td:first-child strong {
+	font-weight: 500;
+}
+
+.wp-block-table.is-style-comparison tbody td:nth-child(2):nth-last-child(2) {
+	color: var(--foa-text-muted);
+}
+
+.wp-block-table.is-style-comparison tbody td:nth-child(3):last-child {
+	color: var(--foa-text);
+}

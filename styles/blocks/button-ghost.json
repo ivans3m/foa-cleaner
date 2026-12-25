@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Ghost",
+	"slug": "ghost",
+	"blockTypes": [ "core/button" ],
+	"styles": {
+		"color": {
+			"background": "transparent",
+			"text": "var:preset|color|contrast"
+		},
+		"border": {
+			"color": "var:preset|color|border-strong",
+			"style": "solid",
+			"width": "1px"
+		}
+	}
+}

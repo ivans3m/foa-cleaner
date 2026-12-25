@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Hairline Top",
+	"slug": "hairline-top",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"border": {
+			"top": {
+				"color": "var:preset|color|border",
+				"style": "solid",
+				"width": "1px"
+			}
+		},
+		"spacing": {
+			"padding": {
+				"top": "var:preset|spacing|xl"
+			}
+		}
+	}
+}

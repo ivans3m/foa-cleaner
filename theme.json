@@ -1,5 +1,5 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
 	"version": 3,
 	"templateParts": [
 		{
@@ -31,6 +31,13 @@
 		{
 			"name": "page-yearly-archive",
 			"title": "Yearly Archive",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "page-changelog",
+			"title": "Changelog / Releases",
 			"postTypes": [
 				"page"
 			]
@@ -462,6 +469,14 @@
 					"color": {
 						"text": "var:preset|color|foa-blue-hover"
 					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var:preset|color|foa-blue",
+						"offset": "2px",
+						"style": "solid",
+						"width": "2px"
+					}
 				}
 			},
 			"button": {
@@ -500,6 +515,64 @@
 						"style": "solid",
 						"width": "2px"
 					}
+				},
+				":focus-visible": {
+					"outline": {
+						"color": "var:preset|color|foa-blue",
+						"offset": "2px",
+						"style": "solid",
+						"width": "2px"
+					}
+				}
+			},
+			"textInput": {
+				"border": {
+					"color": "var:preset|color|border",
+					"radius": "8px",
+					"style": "solid",
+					"width": "1px"
+				},
+				"color": {
+					"background": "var:preset|color|base",
+					"text": "var:preset|color|contrast"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.6875rem",
+						"right": "0.875rem",
+						"bottom": "0.6875rem",
+						"left": "0.875rem"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|body",
+					"fontSize": "var:preset|font-size|sm",
+					"lineHeight": "1.5"
+				}
+			},
+			"select": {
+				"border": {
+					"color": "var:preset|color|border",
+					"radius": "8px",
+					"style": "solid",
+					"width": "1px"
+				},
+				"color": {
+					"background": "var:preset|color|base",
+					"text": "var:preset|color|contrast"
+				},
+				"spacing": {
+					"padding": {
+						"top": "0.6875rem",
+						"right": "0.875rem",
+						"bottom": "0.6875rem",
+						"left": "0.875rem"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|body",
+					"fontSize": "var:preset|font-size|sm",
+					"lineHeight": "1.5"
 				}
 			},
 			"caption": {
@@ -762,6 +835,35 @@
 			"core/image": {
 				"border": {
 					"radius": "12px"
+				}
+			},
+			"core/post-time-to-read": {
+				"color": {
+					"text": "var:preset|color|contrast-muted"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|mono",
+					"fontSize": "var:preset|font-size|xs",
+					"letterSpacing": "0.02em"
+				}
+			},
+			"core/footnotes": {
+				"color": {
+					"text": "var:preset|color|contrast-secondary"
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|sm",
+					"lineHeight": "1.6"
+				}
+			},
+			"core/accordion": {
+				"spacing": {
+					"blockGap": "0px"
+				}
+			},
+			"core/icon": {
+				"color": {
+					"text": "var:preset|color|contrast"
 				}
 			}
 		}

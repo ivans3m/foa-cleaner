@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Dark Band",
+	"slug": "dark-band",
+	"blockTypes": [ "core/group" ],
+	"styles": {
+		"color": {
+			"background": "var(--foa-surface-elevated)",
+			"text": "var:preset|color|surface-dark-text"
+		},
+		"border": {
+			"top": {
+				"color": "var:preset|color|border",
+				"style": "solid",
+				"width": "1px"
+			},
+			"bottom": {
+				"color": "var:preset|color|border",
+				"style": "solid",
+				"width": "1px"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var:preset|color|surface-dark-text"
+				}
+			}
+		}
+	}
+}

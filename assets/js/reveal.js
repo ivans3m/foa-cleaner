@@ -314,6 +314,11 @@
 	 * ---------------------------------------------------------------------- */
 
 	function initAccordions() {
+		// Modern browsers animate <details> smoothly in pure CSS via interpolate-size + ::details-content.
+		if ( window.CSS && typeof window.CSS.supports === 'function' && window.CSS.supports( 'interpolate-size', 'allow-keywords' ) ) {
+			return;
+		}
+
 		const items = document.querySelectorAll( 'details.is-style-clean-accordion' );
 		if ( ! items.length || typeof Element.prototype.animate !== 'function' ) {
 			return;
@@ -441,9 +446,18 @@
 		initCursorGlow();
 	}
 
+	function boot() {
+		// Speculative Loading (WP 6.8+): wait until prerendered page is activated before running reveals/counters.
+		if ( document.prerendering ) {
+			document.addEventListener( 'prerenderingchange', init, { once: true } );
+		} else {
+			init();
+		}
+	}
+
 	if ( document.readyState === 'loading' ) {
-		document.addEventListener( 'DOMContentLoaded', init );
+		document.addEventListener( 'DOMContentLoaded', boot );
 	} else {
-		init();
+		boot();
 	}
 } )();

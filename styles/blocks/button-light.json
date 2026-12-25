@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Light (On Dark)",
+	"slug": "light",
+	"blockTypes": [ "core/button" ],
+	"styles": {
+		"color": {
+			"background": "var:preset|color|surface-dark-text",
+			"text": "#0F0E0C"
+		},
+		"border": {
+			"color": "var:preset|color|surface-dark-text",
+			"style": "solid",
+			"width": "1px"
+		}
+	}
+}

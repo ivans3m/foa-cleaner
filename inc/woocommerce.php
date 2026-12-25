@@ -92,7 +92,99 @@ function foa_cleaner_should_show_header_cart(): bool {
 }
 
 /**
- * Enqueue the Clean Design WooCommerce stylesheet and live cart badge script
+ * Determine whether the current frontend request requires the full WooCommerce stylesheet.
+ *
+ * Non-shop pages (e.g. blog posts or landing pages with no WooCommerce blocks)
+ * receive only the lightweight ~1.5 KB header-cart stylesheet.
+ *
+ * @since 1.1.0
+ *
+ * @return bool True on shop, product, cart, checkout, account, or pages containing WC blocks/shortcodes.
+ */
+function foa_cleaner_should_load_full_woocommerce_css(): bool {
+	if ( ! foa_cleaner_is_woocommerce_active() ) {
+		return false;
+	}
+
+	$is_wc_view = ( function_exists( 'is_woocommerce' ) && is_woocommerce() )
+		|| ( function_exists( 'is_cart' ) && is_cart() )
+		|| ( function_exists( 'is_checkout' ) && is_checkout() )
+		|| ( function_exists( 'is_account_page' ) && is_account_page() )
+		|| ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url() );
+
+	if ( ! $is_wc_view && is_singular() ) {
+		$post = get_post();
+		if ( $post instanceof WP_Post ) {
+			$content = (string) $post->post_content;
+			if (
+				false !== strpos( $content, 'wp:woocommerce/' )
+				|| false !== strpos( $content, '[woocommerce_' )
+				|| false !== strpos( $content, '[products' )
+				|| false !== strpos( $content, '[add_to_cart' )
+			) {
+				$is_wc_view = true;
+			}
+		}
+	}
+
+	/**
+	 * Filter whether FoA Cleaner enqueues its full WooCommerce stylesheet on the current view.
+	 *
+	 * @since 1.1.0
+	 *
+	 * @param bool $is_wc_view True when the current view uses WooCommerce templates or blocks.
+	 */
+	return (bool) apply_filters( 'foa_cleaner_load_full_woocommerce_css', $is_wc_view );
+}
+
+/**
+ * Enqueue the full WooCommerce stylesheet (idempotent helper for both eager & lazy loading).
+ *
+ * @since 1.1.0
+ */
+function foa_cleaner_enqueue_full_woocommerce_css(): void {
+	if ( wp_style_is( 'foa-cleaner-woocommerce', 'enqueued' ) ) {
+		return;
+	}
+
+	$rel = 'assets/css/woocommerce.css';
+	if ( file_exists( get_theme_file_path( $rel ) ) ) {
+		wp_enqueue_style(
+			'foa-cleaner-woocommerce',
+			get_theme_file_uri( $rel ),
+			array( 'foa-cleaner-style' ),
+			foa_cleaner_asset_version( $rel )
+		);
+	}
+}
+
+/**
+ * Lazily enqueue the full WooCommerce stylesheet whenever any `woocommerce/*` block
+ * (other than `woocommerce/mini-cart`, which is already styled by the header micro-sheet)
+ * renders on an otherwise non-shop page (e.g. a product grid inside a synced pattern).
+ *
+ * @since 1.1.0
+ *
+ * @param string               $block_content Rendered block HTML.
+ * @param array<string, mixed> $block         Parsed block array.
+ * @return string Unmodified block HTML.
+ */
+function foa_cleaner_lazy_enqueue_woocommerce_css( string $block_content, array $block ): string {
+	if ( is_admin() || '' === $block_content || ! foa_cleaner_is_woocommerce_active() ) {
+		return $block_content;
+	}
+
+	$block_name = isset( $block['blockName'] ) ? (string) $block['blockName'] : '';
+	if ( 0 === strpos( $block_name, 'woocommerce/' ) && 'woocommerce/mini-cart' !== $block_name ) {
+		foa_cleaner_enqueue_full_woocommerce_css();
+	}
+
+	return $block_content;
+}
+add_filter( 'render_block', 'foa_cleaner_lazy_enqueue_woocommerce_css', 10, 2 );
+
+/**
+ * Enqueue the Clean Design WooCommerce stylesheets and live cart badge script
  * when WooCommerce is active.
  *
  * Loaded at priority 20 so theme tokens and layout rules cascade cleanly over
@@ -105,14 +197,18 @@ function foa_cleaner_enqueue_woocommerce_assets(): void {
 		return;
 	}
 
-	$rel = 'assets/css/woocommerce.css';
-	if ( file_exists( get_theme_file_path( $rel ) ) ) {
+	$header_rel = 'assets/css/woocommerce-header.css';
+	if ( file_exists( get_theme_file_path( $header_rel ) ) ) {
 		wp_enqueue_style(
-			'foa-cleaner-woocommerce',
-			get_theme_file_uri( $rel ),
+			'foa-cleaner-woocommerce-header',
+			get_theme_file_uri( $header_rel ),
 			array( 'foa-cleaner-style' ),
-			foa_cleaner_asset_version( $rel )
+			foa_cleaner_asset_version( $header_rel )
 		);
+	}
+
+	if ( foa_cleaner_should_load_full_woocommerce_css() ) {
+		foa_cleaner_enqueue_full_woocommerce_css();
 	}
 
 	$js_rel = 'assets/js/woocommerce-cart.js';

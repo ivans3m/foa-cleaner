@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "FoA Blue",
+	"slug": "accent",
+	"blockTypes": [ "core/button" ],
+	"styles": {
+		"color": {
+			"background": "var(--foa-accent-solid)",
+			"text": "var(--foa-accent-text)"
+		},
+		"border": {
+			"color": "transparent",
+			"style": "solid",
+			"width": "1px"
+		}
+	}
+}

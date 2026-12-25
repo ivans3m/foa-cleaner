@@ -119,6 +119,11 @@
 			return;
 		}
 
+		// Yield to off-main-thread CSS Scroll-Driven Animations when natively supported.
+		if ( window.CSS && typeof window.CSS.supports === 'function' && window.CSS.supports( 'animation-timeline', 'scroll()' ) ) {
+			return;
+		}
+
 		let ticking = false;
 
 		function update() {

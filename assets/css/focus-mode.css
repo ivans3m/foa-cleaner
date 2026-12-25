@@ -46,6 +46,24 @@ body.admin-bar .foa-reading-progress {
 	transition: transform 0.08s linear;
 }
 
+/* Progressive 120fps compositor-driven reading progress bar where CSS scroll-driven animations are supported */
+@supports (animation-timeline: scroll()) {
+	@keyframes foaScrollProgress {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: scaleX(1);
+		}
+	}
+
+	.foa-reading-progress__bar {
+		transition: none;
+		animation: foaScrollProgress linear both;
+		animation-timeline: scroll(root block);
+	}
+}
+
 /* Inline Focus Mode trigger button in article meta bar */
 .foa-focus-toggle {
 	display: inline-flex;

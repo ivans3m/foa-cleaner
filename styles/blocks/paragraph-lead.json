@@ -1,0 +1,16 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Lead Text",
+	"slug": "lead",
+	"blockTypes": [ "core/paragraph" ],
+	"styles": {
+		"color": {
+			"text": "var:preset|color|contrast-secondary"
+		},
+		"typography": {
+			"fontSize": "var:preset|font-size|lg",
+			"lineHeight": "1.55"
+		}
+	}
+}
