@@ -50,15 +50,115 @@ function foa_cleaner_get_options(): array {
 }
 
 /**
+ * Parse a CSS hex or rgb() color string into normalized [r, g, b] channels (0-255).
+ *
+ * @since 1.1.0
+ *
+ * @param string $color Color value string.
+ * @return array{0: int, 1: int, 2: int}|null RGB tuple or null if unsupported.
+ */
+function foa_cleaner_parse_color_rgb( string $color ): ?array {
+	$color = trim( $color );
+
+	if ( preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color, $hex ) ) {
+		$raw = $hex[1];
+		if ( 3 === strlen( $raw ) ) {
+			$raw = $raw[0] . $raw[0] . $raw[1] . $raw[1] . $raw[2] . $raw[2];
+		}
+
+		return array(
+			(int) hexdec( substr( $raw, 0, 2 ) ),
+			(int) hexdec( substr( $raw, 2, 2 ) ),
+			(int) hexdec( substr( $raw, 4, 2 ) ),
+		);
+	}
+
+	if ( preg_match( '/^rgba?\(\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})/i', $color, $rgb ) ) {
+		return array(
+			min( 255, max( 0, (int) $rgb[1] ) ),
+			min( 255, max( 0, (int) $rgb[2] ) ),
+			min( 255, max( 0, (int) $rgb[3] ) ),
+		);
+	}
+
+	return null;
+}
+
+/**
+ * Compute WCAG 2.1 relative luminance (0.0 to 1.0) from an RGB tuple.
+ *
+ * @since 1.1.0
+ *
+ * @param array{0: int, 1: int, 2: int} $rgb RGB channels (0-255).
+ * @return float Relative luminance.
+ */
+function foa_cleaner_rgb_luminance( array $rgb ): float {
+	$linear = array();
+	foreach ( $rgb as $channel ) {
+		$c        = $channel / 255;
+		$linear[] = ( $c <= 0.03928 ) ? ( $c / 12.92 ) : pow( ( $c + 0.055 ) / 1.055, 2.4 );
+	}
+
+	return ( 0.2126 * $linear[0] ) + ( 0.7152 * $linear[1] ) + ( 0.0722 * $linear[2] );
+}
+
+/**
+ * Mix two RGB colors and return an uppercase `#RRGGBB` hex string.
+ *
+ * @since 1.1.0
+ *
+ * @param array{0: int, 1: int, 2: int} $base   Base RGB tuple.
+ * @param array{0: int, 1: int, 2: int} $target Target RGB tuple.
+ * @param float                         $weight Weight of `$target` (0.0 to 1.0).
+ * @return string Uppercase hex color string.
+ */
+function foa_cleaner_mix_rgb_hex( array $base, array $target, float $weight ): string {
+	$weight = max( 0.0, min( 1.0, $weight ) );
+	$r      = (int) round( $base[0] * ( 1 - $weight ) + $target[0] * $weight );
+	$g      = (int) round( $base[1] * ( 1 - $weight ) + $target[1] * $weight );
+	$b      = (int) round( $base[2] * ( 1 - $weight ) + $target[2] * $weight );
+
+	return sprintf( '#%02X%02X%02X', $r, $g, $b );
+}
+
+/**
+ * Resolve a theme palette color preset slug to its concrete color value.
+ *
+ * @since 1.1.0
+ *
+ * @param string $slug Palette slug (e.g. `base`, `foa-blue`).
+ * @return string Resolved color value, or empty string if not found.
+ */
+function foa_cleaner_resolve_palette_color( string $slug ): string {
+	if ( ! function_exists( 'wp_get_global_settings' ) ) {
+		return '';
+	}
+
+	$sets = (array) wp_get_global_settings( array( 'color', 'palette' ) );
+	foreach ( array( 'custom', 'theme', 'default' ) as $origin ) {
+		if ( empty( $sets[ $origin ] ) || ! is_array( $sets[ $origin ] ) ) {
+			continue;
+		}
+		foreach ( $sets[ $origin ] as $entry ) {
+			if ( isset( $entry['slug'], $entry['color'] ) && $entry['slug'] === $slug ) {
+				return trim( (string) $entry['color'] );
+			}
+		}
+	}
+
+	return '';
+}
+
+/**
  * Detect whether the active Global Style Variation has a dark canvas background
  * (e.g. Midnight Slate).
  *
  * @since 0.1.0
  *
- * @return bool True when the active global canvas luminance is dark (< 0.35).
+ * @return bool True when the active global canvas WCAG relative luminance is dark (< 0.18).
  */
 function foa_cleaner_active_variation_is_dark(): bool {
-	if ( ! function_exists( 'wp_get_global_styles' ) || ! function_exists( 'wp_get_global_settings' ) ) {
+	if ( ! function_exists( 'wp_get_global_styles' ) ) {
 		return false;
 	}
 
@@ -70,37 +170,82 @@ function foa_cleaner_active_variation_is_dark(): bool {
 	}
 
 	if ( preg_match( '/^var\(--wp--preset--color--([a-z0-9-]+)\)$/i', $bg, $match ) || preg_match( '/^var:preset\|color\|([a-z0-9-]+)$/i', $bg, $match ) ) {
-		$slug = $match[1];
-		$sets = (array) wp_get_global_settings( array( 'color', 'palette' ) );
-		foreach ( array( 'custom', 'theme' ) as $origin ) {
-			if ( empty( $sets[ $origin ] ) || ! is_array( $sets[ $origin ] ) ) {
-				continue;
-			}
-			foreach ( $sets[ $origin ] as $entry ) {
-				if ( isset( $entry['slug'], $entry['color'] ) && $entry['slug'] === $slug ) {
-					$bg = trim( (string) $entry['color'] );
-					break 2;
-				}
-			}
-		}
+		$bg = foa_cleaner_resolve_palette_color( $match[1] );
 	}
 
-	if ( ! preg_match( '/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $bg, $hex ) ) {
+	$rgb = foa_cleaner_parse_color_rgb( $bg );
+	if ( null === $rgb ) {
 		return false;
 	}
 
-	$raw = $hex[1];
-	if ( 3 === strlen( $raw ) ) {
-		$raw = $raw[0] . $raw[0] . $raw[1] . $raw[1] . $raw[2] . $raw[2];
+	return foa_cleaner_rgb_luminance( $rgb ) < 0.18;
+}
+
+/**
+ * Compute variation-aware dark-mode accent tokens so Warm Paper, Forest Studio,
+ * Swiss Ink, and custom Global Styles preserve their brand hue in Dark Mode.
+ *
+ * @since 1.1.0
+ *
+ * @return array{is_dark_accent: bool, dark_accent: string, dark_accent_hover: string, dark_accent_solid: string, dark_accent_solid_hover: string, dark_accent_text: string}
+ */
+function foa_cleaner_get_dark_accent_tokens(): array {
+	$default = array(
+		'is_dark_accent'          => false,
+		'dark_accent'             => '#5C91FF',
+		'dark_accent_hover'       => '#82ACFF',
+		'dark_accent_solid'       => '#2463EB',
+		'dark_accent_solid_hover' => '#1A4FD6',
+		'dark_accent_text'        => '#FFFFFF',
+	);
+
+	$accent_color = foa_cleaner_resolve_palette_color( 'foa-blue' );
+	$rgb          = foa_cleaner_parse_color_rgb( $accent_color );
+	if ( null === $rgb ) {
+		return $default;
 	}
 
-	$r = hexdec( substr( $raw, 0, 2 ) ) / 255;
-	$g = hexdec( substr( $raw, 2, 2 ) ) / 255;
-	$b = hexdec( substr( $raw, 4, 2 ) ) / 255;
+	$lum           = foa_cleaner_rgb_luminance( $rgb );
+	$chroma        = max( $rgb ) - min( $rgb );
+	$is_monochrome = $chroma <= 18;
 
-	$luminance = ( 0.2126 * $r ) + ( 0.7152 * $g ) + ( 0.0722 * $b );
+	// Very dark accents (e.g. Swiss Ink #0F0E0C) invert cleanly on dark surfaces.
+	if ( $is_monochrome && $lum < 0.08 ) {
+		return array(
+			'is_dark_accent'          => true,
+			'dark_accent'             => '#F6F4EE',
+			'dark_accent_hover'       => '#FFFFFF',
+			'dark_accent_solid'       => '#F6F4EE',
+			'dark_accent_solid_hover' => '#FFFFFF',
+			'dark_accent_text'        => '#0F0E0C',
+		);
+	}
 
-	return $luminance < 0.35;
+	// Default FoA Blue keeps its hand-tuned WCAG AAA dark-mode pair.
+	if ( '#2463EB' === strtoupper( $accent_color ) ) {
+		return $default;
+	}
+
+	// Preserve any custom/variation hue (e.g. Warm Paper terracotta, Forest Studio pine)
+	// by lifting text-link accent luminance to pass WCAG AA on #0F0E0C while keeping solid buttons rich.
+	$white = array( 255, 255, 255 );
+	$black = array( 0, 0, 0 );
+
+	$dark_link       = $lum < 0.24 ? foa_cleaner_mix_rgb_hex( $rgb, $white, 0.36 ) : strtoupper( $accent_color );
+	$dark_link_hover = foa_cleaner_mix_rgb_hex( foa_cleaner_parse_color_rgb( $dark_link ) ?? $rgb, $white, 0.24 );
+	$dark_solid      = $lum < 0.08 ? foa_cleaner_mix_rgb_hex( $rgb, $white, 0.14 ) : strtoupper( $accent_color );
+	$dark_solid_rgb  = foa_cleaner_parse_color_rgb( $dark_solid ) ?? $rgb;
+	$dark_solid_hov  = foa_cleaner_mix_rgb_hex( $dark_solid_rgb, $black, 0.14 );
+	$solid_text      = foa_cleaner_rgb_luminance( $dark_solid_rgb ) > 0.42 ? '#0F0E0C' : '#FFFFFF';
+
+	return array(
+		'is_dark_accent'          => $lum < 0.08,
+		'dark_accent'             => $dark_link,
+		'dark_accent_hover'       => $dark_link_hover,
+		'dark_accent_solid'       => $dark_solid,
+		'dark_accent_solid_hover' => $dark_solid_hov,
+		'dark_accent_text'        => $solid_text,
+	);
 }
 
 /**

@@ -14,8 +14,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$foa_cleaner_portfolio_cpt = post_type_exists( 'jetpack-portfolio' ) ? 'jetpack-portfolio' : 'post';
-$foa_cleaner_portfolio_tax = 'jetpack-portfolio' === $foa_cleaner_portfolio_cpt ? 'jetpack-portfolio-type' : 'category';
+$foa_cleaner_portfolio_cpt  = post_type_exists( 'jetpack-portfolio' ) ? 'jetpack-portfolio' : 'post';
+$foa_cleaner_portfolio_tax  = 'jetpack-portfolio' === $foa_cleaner_portfolio_cpt ? 'jetpack-portfolio-type' : 'category';
+$foa_cleaner_portfolio_link = 'jetpack-portfolio' === $foa_cleaner_portfolio_cpt
+	? ( get_post_type_archive_link( 'jetpack-portfolio' ) ? get_post_type_archive_link( 'jetpack-portfolio' ) : '#' )
+	: '#';
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|3-xl","right":"var:preset|spacing|md","bottom":"var:preset|spacing|3-xl","left":"var:preset|spacing|md"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--3-xl);padding-right:var(--wp--preset--spacing--md);padding-bottom:var(--wp--preset--spacing--3-xl);padding-left:var(--wp--preset--spacing--md)">
@@ -35,7 +38,7 @@ $foa_cleaner_portfolio_tax = 'jetpack-portfolio' === $foa_cleaner_portfolio_cpt 
 		<!-- wp:buttons -->
 		<div class="wp-block-buttons">
 			<!-- wp:button {"className":"is-style-ghost"} -->
-			<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="#"><?php esc_html_e( 'All projects', 'foa-cleaner' ); ?></a></div>
+			<div class="wp-block-button is-style-ghost"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( $foa_cleaner_portfolio_link ); ?>"><?php esc_html_e( 'All projects', 'foa-cleaner' ); ?></a></div>
 			<!-- /wp:button -->
 		</div>
 		<!-- /wp:buttons -->

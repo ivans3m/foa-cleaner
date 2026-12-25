@@ -15,6 +15,66 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Enqueue the copy-to-clipboard script for `core/code` blocks (idempotent).
+ *
+ * Called both on `wp_enqueue_scripts` when `has_block( 'core/code' )` matches
+ * and lazily via `render_block_core/code` so code blocks inside synced patterns
+ * or template parts are never missed.
+ *
+ * @since 1.1.0
+ */
+function foa_cleaner_enqueue_copy_code_script(): void {
+	if ( wp_script_is( 'foa-cleaner-copy-code', 'enqueued' ) ) {
+		return;
+	}
+
+	if ( ! file_exists( get_theme_file_path( 'assets/js/copy-code.js' ) ) ) {
+		return;
+	}
+
+	wp_enqueue_script(
+		'foa-cleaner-copy-code',
+		get_theme_file_uri( 'assets/js/copy-code.js' ),
+		array(),
+		foa_cleaner_asset_version( 'assets/js/copy-code.js' ),
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+
+	wp_add_inline_script(
+		'foa-cleaner-copy-code',
+		'window.foaCleanerCopyCode = ' . wp_json_encode(
+			array(
+				'copy'   => __( 'Copy', 'foa-cleaner' ),
+				'copied' => __( 'Copied', 'foa-cleaner' ),
+				'failed' => __( 'Failed', 'foa-cleaner' ),
+			)
+		) . ';',
+		'before'
+	);
+}
+
+/**
+ * Ensure copy-code script loads whenever any `core/code` block renders on the
+ * frontend (including inside Synced Patterns / `core/block`).
+ *
+ * @since 1.1.0
+ *
+ * @param string $block_content Rendered block HTML.
+ * @return string Unmodified block HTML.
+ */
+function foa_cleaner_ensure_copy_code_on_render( string $block_content ): string {
+	if ( ! is_admin() && '' !== $block_content ) {
+		foa_cleaner_enqueue_copy_code_script();
+	}
+
+	return $block_content;
+}
+add_filter( 'render_block_core/code', 'foa_cleaner_ensure_copy_code_on_render', 10, 1 );
+
+/**
  * Conditionally enqueue reading & editorial enhancement assets.
  *
  * Each script/stylesheet is loaded only on views where the relevant feature
@@ -23,30 +83,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 0.1.0
  */
 function foa_cleaner_enqueue_reading_assets(): void {
-	// Copy-to-clipboard button: load only on singular views containing a core/code block.
-	if ( is_singular() && has_block( 'core/code' ) && file_exists( get_theme_file_path( 'assets/js/copy-code.js' ) ) ) {
-		wp_enqueue_script(
-			'foa-cleaner-copy-code',
-			get_theme_file_uri( 'assets/js/copy-code.js' ),
-			array(),
-			foa_cleaner_asset_version( 'assets/js/copy-code.js' ),
-			array(
-				'in_footer' => true,
-				'strategy'  => 'defer',
-			)
-		);
-
-		wp_add_inline_script(
-			'foa-cleaner-copy-code',
-			'window.foaCleanerCopyCode = ' . wp_json_encode(
-				array(
-					'copy'   => __( 'Copy', 'foa-cleaner' ),
-					'copied' => __( 'Copied', 'foa-cleaner' ),
-					'failed' => __( 'Failed', 'foa-cleaner' ),
-				)
-			) . ';',
-			'before'
-		);
+	// Copy-to-clipboard button: eager check on singular views containing core/code.
+	if ( is_singular() && has_block( 'core/code' ) ) {
+		foa_cleaner_enqueue_copy_code_script();
 	}
 
 	// Single-post Focus Mode + 1px reading progress bar.
@@ -100,8 +139,13 @@ add_action( 'wp_enqueue_scripts', 'foa_cleaner_enqueue_reading_assets' );
  * @return int Estimated reading time in minutes (minimum 1).
  */
 function foa_cleaner_reading_time( ?int $post_id = null ): int {
-	if ( null === $post_id && is_singular() ) {
-		$post_id = get_queried_object_id();
+	if ( null === $post_id ) {
+		$loop_id = get_the_ID();
+		if ( is_int( $loop_id ) && $loop_id > 0 ) {
+			$post_id = $loop_id;
+		} elseif ( is_singular() ) {
+			$post_id = get_queried_object_id();
+		}
 	}
 
 	$post = get_post( $post_id );
@@ -109,11 +153,21 @@ function foa_cleaner_reading_time( ?int $post_id = null ): int {
 		return 1;
 	}
 
-	$text       = trim( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) );
-	$words      = '' === $text ? array() : preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY );
-	$word_count = is_array( $words ) ? count( $words ) : 0;
+	$text = trim( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) );
+	if ( '' === $text ) {
+		return 1;
+	}
 
-	return max( 1, (int) ceil( $word_count / 220 ) );
+	// Count CJK characters (Japanese, Chinese, Korean) separately at ~450 chars/min
+	// because CJK scripts do not separate words with whitespace.
+	$cjk_count = (int) preg_match_all( '/[\x{3040}-\x{30FF}\x{3400}-\x{4DBF}\x{4E00}-\x{9FFF}\x{AC00}-\x{D7AF}]/u', $text );
+	$latin     = trim( (string) preg_replace( '/[\x{3040}-\x{30FF}\x{3400}-\x{4DBF}\x{4E00}-\x{9FFF}\x{AC00}-\x{D7AF}]+/u', ' ', $text ) );
+	$words     = '' === $latin ? array() : preg_split( '/\s+/u', $latin, -1, PREG_SPLIT_NO_EMPTY );
+	$word_cnt  = is_array( $words ) ? count( $words ) : 0;
+
+	$minutes = ( $word_cnt / 220 ) + ( $cjk_count / 450 );
+
+	return max( 1, (int) ceil( $minutes ) );
 }
 
 /**
@@ -173,14 +227,14 @@ function foa_cleaner_render_yearly_archive(): string {
 		$item_date_format = _x( 'M j', 'yearly archive item date format', 'foa-cleaner' );
 
 		foreach ( $posts as $archive_post ) {
-			$title = get_the_title( $archive_post );
-			if ( '' === trim( $title ) ) {
-				$title = __( '(Untitled)', 'foa-cleaner' );
+			$raw_title = html_entity_decode( wp_strip_all_tags( get_the_title( $archive_post ) ), ENT_QUOTES, 'UTF-8' );
+			if ( '' === trim( $raw_title ) ) {
+				$raw_title = __( '(Untitled)', 'foa-cleaner' );
 			}
 
 			$output .= '<li class="foa-archive-year-item">';
 			$output .= '<time class="foa-archive-item-date" datetime="' . esc_attr( get_the_date( DATE_W3C, $archive_post ) ) . '">' . esc_html( get_the_date( $item_date_format, $archive_post ) ) . '</time>';
-			$output .= '<a class="foa-archive-item-link" href="' . esc_url( get_permalink( $archive_post ) ) . '">' . esc_html( $title ) . '</a>';
+			$output .= '<a class="foa-archive-item-link" href="' . esc_url( get_permalink( $archive_post ) ) . '">' . esc_html( $raw_title ) . '</a>';
 			$output .= '</li>';
 		}
 

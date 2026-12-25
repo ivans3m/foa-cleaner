@@ -73,7 +73,7 @@ function foa_cleaner_enqueue_toc_assets(): void {
  * @return string Filtered block HTML with anchor IDs and TOC markup when applicable.
  */
 function foa_cleaner_inject_post_toc( string $block_content ): string {
-	if ( ! foa_cleaner_should_load_toc() || '' === $block_content || get_the_ID() !== get_queried_object_id() ) {
+	if ( ! foa_cleaner_should_load_toc() || '' === $block_content || post_password_required() || get_the_ID() !== get_queried_object_id() ) {
 		return $block_content;
 	}
 
@@ -111,7 +111,12 @@ function foa_cleaner_inject_post_toc( string $block_content ): string {
 			if ( preg_match( '/\bid=(["\'])([^"\']+)\1/i', $attrs, $id_match ) ) {
 				$id = $id_match[2];
 			} else {
-				$base = sanitize_title( $label );
+				// Decode percent-encoded slugs from sanitize_title() so Arabic, Russian,
+				// Japanese, and accented headings produce valid Unicode HTML IDs that
+				// browsers match cleanly when clicking fragment links.
+				$slug = rawurldecode( sanitize_title( $label ) );
+				$base = preg_replace( '/[^\p{L}\p{N}_-]+/u', '-', $slug );
+				$base = trim( (string) $base, '-' );
 				if ( '' === $base ) {
 					$base = 'section-' . $index;
 				}
@@ -177,10 +182,12 @@ function foa_cleaner_inject_post_toc( string $block_content ): string {
 
 	$items_html = '';
 	foreach ( $headings as $item ) {
-		$item_class = 3 === $item['level'] ? 'foa-toc__item is-level-3' : 'foa-toc__item is-level-2';
+		$item_class  = 3 === $item['level'] ? 'foa-toc__item is-level-3' : 'foa-toc__item is-level-2';
+		$href_anchor = rawurlencode( $item['id'] );
 		$items_html .= sprintf(
-			'<li class="%1$s"><a class="foa-toc__link" href="#%2$s" data-foa-toc-link="%2$s">%3$s</a></li>',
+			'<li class="%1$s"><a class="foa-toc__link" href="#%2$s" data-foa-toc-link="%3$s">%4$s</a></li>',
 			esc_attr( $item_class ),
+			esc_attr( $href_anchor ),
 			esc_attr( $item['id'] ),
 			esc_html( $item['label'] )
 		);

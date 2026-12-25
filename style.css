@@ -52,7 +52,7 @@ Tags: block-patterns, block-styles, custom-colors, custom-logo, custom-menu, e-c
  *    Gated so Vibetiles owns color-scheme switching whenever it is active.
  * -------------------------------------------------------------------------- */
 
-/* Light-first variations toggled to Dark Mode */
+/* Light-first variations toggled to Dark Mode (preserves each variation's brand accent hue) */
 :root[data-foa-theme="dark"]:not([data-foa-variation-scheme="dark"]):not([data-theme]):not([data-chosen]):not([data-colours]) {
 	--wp--preset--color--base: #0F0E0C;
 	--wp--preset--color--surface: #171613;
@@ -62,11 +62,12 @@ Tags: block-patterns, block-styles, custom-colors, custom-logo, custom-menu, e-c
 	--wp--preset--color--border: #262420;
 	--wp--preset--color--border-strong: #38352F;
 	--wp--preset--color--surface-dark-text: #F6F4EE;
-	--wp--preset--color--foa-blue: #5C91FF;
-	--wp--preset--color--foa-blue-hover: #82ACFF;
+	--wp--preset--color--foa-blue: var(--foa-dark-accent, #5C91FF);
+	--wp--preset--color--foa-blue-hover: var(--foa-dark-accent-hover, #82ACFF);
 	--foa-surface-elevated: #1C1B18;
-	--foa-accent-solid: #2463EB;
-	--foa-accent-solid-hover: #1A4FD6;
+	--foa-accent-solid: var(--foa-dark-accent-solid, #2463EB);
+	--foa-accent-solid-hover: var(--foa-dark-accent-solid-hover, #1A4FD6);
+	--foa-accent-text: var(--foa-dark-accent-text, #FFFFFF);
 	--foa-btn-primary-hover: #FFFFFF;
 	--foa-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.24);
 	--foa-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.42);
@@ -382,6 +383,19 @@ body.foa-vibetiles-active .foa-theme-toggle,
 	border-color: rgba(246, 244, 238, 0.22);
 }
 
+/* Dark-accent variations (e.g. Swiss Ink #0F0E0C): invert accent buttons on dark bands */
+:root[data-foa-accent-scheme="dark"] :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-accent .wp-block-button__link {
+	background-color: var(--foa-text-invert);
+	color: #0F0E0C;
+	border-color: var(--foa-text-invert);
+}
+
+:root[data-foa-accent-scheme="dark"] :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-accent .wp-block-button__link:hover {
+	background-color: #FFFFFF;
+	color: #0F0E0C;
+	border-color: #FFFFFF;
+}
+
 :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-ghost .wp-block-button__link {
 	color: var(--foa-text-invert);
 	border-color: rgba(246, 244, 238, 0.25);
@@ -672,14 +686,20 @@ ul.is-style-checklist li::before {
 	}
 }
 
+@media (forced-colors: active) {
+	ul.is-style-checklist li::before,
+	.wp-block-details.is-style-clean-accordion summary::after {
+		background-color: CanvasText;
+		forced-color-adjust: none;
+	}
+}
+
 html[data-foa-motion="off"] {
 	scroll-behavior: auto;
 }
 
-:root[data-foa-motion="off"] *,
-:root[data-foa-motion="off"] *::before,
-:root[data-foa-motion="off"] *::after {
-	animation-duration: 0.01ms !important;
-	animation-iteration-count: 1 !important;
-	transition-duration: 0.01ms !important;
+/* Scope motion opt-out to theme interactive elements so third-party spinners keep working */
+:root[data-foa-motion="off"] :is(.foa-theme-toggle, .foa-wc-header-cart, .wp-block-button__link, .wp-element-button, .wp-block-group.is-style-card, .foa-gallery-frame img, .foa-video-frame img, .foa-portfolio-media img, .foa-blog-grid .wp-block-post-featured-image img) {
+	transition: none !important;
+	animation: none !important;
 }

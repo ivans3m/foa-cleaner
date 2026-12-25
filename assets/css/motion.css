@@ -69,10 +69,7 @@ html.foa-js-motion .foa-site-header {
 	will-change: transform;
 }
 
-html.foa-js-motion .foa-hero-enter h1:not(.foa-lines-ready):not(.foa-lines-fallback) {
-	opacity: 0;
-}
-
+/* Keep Hero H1 immediately paintable for LCP; line animation runs only once split */
 html.foa-js-motion .foa-hero-enter h1.foa-lines-ready .foa-line-inner {
 	animation: foaLineUp 0.82s cubic-bezier(0.16, 1, 0.3, 1) var(--foa-line-delay, 0.12s) both;
 }
@@ -326,4 +323,28 @@ html.foa-js-motion .foa-reveal-stagger.is-visible.wp-block-query .wp-block-post-
 
 :root[data-foa-motion="off"] .foa-cursor-glow {
 	display: none !important;
+}
+
+@media print {
+	html.foa-js-motion .foa-site-header,
+	html.foa-js-motion .foa-hero-enter h1,
+	html.foa-js-motion .foa-hero-enter .foa-line-inner,
+	html.foa-js-motion .foa-hero-enter > *,
+	html.foa-js-motion .foa-hero-enter .is-style-lead,
+	html.foa-js-motion .foa-hero-enter .wp-block-buttons,
+	html.foa-js-motion .foa-hero-enter .foa-hero-proof,
+	html.foa-js-motion .foa-reveal,
+	html.foa-js-motion .foa-reveal-left,
+	html.foa-js-motion .foa-reveal-right,
+	html.foa-js-motion .foa-reveal-stagger > *,
+	html.foa-js-motion .foa-reveal-stagger .wp-block-post-template > * {
+		opacity: 1 !important;
+		transform: none !important;
+		animation: none !important;
+		transition: none !important;
+	}
+
+	.foa-cursor-glow {
+		display: none !important;
+	}
 }

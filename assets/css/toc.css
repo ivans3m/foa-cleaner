@@ -129,6 +129,18 @@
 
 	body.admin-bar .foa-toc {
 		top: 9.5rem;
+		max-height: calc(100vh - 11.5rem);
+	}
+
+	/* Fade gracefully when wide/full-width media enters the fixed rail zone */
+	.foa-toc.is-obscured {
+		opacity: 0.12;
+		pointer-events: none;
+	}
+
+	.foa-toc.is-obscured:focus-within {
+		opacity: 1;
+		pointer-events: auto;
 	}
 
 	.foa-toc__details {

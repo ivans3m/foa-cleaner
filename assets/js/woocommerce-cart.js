@@ -15,10 +15,9 @@
 		if ( count <= 0 ) {
 			return labels.empty || 'Shopping cart';
 		}
-		var template = labels.withCount
-			|| ( 1 === count
-				? ( labels.singular || 'Shopping cart (%d)' )
-				: ( labels.plural || 'Shopping cart (%d)' ) );
+		var template = 1 === count
+			? ( labels.singular || labels.withCount || 'Shopping cart, %d item' )
+			: ( labels.plural || labels.withCount || 'Shopping cart, %d items' );
 		return template.replace( '%d', String( count ) );
 	}
 
@@ -44,20 +43,28 @@
 		} );
 	}
 
+	var inFlightFetch = false;
+	var lastSyncAt = 0;
+
 	function fetchStoreCartCount() {
-		if ( ! config.cartEndpoint || 'function' !== typeof window.fetch ) {
+		if ( ! config.cartEndpoint || 'function' !== typeof window.fetch || inFlightFetch ) {
 			return;
 		}
+		inFlightFetch = true;
 		window.fetch( config.cartEndpoint, { credentials: 'same-origin' } )
 			.then( function ( res ) {
 				return res.ok ? res.json() : null;
 			} )
 			.then( function ( data ) {
 				if ( data && 'number' === typeof data.items_count ) {
+					lastSyncAt = Date.now();
 					updateCartLinks( data.items_count );
 				}
 			} )
-			.catch( function () {} );
+			.catch( function () {} )
+			.finally( function () {
+				inFlightFetch = false;
+			} );
 	}
 
 	function subscribeToStoreApi() {
@@ -86,12 +93,14 @@
 
 		var initial = selectCart();
 		if ( null !== initial ) {
+			lastSyncAt = Date.now();
 			updateCartLinks( initial );
 		}
 
 		window.wp.data.subscribe( function () {
 			var next = selectCart();
 			if ( null !== next ) {
+				lastSyncAt = Date.now();
 				updateCartLinks( next );
 			}
 		} );
@@ -112,12 +121,15 @@
 
 		if ( window.jQuery && typeof window.jQuery === 'function' ) {
 			window.jQuery( document.body ).on(
-				'added_to_cart removed_from_cart wc_fragments_refreshed wc_fragments_loaded',
-				fetchStoreCartCount
+				'added_to_cart removed_from_cart',
+				function () {
+					lastSyncAt = Date.now();
+				}
 			);
 		}
 
-		// Catch WooCommerce Interactivity API & classic catalog AJAX add-to-cart clicks.
+		// Fallback for WooCommerce Interactivity API catalog add-to-cart clicks when no Store API event fires.
+		var fallbackTimer = null;
 		document.addEventListener( 'click', function ( event ) {
 			if ( ! ( event.target instanceof Element ) ) {
 				return;
@@ -126,8 +138,15 @@
 				'.wc-block-components-product-button .add_to_cart_button, .wp-block-woocommerce-product-button .add_to_cart_button, .products .add_to_cart_button.ajax_add_to_cart'
 			);
 			if ( target ) {
-				window.setTimeout( fetchStoreCartCount, 600 );
-				window.setTimeout( fetchStoreCartCount, 1500 );
+				var clickedAt = Date.now();
+				if ( fallbackTimer ) {
+					window.clearTimeout( fallbackTimer );
+				}
+				fallbackTimer = window.setTimeout( function () {
+					if ( lastSyncAt < clickedAt ) {
+						fetchStoreCartCount();
+					}
+				}, 800 );
 			}
 		} );
 	}

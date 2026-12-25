@@ -171,16 +171,22 @@ function foa_cleaner_render_block_placeholders( string $block_content ): string 
 	}
 
 	return (string) preg_replace_callback(
-		'/<span\s+data-foa-icon="([a-z0-9-]+)"(?:\s+data-foa-icon-class="([a-zA-Z0-9_\-\s]+)")?\s*><\/span>/',
+		'/<span\b([^>]*\bdata-foa-icon="[a-z0-9-]+"[^>]*)><\/span>/',
 		static function ( array $matches ): string {
+			$raw_attrs = $matches[1];
+			if ( ! preg_match( '/\bdata-foa-icon="([a-z0-9-]+)"/', $raw_attrs, $name_match ) ) {
+				return $matches[0];
+			}
+
 			$attrs = array();
-			if ( ! empty( $matches[2] ) ) {
-				$tokens = preg_split( '/\s+/', trim( $matches[2] ), -1, PREG_SPLIT_NO_EMPTY );
+			if ( preg_match( '/\bdata-foa-icon-class="([a-zA-Z0-9_\-\s]+)"/', $raw_attrs, $class_match ) ) {
+				$tokens = preg_split( '/\s+/', trim( $class_match[1] ), -1, PREG_SPLIT_NO_EMPTY );
 				if ( is_array( $tokens ) ) {
 					$attrs['class'] = implode( ' ', array_map( 'sanitize_html_class', $tokens ) );
 				}
 			}
-			return foa_cleaner_icon( $matches[1], $attrs );
+
+			return foa_cleaner_icon( $name_match[1], $attrs );
 		},
 		$block_content
 	);

@@ -25,6 +25,7 @@
 	}
 
 	root.classList.add( 'foa-js-motion' );
+	root.setAttribute( 'data-foa-reveal-ready', '1' );
 
 	/* ----------------------------------------------------------------------
 	 * 1. Hero Display Masked Line-Up Reveal

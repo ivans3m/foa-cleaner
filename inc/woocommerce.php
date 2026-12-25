@@ -134,9 +134,11 @@ function foa_cleaner_enqueue_woocommerce_assets(): void {
 				array(
 					'cartEndpoint' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
 					'labels'       => array(
-						'empty'     => __( 'Shopping cart', 'foa-cleaner' ),
+						'empty'    => __( 'Shopping cart', 'foa-cleaner' ),
 						/* translators: %d: number of items in the shopping cart. */
-						'withCount' => __( 'Shopping cart (%d)', 'foa-cleaner' ),
+						'singular' => __( 'Shopping cart, %d item', 'foa-cleaner' ),
+						/* translators: %d: number of items in the shopping cart. */
+						'plural'   => __( 'Shopping cart, %d items', 'foa-cleaner' ),
 					),
 				)
 			) . ';',
@@ -275,6 +277,18 @@ function foa_cleaner_woocommerce_inject_header_cart( string $block_content ): st
 		|| false !== strpos( $block_content, 'wp-block-woocommerce-mini-cart' )
 	) {
 		return $block_content;
+	}
+
+	// Also yield in PHP when the active header template part already contains WooCommerce's Mini-Cart block.
+	if ( function_exists( 'get_block_template' ) ) {
+		static $header_has_mini_cart = null;
+		if ( null === $header_has_mini_cart ) {
+			$header_tpl          = get_block_template( get_stylesheet() . '//header', 'wp_template_part' );
+			$header_has_mini_cart = ( $header_tpl && isset( $header_tpl->content ) && false !== strpos( $header_tpl->content, 'woocommerce/mini-cart' ) );
+		}
+		if ( $header_has_mini_cart ) {
+			return $block_content;
+		}
 	}
 
 	$cart_html = foa_cleaner_woocommerce_header_cart_markup();

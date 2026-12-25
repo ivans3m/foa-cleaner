@@ -233,7 +233,22 @@ function foa_cleaner_ext_parse_cv_markdown( string $raw ) {
 	}
 	$meta['links'] = $clean_links;
 
-	$body = trim( wp_strip_all_tags( $body ) );
+	// Preserve CommonMark autolinks (<https://...>, <mailto:...>) before stripping raw HTML tags,
+	// and avoid eating non-tag angle brackets like "C++ <T>" or "latency < 5ms".
+	$body = (string) preg_replace_callback(
+		'/<((?:https?:\/\/|mailto:)[^>\s]+)>/i',
+		static function ( array $m ): string {
+			$url = esc_url_raw( $m[1], array( 'http', 'https', 'mailto' ) );
+			if ( '' === $url ) {
+				return '';
+			}
+			$label = preg_replace( '/^mailto:/i', '', $url );
+			return '[' . $label . '](' . $url . ')';
+		},
+		$body
+	);
+	$body = (string) preg_replace( '/<\/?(?:script|style|iframe|object|embed|svg|form|input|button|textarea|select)\b[^>]*>/i', '', $body );
+	$body = trim( $body );
 
 	$body = (string) preg_replace_callback(
 		'/\[([^\]]+)\]\(\s*([^)\s]+)\s*\)/',
@@ -332,8 +347,10 @@ function foa_cleaner_ext_cv_format_inline_md( string $text ): string {
 		$escaped
 	);
 
+	$escaped = (string) preg_replace( '/\*\*\*(.+?)\*\*\*/', '<strong><em>$1</em></strong>', $escaped );
 	$escaped = (string) preg_replace( '/\*\*(.+?)\*\*/', '<strong>$1</strong>', $escaped );
 	$escaped = (string) preg_replace( '/(?<!\*)\*(?!\*)([^*]+?)(?<!\*)\*(?!\*)/', '<em>$1</em>', $escaped );
+	$escaped = (string) preg_replace( '/(?<![\p{L}\p{N}_])_([^_\n]+?)_(?![\p{L}\p{N}_])/u', '<em>$1</em>', $escaped );
 	$escaped = foa_cleaner_ext_cv_typographer( $escaped );
 
 	if ( ! empty( $code_tokens ) ) {
@@ -365,11 +382,14 @@ function foa_cleaner_ext_cv_format_inline_md( string $text ): string {
  * @return string Serialized Gutenberg core blocks markup.
  */
 function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
-	$lines      = explode( "\n", str_replace( array( "\r\n", "\r" ), "\n", $markdown ) );
-	$blocks     = array();
-	$list_items = array();
-	$list_type  = '';
-	$para_lines = array();
+	$lines       = explode( "\n", str_replace( array( "\r\n", "\r" ), "\n", $markdown ) );
+	$blocks      = array();
+	$list_items  = array();
+	$list_type   = '';
+	$para_lines  = array();
+	$quote_lines = array();
+	$in_code     = false;
+	$code_lines  = array();
 
 	$flush_para = static function () use ( &$para_lines, &$blocks ): void {
 		if ( empty( $para_lines ) ) {
@@ -380,13 +400,30 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 		$para_lines = array();
 	};
 
+	$flush_quote = static function () use ( &$quote_lines, &$blocks ): void {
+		if ( empty( $quote_lines ) ) {
+			return;
+		}
+		$html        = foa_cleaner_ext_cv_format_inline_md( implode( ' ', $quote_lines ) );
+		$blocks[]    = "<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>" . $html . "</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->";
+		$quote_lines = array();
+	};
+
 	$flush_list = static function () use ( &$list_items, &$list_type, &$blocks ): void {
 		if ( empty( $list_items ) ) {
 			return;
 		}
 		$serialized = array();
-		foreach ( $list_items as $item_html ) {
-			$serialized[] = "<!-- wp:list-item -->\n<li>" . $item_html . "</li>\n<!-- /wp:list-item -->";
+		foreach ( $list_items as $item ) {
+			$sub_html = '';
+			if ( ! empty( $item['children'] ) ) {
+				$child_lis = array();
+				foreach ( $item['children'] as $child_html ) {
+					$child_lis[] = "<!-- wp:list-item -->\n<li>" . $child_html . "</li>\n<!-- /wp:list-item -->";
+				}
+				$sub_html = "<!-- wp:list -->\n<ul class=\"wp-block-list\">" . implode( '', $child_lis ) . "</ul>\n<!-- /wp:list -->";
+			}
+			$serialized[] = "<!-- wp:list-item -->\n<li>" . $item['html'] . $sub_html . "</li>\n<!-- /wp:list-item -->";
 		}
 		if ( 'ol' === $list_type ) {
 			$blocks[] = "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\">" . implode( '', $serialized ) . "</ol>\n<!-- /wp:list -->";
@@ -400,14 +437,37 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 	foreach ( $lines as $line ) {
 		$trimmed = trim( $line );
 
+		// Fenced code blocks (```).
+		if ( 0 === strpos( $trimmed, '```' ) ) {
+			if ( $in_code ) {
+				$code_html  = esc_html( implode( "\n", $code_lines ) );
+				$blocks[]   = "<!-- wp:code -->\n<pre class=\"wp-block-code\"><code>" . $code_html . "</code></pre>\n<!-- /wp:code -->";
+				$code_lines = array();
+				$in_code    = false;
+			} else {
+				$flush_para();
+				$flush_quote();
+				$flush_list();
+				$in_code = true;
+			}
+			continue;
+		}
+
+		if ( $in_code ) {
+			$code_lines[] = $line;
+			continue;
+		}
+
 		if ( '' === $trimmed ) {
 			$flush_para();
+			$flush_quote();
 			$flush_list();
 			continue;
 		}
 
 		if ( preg_match( '/^(?:-{3,}|\*{3,}|_{3,})$/', $trimmed ) ) {
 			$flush_para();
+			$flush_quote();
 			$flush_list();
 			$blocks[] = "<!-- wp:separator -->\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n<!-- /wp:separator -->";
 			continue;
@@ -415,10 +475,11 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 
 		if ( preg_match( '/^(#{1,6})\s+(.+)$/', $trimmed, $m ) ) {
 			$flush_para();
+			$flush_quote();
 			$flush_list();
-			$level = min( 6, max( 1, strlen( $m[1] ) ) );
-			$html  = foa_cleaner_ext_cv_format_inline_md( $m[2] );
-			$attrs = 2 === $level ? '' : ' {"level":' . $level . '}';
+			$level    = min( 6, max( 1, strlen( $m[1] ) ) );
+			$html     = foa_cleaner_ext_cv_format_inline_md( $m[2] );
+			$attrs    = 2 === $level ? '' : ' {"level":' . $level . '}';
 			$blocks[] = sprintf(
 				"<!-- wp:heading%1\$s -->\n<h%2\$d class=\"wp-block-heading\">%3\$s</h%2\$d>\n<!-- /wp:heading -->",
 				$attrs,
@@ -428,31 +489,59 @@ function foa_cleaner_ext_cv_markdown_to_blocks( string $markdown ): string {
 			continue;
 		}
 
+		if ( preg_match( '/^>\s?(.*)$/', $trimmed, $m ) ) {
+			$flush_para();
+			$flush_list();
+			$quote_lines[] = $m[1];
+			continue;
+		}
+
+		// Nested bullet list item (2+ leading spaces or a tab).
+		if ( preg_match( '/^(?:[ ]{2,}|\t+)[-*]\s+(.+)$/', $line, $m ) && ! empty( $list_items ) ) {
+			$last_idx                                = count( $list_items ) - 1;
+			$list_items[ $last_idx ]['children'][]   = foa_cleaner_ext_cv_format_inline_md( $m[1] );
+			continue;
+		}
+
 		if ( preg_match( '/^[-*]\s+(.+)$/', $trimmed, $m ) ) {
 			$flush_para();
+			$flush_quote();
 			if ( 'ol' === $list_type ) {
 				$flush_list();
 			}
 			$list_type    = 'ul';
-			$list_items[] = foa_cleaner_ext_cv_format_inline_md( $m[1] );
+			$list_items[] = array(
+				'html'     => foa_cleaner_ext_cv_format_inline_md( $m[1] ),
+				'children' => array(),
+			);
 			continue;
 		}
 
 		if ( preg_match( '/^\d+\.\s+(.+)$/', $trimmed, $m ) ) {
 			$flush_para();
+			$flush_quote();
 			if ( 'ul' === $list_type ) {
 				$flush_list();
 			}
 			$list_type    = 'ol';
-			$list_items[] = foa_cleaner_ext_cv_format_inline_md( $m[1] );
+			$list_items[] = array(
+				'html'     => foa_cleaner_ext_cv_format_inline_md( $m[1] ),
+				'children' => array(),
+			);
 			continue;
 		}
 
+		$flush_quote();
 		$flush_list();
 		$para_lines[] = $trimmed;
 	}
 
+	if ( $in_code && ! empty( $code_lines ) ) {
+		$blocks[] = "<!-- wp:code -->\n<pre class=\"wp-block-code\"><code>" . esc_html( implode( "\n", $code_lines ) ) . "</code></pre>\n<!-- /wp:code -->";
+	}
+
 	$flush_para();
+	$flush_quote();
 	$flush_list();
 
 	return "<!-- wp:group {\"className\":\"is-style-cv\",\"layout\":{\"type\":\"default\"}} -->\n"
@@ -598,7 +687,10 @@ function foa_cleaner_ext_store_cv_markdown_file( array $parsed, string $filename
 		wp_update_attachment_metadata( $attachment_id, $attach_meta );
 	}
 
-	return (string) $uploaded['url'];
+	return array(
+		'id'  => (int) $attachment_id,
+		'url' => (string) $uploaded['url'],
+	);
 }
 
 /**
@@ -782,7 +874,10 @@ function foa_cleaner_ext_handle_cv_pdf_upload( array $file ) {
 		wp_update_attachment_metadata( $attachment_id, $attach_meta );
 	}
 
-	return (string) $uploaded['url'];
+	return array(
+		'id'  => (int) $attachment_id,
+		'url' => (string) $uploaded['url'],
+	);
 }
 
 /**
@@ -829,7 +924,7 @@ function foa_cleaner_ext_render_cv_builder_panel(): void {
 				?>
 				<div class="foa-cv-page-summary" data-foa-cv-summary data-page-id="<?php echo esc_attr( (string) $cv_page->ID ); ?>">
 					<div class="foa-cv-page-summary__info">
-						<strong class="foa-cv-page-summary__title"><?php echo esc_html( get_the_title( $cv_page ) ); ?></strong>
+						<strong class="foa-cv-page-summary__title"><?php echo esc_html( html_entity_decode( wp_strip_all_tags( get_the_title( $cv_page ) ), ENT_QUOTES, 'UTF-8' ) ); ?></strong>
 						<code class="foa-cv-page-summary__slug">/<?php echo esc_html( $cv_page->post_name ); ?>/</code>
 					</div>
 					<div class="foa-cv-page-summary__actions">
@@ -1011,28 +1106,35 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 	$raw_slug  = isset( $_POST['cv_slug'] ) ? sanitize_title( wp_unslash( (string) $_POST['cv_slug'] ) ) : 'cv';
 	$page_slug = '' !== $raw_slug ? $raw_slug : 'cv';
 
-	$pdf_url = '';
+	$pdf_url           = '';
+	$pdf_attachment_id = 0;
 	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated in helper.
 	if ( isset( $_FILES['cv_pdf'] ) && is_array( $_FILES['cv_pdf'] ) && ! empty( $_FILES['cv_pdf']['name'] ) ) {
 		$pdf_result = foa_cleaner_ext_handle_cv_pdf_upload( $_FILES['cv_pdf'] );
 		if ( is_wp_error( $pdf_result ) ) {
 			wp_send_json_error( array( 'message' => $pdf_result->get_error_message() ), 400 );
 		}
-		$pdf_url = $pdf_result;
+		$pdf_attachment_id = (int) $pdf_result['id'];
+		$pdf_url           = (string) $pdf_result['url'];
 	}
 
 	$md_base   = pathinfo( $md_name, PATHINFO_FILENAME );
 	$md_result = foa_cleaner_ext_store_cv_markdown_file( $parsed, '' !== $md_base ? $md_base : $page_slug );
 	if ( is_wp_error( $md_result ) ) {
+		if ( $pdf_attachment_id > 0 ) {
+			wp_delete_attachment( $pdf_attachment_id, true );
+		}
 		wp_send_json_error( array( 'message' => $md_result->get_error_message() ), 400 );
 	}
+	$md_attachment_id = (int) $md_result['id'];
+	$md_url           = (string) $md_result['url'];
 
 	if ( '' !== $pdf_url ) {
 		$download_url     = $pdf_url;
 		$download_label   = __( 'Download PDF', 'foa-cleaner-extended' );
-		$secondary_md_url = $md_result;
+		$secondary_md_url = $md_url;
 	} else {
-		$download_url     = $md_result;
+		$download_url     = $md_url;
 		$download_label   = __( 'Download CV.MD', 'foa-cleaner-extended' );
 		$secondary_md_url = '';
 	}
@@ -1061,11 +1163,21 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 	);
 
 	if ( is_wp_error( $page_id ) ) {
+		if ( $pdf_attachment_id > 0 ) {
+			wp_delete_attachment( $pdf_attachment_id, true );
+		}
+		if ( $md_attachment_id > 0 ) {
+			wp_delete_attachment( $md_attachment_id, true );
+		}
 		wp_send_json_error( array( 'message' => $page_id->get_error_message() ), 500 );
 	}
 
 	update_post_meta( $page_id, '_wp_page_template', 'page-cv' );
 	update_post_meta( $page_id, '_foa_cleaner_cv_source_markdown', wp_slash( foa_cleaner_ext_build_public_cv_markdown( $parsed ) ) );
+	update_post_meta( $page_id, '_foa_cleaner_cv_md_attachment_id', $md_attachment_id );
+	if ( $pdf_attachment_id > 0 ) {
+		update_post_meta( $page_id, '_foa_cleaner_cv_pdf_attachment_id', $pdf_attachment_id );
+	}
 	update_option( FOA_CLEANER_EXT_CV_PAGE_ID_OPTION, $page_id );
 
 	$post = get_post( $page_id );
@@ -1073,7 +1185,7 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 	wp_send_json_success(
 		array(
 			'pageId'     => $page_id,
-			'title'      => get_the_title( $page_id ),
+			'title'      => html_entity_decode( wp_strip_all_tags( get_the_title( $page_id ) ), ENT_QUOTES, 'UTF-8' ),
 			'slug'       => $post instanceof WP_Post ? $post->post_name : $page_slug,
 			'status'     => 'draft',
 			'previewUrl' => get_preview_post_link( $page_id ),
@@ -1091,6 +1203,13 @@ add_action( 'wp_ajax_foa_cleaner_ext_create_cv_page', 'foa_cleaner_ext_ajax_crea
 function foa_cleaner_ext_ajax_publish_cv_page(): void {
 	check_ajax_referer( 'foa_cleaner_ext_cv_action', 'nonce' );
 
+	if ( ! current_user_can( 'edit_theme_options' ) || ! current_user_can( 'publish_pages' ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'You do not have permission to publish this page.', 'foa-cleaner-extended' ) ),
+			403
+		);
+	}
+
 	$page_id = isset( $_POST['page_id'] ) ? absint( $_POST['page_id'] ) : 0;
 	$managed = foa_cleaner_ext_get_managed_cv_page();
 
@@ -1101,7 +1220,7 @@ function foa_cleaner_ext_ajax_publish_cv_page(): void {
 		);
 	}
 
-	if ( ! current_user_can( 'publish_pages' ) || ! current_user_can( 'edit_post', $page_id ) ) {
+	if ( ! current_user_can( 'edit_post', $page_id ) ) {
 		wp_send_json_error(
 			array( 'message' => __( 'You do not have permission to publish this page.', 'foa-cleaner-extended' ) ),
 			403
@@ -1138,12 +1257,25 @@ add_action( 'wp_ajax_foa_cleaner_ext_publish_cv_page', 'foa_cleaner_ext_ajax_pub
 function foa_cleaner_ext_ajax_delete_cv_page(): void {
 	check_ajax_referer( 'foa_cleaner_ext_cv_action', 'nonce' );
 
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		wp_send_json_error(
+			array( 'message' => __( 'You do not have permission to delete this page.', 'foa-cleaner-extended' ) ),
+			403
+		);
+	}
+
 	$page_id = isset( $_POST['page_id'] ) ? absint( $_POST['page_id'] ) : 0;
 	$managed = foa_cleaner_ext_get_managed_cv_page();
 
 	if ( ! $managed instanceof WP_Post || $managed->ID !== $page_id ) {
-		delete_option( FOA_CLEANER_EXT_CV_PAGE_ID_OPTION );
-		wp_send_json_success( array( 'trashed' => true ) );
+		if ( ! $managed instanceof WP_Post ) {
+			delete_option( FOA_CLEANER_EXT_CV_PAGE_ID_OPTION );
+			wp_send_json_success( array( 'trashed' => true ) );
+		}
+		wp_send_json_error(
+			array( 'message' => __( 'Managed CV page not found.', 'foa-cleaner-extended' ) ),
+			404
+		);
 	}
 
 	if ( ! current_user_can( 'delete_post', $page_id ) ) {

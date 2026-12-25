@@ -229,7 +229,8 @@ body.admin-bar .foa-site-header {
 	width: 100% !important;
 	min-width: 0 !important;
 	margin: 0 !important;
-	padding: 0 0 0.75rem 1.25rem !important;
+	padding-block: 0 0.75rem !important;
+	padding-inline: 1.25rem 0 !important;
 	background-color: transparent !important;
 	border: none !important;
 	border-radius: 0 !important;
@@ -241,7 +242,7 @@ body.admin-bar .foa-site-header {
 }
 
 .foa-site-header .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
-	font-family: var(--wp--preset--font-family--sans);
+	font-family: var(--wp--preset--font-family--body);
 	font-size: 1.0625rem;
 	font-weight: 400;
 	letter-spacing: -0.01em;

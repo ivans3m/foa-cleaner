@@ -26,8 +26,8 @@ FoA Cleaner is a restraint-first WordPress block theme crafted for SaaS product 
 == Installation ==
 
 1. In your WordPress admin panel, go to Appearance > Themes and click "Add New".
-2. Upload the `foa-cleaner.zip` archive (or search for "FoA Cleaner" once listed in the WordPress.org directory).
-3. Click "Install Now" and then "Activate".
+2. Search for "FoA Cleaner" in the WordPress.org Theme Directory (https://wordpress.org/themes/foa-cleaner/), or upload the `foa-cleaner.zip` archive via "Upload Theme".
+3. Click "Install" and then "Activate".
 4. Customize navigation, header CTA, footer, templates, and Global Style Variations under Appearance > Editor.
 5. Configure the default color mode (Auto / Light / System / Dark) and micro-animations toggle under Appearance > FoA Cleaner.
 

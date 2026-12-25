@@ -57,6 +57,7 @@ function foa_cleaner_setup(): void {
 
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'responsive-embeds' );
+	add_post_type_support( 'page', 'excerpt' );
 	add_theme_support(
 		'post-formats',
 		array( 'aside', 'quote', 'link', 'status' )
@@ -104,6 +105,7 @@ function foa_cleaner_early_head_script(): void {
 	$default_mode      = foa_cleaner_get_default_color_mode();
 	$motion_enabled    = foa_cleaner_is_motion_enabled();
 	$variation_is_dark = foa_cleaner_active_variation_is_dark();
+	$accent_palette    = foa_cleaner_get_dark_accent_tokens();
 
 	$lines = array(
 		'(function(){',
@@ -113,11 +115,23 @@ function foa_cleaner_early_head_script(): void {
 	if ( ! $motion_enabled ) {
 		$lines[] = 'root.setAttribute("data-foa-motion","off");';
 	} else {
-		$lines[] = 'if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){root.classList.add("foa-js-motion");}';
+		$lines[] = 'if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)){root.classList.add("foa-js-motion");window.setTimeout(function(){if(!root.hasAttribute("data-foa-reveal-ready")){root.classList.remove("foa-js-motion");}},1800);}';
 	}
 
 	if ( $variation_is_dark ) {
 		$lines[] = 'root.setAttribute("data-foa-variation-scheme","dark");';
+	}
+
+	if ( ! empty( $accent_palette['is_dark_accent'] ) ) {
+		$lines[] = 'root.setAttribute("data-foa-accent-scheme","dark");';
+	}
+
+	if ( ! empty( $accent_palette['dark_accent'] ) ) {
+		$lines[] = 'root.style.setProperty("--foa-dark-accent",' . wp_json_encode( $accent_palette['dark_accent'] ) . ');';
+		$lines[] = 'root.style.setProperty("--foa-dark-accent-hover",' . wp_json_encode( $accent_palette['dark_accent_hover'] ) . ');';
+		$lines[] = 'root.style.setProperty("--foa-dark-accent-solid",' . wp_json_encode( $accent_palette['dark_accent_solid'] ) . ');';
+		$lines[] = 'root.style.setProperty("--foa-dark-accent-solid-hover",' . wp_json_encode( $accent_palette['dark_accent_solid_hover'] ) . ');';
+		$lines[] = 'root.style.setProperty("--foa-dark-accent-text",' . wp_json_encode( $accent_palette['dark_accent_text'] ) . ');';
 	}
 
 	if ( ! $vibetiles_active ) {

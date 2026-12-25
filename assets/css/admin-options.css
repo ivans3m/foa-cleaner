@@ -139,27 +139,12 @@
 	gap: 10px;
 }
 
-.foa-plugin-card__message {
-	font-size: 12px;
-	color: #50575e;
-}
-
-.foa-plugin-card__message.is-error {
-	color: #b32d2e;
-}
-
 /* Inline Jetpack Install / Activate or Settings link next to integration status badges */
 .foa-inline-plugin-action {
 	display: inline-block;
 	margin-inline-start: 8px;
 	font-weight: 500;
 	text-decoration: underline;
-}
-
-.foa-inline-plugin-action.is-busy {
-	opacity: 0.65;
-	pointer-events: none;
-	text-decoration: none;
 }
 
 .foa-inline-plugin-muted {

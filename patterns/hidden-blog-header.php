@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $foa_cleaner_posts_page_id = (int) get_option( 'page_for_posts' );
 $foa_cleaner_blog_title    = $foa_cleaner_posts_page_id > 0
-	? get_the_title( $foa_cleaner_posts_page_id )
+	? html_entity_decode( wp_strip_all_tags( get_the_title( $foa_cleaner_posts_page_id ) ), ENT_QUOTES, 'UTF-8' )
 	: '';
 
 if ( '' === trim( (string) $foa_cleaner_blog_title ) ) {
