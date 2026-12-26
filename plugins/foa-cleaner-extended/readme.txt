@@ -1,9 +1,9 @@
 === FoA Cleaner Extended ===
 Contributors: ivans3m
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,9 @@ FoA Cleaner continues working completely standalone with zero errors. The admin 
 When active, the plugin permits `.md` and `.markdown` (`text/markdown`) uploads for users with the `upload_files` capability after verifying plain-text UTF-8 content without binary NUL bytes.
 
 == Changelog ==
+
+= 1.1.2 =
+* Verified and updated `Tested up to` compatibility for WordPress 7.2.
 
 = 1.1.1 =
 * Hardened CV Markdown HTML sanitization to strip executable `<script>`/`<style>` blocks with contents and all raw HTML tags (including `<img onerror>`, `<details ontoggle>`, etc.) while preserving fenced/inline code spans, CommonMark autolinks, and `<` comparisons.

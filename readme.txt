@@ -1,7 +1,7 @@
 === FoA Cleaner ===
 Contributors: ivans3m
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -62,6 +62,11 @@ No. Geist, DM Sans, and Geist Mono are self-hosted directly inside `assets/fonts
 Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in `languages/foa-cleaner.pot` (436 strings), and ship with 12 complete precompiled `.po`/`.mo`/`.l10n.php` translations (`ar`, `de_DE`, `es_ES`, `fr_FR`, `it_IT`, `ja`, `nl_NL`, `pl_PL`, `pt_BR`, `ru_RU`, `sv_SE`, `tr_TR`). All directional layout rules use CSS Logical Properties alongside a dedicated `rtl.css` stylesheet loaded automatically on both frontend and editor for right-to-left locales.
 
 == Changelog ==
+
+= 1.1.2 =
+* Verified and updated compatibility for WordPress 7.2, WooCommerce 11.4, Vibetiles 0.60, and Jetpack 16.5.
+* Improved Quick Search (`Cmd/Ctrl+K` and `/`) coexistence with Vibetiles 0.59+ / 0.60 by yielding automatically when Vibetiles' customizer or reader panel is open.
+* Preserved FoA Cleaner's sticky frosted-glass `.foa-site-header` and hairline `.foa-site-footer` classes across WooCommerce's block templates (Shop, Product, Cart, Checkout).
 
 = 1.1.1 =
 * Removed redundant base declarations in `style.css` and `editor-style.css` (plus added concrete CSS fallbacks in `styles/blocks/*.json`) so Site Editor Global Styles edits to JSON block style variations take full effect with accurate sidebar color swatches.

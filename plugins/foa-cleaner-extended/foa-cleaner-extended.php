@@ -3,7 +3,7 @@
  * Plugin Name:       FoA Cleaner Extended
  * Plugin URI:        https://github.com/ivans3m/foa-cleaner
  * Description:       Optional GitHub companion plugin for the FoA Cleaner block theme. Adds native Markdown (.md) media uploads, the CV / Resume block template and styles, and the cv-md/1.1 Markdown CV Page Builder with zero Jetpack dependency.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Requires at least: 6.6
  * Requires PHP:      8.0
  * Author:            Ivan Diuldia
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FOA_CLEANER_EXT_VERSION', '1.1.1' );
+define( 'FOA_CLEANER_EXT_VERSION', '1.1.2' );
 define( 'FOA_CLEANER_EXT_FILE', __FILE__ );
 define( 'FOA_CLEANER_EXT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FOA_CLEANER_EXT_URL', plugin_dir_url( __FILE__ ) );

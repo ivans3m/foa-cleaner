@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FOA_CLEANER_VERSION', '1.1.1' );
+define( 'FOA_CLEANER_VERSION', '1.1.2' );
 
 /**
  * Return a cache-busting version string for a theme-relative asset.
