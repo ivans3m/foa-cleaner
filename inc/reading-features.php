@@ -282,6 +282,10 @@ function foa_cleaner_single_post_reading_chrome(): void {
 	echo '<div class="foa-reading-progress" aria-hidden="true"><div class="foa-reading-progress__bar"></div></div>';
 	?>
 	<div class="foa-focus-bar" data-foa-focus-bar>
+		<button type="button" class="foa-focus-prefs-toggle" data-foa-reading-prefs-toggle aria-expanded="false" aria-controls="foa-reading-prefs" aria-label="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>" title="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>">
+			<span>Aa</span>
+		</button>
+
 		<div class="foa-reading-prefs" id="foa-reading-prefs" role="region" aria-label="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>" hidden>
 			<div class="foa-reading-prefs__row">
 				<span class="foa-reading-prefs__label"><?php esc_html_e( 'Width', 'foa-cleaner' ); ?></span>
@@ -306,10 +310,6 @@ function foa_cleaner_single_post_reading_chrome(): void {
 				</div>
 			</div>
 		</div>
-
-		<button type="button" class="foa-focus-prefs-toggle" data-foa-reading-prefs-toggle aria-expanded="false" aria-controls="foa-reading-prefs" aria-label="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>" title="<?php esc_attr_e( 'Reading preferences', 'foa-cleaner' ); ?>">
-			<span>Aa</span>
-		</button>
 
 		<button type="button" class="foa-focus-exit" data-foa-focus-exit aria-label="<?php esc_attr_e( 'Exit focus mode', 'foa-cleaner' ); ?>">
 			<?php echo foa_cleaner_icon( 'minimize-2', array( 'width' => '14', 'height' => '14' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped SVG helper. ?>

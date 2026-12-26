@@ -152,9 +152,11 @@
 				observer.observe(el);
 			});
 
-			// Avoid visual collision between the fixed desktop rail and alignwide/alignfull blocks.
+			// Avoid visual collision between the fixed desktop rail and wide/full blocks (including featured image).
 			var wideBlocks = Array.prototype.slice.call(
-				document.querySelectorAll('.foa-article-content > .alignwide, .foa-article-content > .alignfull')
+				document.querySelectorAll(
+					'.foa-single-article > .alignwide, .foa-single-article > .alignfull, .foa-article-content .alignwide, .foa-article-content .alignfull'
+				)
 			);
 			if (wideBlocks.length) {
 				var overlappingWide = new Set();

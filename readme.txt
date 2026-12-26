@@ -63,6 +63,15 @@ Yes. All user-facing strings use the `foa-cleaner` text domain, are cataloged in
 
 == Changelog ==
 
+= 1.1.1 =
+* Removed redundant base declarations in `style.css` and `editor-style.css` (plus added concrete CSS fallbacks in `styles/blocks/*.json`) so Site Editor Global Styles edits to JSON block style variations take full effect with accurate sidebar color swatches.
+* Updated `templates/page.html` and `templates/page-changelog.html` so `alignfull` and `alignwide` blocks span cleanly without being trapped in narrow containers, refined starter pattern `Template Types` metadata, and prevented duplicate `<h1>` headings in `page-about-manifesto.php`.
+* Improved accessibility & keyboard ergonomics: natural Tab order in Focus Mode reading preferences, consistent `rem`-based narrow measure aligned across all text sizes, `Cmd/Ctrl+Shift+K` / typing-target / open-modal guards and `:focus-within` ring on Quick Search, and strict `prefers-reduced-motion` respect for pure-CSS `<details>` accordions.
+* Improved desktop TOC wide-block collision detection (including `alignwide` featured images and nested wide blocks) and preserved Unicode combining marks (`\p{M}`) in non-Latin TOC anchor IDs.
+* Gated `<meta name="theme-color">` output when Vibetiles is active so mobile browser chrome never freezes to a static light color.
+* Hardened WooCommerce split CSS (editor parity for `woocommerce-header.css`, Mini-Cart drawer dark-mode rules on non-shop pages, broader classic shortcode detection, and cart count diff tracking in `woocommerce-cart.js`) and aligned `option_page_capability` to `edit_theme_options`.
+* Tightened GitHub Actions CI permissions (`contents: read` at workflow level, `contents: write` scoped strictly to the release job).
+
 = 1.1.0 =
 * Modernized for WordPress 6.8–7.1 (while keeping `Requires at least: 6.6`): pinned `theme.json` schema to 7.1, added native form element (`textInput`, `select`) and `:focus-visible` styles, and added progressive Clean Design styling for `core/accordion`, `core/post-time-to-read`, `core/footnotes`, and `core/icon`.
 * Migrated 10 core block styles to native `theme.json` v3 JSON Block Style Variations (`styles/blocks/*.json`) for Site Editor Global Styles & Style Book parity.

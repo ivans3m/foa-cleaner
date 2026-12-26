@@ -91,15 +91,18 @@
 			return null;
 		};
 
+		var lastCount = null;
 		var initial = selectCart();
 		if ( null !== initial ) {
+			lastCount = initial;
 			lastSyncAt = Date.now();
 			updateCartLinks( initial );
 		}
 
 		window.wp.data.subscribe( function () {
 			var next = selectCart();
-			if ( null !== next ) {
+			if ( null !== next && next !== lastCount ) {
+				lastCount = next;
 				lastSyncAt = Date.now();
 				updateCartLinks( next );
 			}

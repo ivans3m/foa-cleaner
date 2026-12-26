@@ -97,3 +97,51 @@
 	border-top: 1px solid var(--foa-border);
 	background-color: var(--foa-surface);
 }
+
+/* Dark-mode & Clean Design parity for Mini-Cart drawer contents on non-shop pages */
+.wc-block-mini-cart__drawer .wc-block-cart-items__row {
+	border-bottom: 1px solid var(--foa-border);
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-product-name {
+	font-family: var(--wp--preset--font-family--display);
+	font-weight: 500;
+	color: var(--foa-text);
+	text-decoration: none;
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-product-price,
+.wc-block-mini-cart__drawer .wc-block-components-formatted-money-amount {
+	font-family: var(--wp--preset--font-family--mono);
+	color: var(--foa-text-secondary);
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector {
+	border: 1px solid var(--foa-border-strong);
+	border-radius: var(--foa-radius-control);
+	background-color: var(--foa-bg);
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector::after {
+	border-color: var(--foa-border-strong);
+	border-radius: var(--foa-radius-control);
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__input,
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button {
+	color: var(--foa-text);
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-button.contained {
+	background-color: var(--foa-text);
+	color: var(--foa-bg);
+	border: 1px solid var(--foa-text);
+	border-radius: var(--foa-radius-control);
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-button.outlined {
+	background-color: transparent;
+	color: var(--foa-text);
+	border: 1px solid var(--foa-border-strong);
+	border-radius: var(--foa-radius-control);
+}

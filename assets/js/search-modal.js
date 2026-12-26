@@ -70,16 +70,20 @@
 				return;
 			}
 
-			var isCmdK = ( event.metaKey || event.ctrlKey ) && ! event.altKey && event.key.toLowerCase() === 'k';
+			var isCmdK = ( event.metaKey || event.ctrlKey ) && ! event.altKey && ! event.shiftKey && event.key.toLowerCase() === 'k';
 			var isSlash = ! event.metaKey && ! event.ctrlKey && ! event.altKey && event.key === '/';
 
 			if ( isCmdK ) {
-				event.preventDefault();
 				if ( dialog.open ) {
+					event.preventDefault();
 					closeModal();
-				} else {
-					openModal();
+					return;
 				}
+				if ( isTypingTarget( event.target ) || document.querySelector( '.wp-lightbox-overlay.active, dialog[open]' ) ) {
+					return;
+				}
+				event.preventDefault();
+				openModal();
 				return;
 			}
 

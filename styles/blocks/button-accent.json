@@ -6,8 +6,8 @@
 	"blockTypes": [ "core/button" ],
 	"styles": {
 		"color": {
-			"background": "var(--foa-accent-solid)",
-			"text": "var(--foa-accent-text)"
+			"background": "var(--foa-accent-solid, #2463EB)",
+			"text": "var(--foa-accent-text, #FFFFFF)"
 		},
 		"border": {
 			"color": "transparent",

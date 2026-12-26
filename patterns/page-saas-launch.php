@@ -5,6 +5,8 @@
  * Categories: foa-cleaner-pages
  * Block Types: core/post-content
  * Post Types: page
+ * Template Types: front-page, page-no-title
+ * Description: Full-canvas SaaS product landing page (best paired with Page (No Title / Full Canvas) template).
  * Keywords: landing, saas, product, home, starter, full page
  * Viewport Width: 1280
  *

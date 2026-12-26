@@ -4,9 +4,11 @@
 ( function () {
 	'use strict';
 
-	var config = window.foaCleanerExtCopyMd || {};
-	var labels = config.labels || {};
-	var cachedMarkdown = typeof config.markdown === 'string' ? config.markdown : null;
+	var cachedMarkdown = null;
+
+	function getConfig() {
+		return window.foaCleanerExtCopyMd || {};
+	}
 
 	function copyText( text ) {
 		if ( navigator.clipboard && typeof navigator.clipboard.writeText === 'function' ) {
@@ -37,7 +39,12 @@
 	}
 
 	function resolveMarkdown() {
+		var config = getConfig();
 		if ( null !== cachedMarkdown ) {
+			return Promise.resolve( cachedMarkdown );
+		}
+		if ( typeof config.markdown === 'string' ) {
+			cachedMarkdown = config.markdown;
 			return Promise.resolve( cachedMarkdown );
 		}
 		if ( ! config.endpoint || 'function' !== typeof window.fetch ) {
@@ -65,6 +72,7 @@
 			return;
 		}
 		event.preventDefault();
+		var labels = getConfig().labels || {};
 		var labelEl = button.querySelector( '.foa-copy-md-btn__label' );
 
 		resolveMarkdown()

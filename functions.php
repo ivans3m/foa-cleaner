@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FOA_CLEANER_VERSION', '1.1.0' );
+define( 'FOA_CLEANER_VERSION', '1.1.1' );
 
 /**
  * Return a cache-busting version string for a theme-relative asset.
@@ -112,7 +112,9 @@ function foa_cleaner_early_head_script(): void {
 	$dark_theme_color  = ( $variation_is_dark && '' !== $base_color ) ? $base_color : '#0F0E0C';
 	$initial_meta      = $variation_is_dark ? $dark_theme_color : $light_theme_color;
 
-	echo '<meta name="theme-color" content="' . esc_attr( $initial_meta ) . '">' . "\n";
+	if ( ! $vibetiles_active ) {
+		echo '<meta name="theme-color" content="' . esc_attr( $initial_meta ) . '">' . "\n";
+	}
 
 	$lines = array(
 		'(function(){',

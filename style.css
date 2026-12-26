@@ -4,7 +4,7 @@ Theme URI: https://cleaner.diuldia.com
 Author: Ivan Diuldia
 Author URI: https://ivan.diuldia.com
 Description: A universal, minimalistic WordPress block theme built on Clean Design principles: generous whitespace, self-hosted Geist and DM Sans typography, signature FoA Blue accents, built-in light and dark modes, editorial reading polish, and seamless optional Vibetiles compatibility.
-Version: 1.1.0
+Version: 1.1.1
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
@@ -330,36 +330,17 @@ body.foa-vibetiles-active .foa-theme-toggle,
 	transform: scale(0.98);
 }
 
-/* Button Style: FoA Blue Accent */
-.wp-block-button.is-style-accent .wp-block-button__link {
-	background-color: var(--foa-accent-solid);
-	color: var(--foa-accent-text);
-	border: 1px solid transparent;
-}
-
+/* Button Style hover states (base colors/borders live in styles/blocks/button-*.json
+ * so Site Editor Global Styles edits take effect without stylesheet override) */
 .wp-block-button.is-style-accent .wp-block-button__link:hover {
 	background-color: var(--foa-accent-solid-hover);
 	color: var(--foa-accent-text);
-}
-
-/* Button Style: Ghost */
-.wp-block-button.is-style-ghost .wp-block-button__link {
-	background-color: transparent;
-	color: var(--foa-text);
-	border: 1px solid var(--foa-border-strong);
 }
 
 .wp-block-button.is-style-ghost .wp-block-button__link:hover {
 	background-color: var(--foa-surface);
 	border-color: var(--foa-border-strong);
 	color: var(--foa-text);
-}
-
-/* Button Style: Light (for inverted dark sections) */
-.wp-block-button.is-style-light .wp-block-button__link {
-	background-color: var(--foa-text-invert);
-	color: #0F0E0C;
-	border: 1px solid var(--foa-text-invert);
 }
 
 .wp-block-button.is-style-light .wp-block-button__link:hover {
@@ -407,8 +388,10 @@ body.foa-vibetiles-active .foa-theme-toggle,
 	color: #FFFFFF;
 }
 
-/* Paragraph Style: Overline */
-.is-style-overline {
+/* Zero-specificity utility fallbacks for non-paragraph blocks using overline/lead
+ * (e.g. core/post-terms, core/post-excerpt, core/term-description, core/site-tagline).
+ * Global Styles edits on core/paragraph (styles/blocks/paragraph-*.json) always win. */
+:where(.is-style-overline) {
 	font-family: var(--wp--preset--font-family--body);
 	font-size: var(--wp--preset--font-size--xs);
 	font-weight: 500;
@@ -418,37 +401,22 @@ body.foa-vibetiles-active .foa-theme-toggle,
 	line-height: 1.4;
 }
 
-/* Paragraph Style: Pill Badge */
+/* Layout properties not expressible in styles/blocks/paragraph-pill.json */
 .is-style-pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
-	padding: 0.25rem 0.75rem;
-	border-radius: var(--foa-radius-pill);
-	border: 1px solid var(--foa-border);
-	background-color: var(--foa-surface);
-	color: var(--foa-text-secondary);
-	font-family: var(--wp--preset--font-family--mono);
-	font-size: var(--wp--preset--font-size--xs);
-	font-weight: 500;
-	line-height: 1.4;
 	width: fit-content;
 }
 
-/* Paragraph Style: Lead Text */
-.is-style-lead {
+:where(.is-style-lead) {
 	font-size: var(--wp--preset--font-size--lg);
 	line-height: 1.55;
 	color: var(--foa-text-secondary);
 }
 
-/* Group Style: Clean Card */
+/* Interactive transitions & hover border for Group Card (base styles in styles/blocks/group-*.json) */
 .wp-block-group.is-style-card {
-	background-color: var(--foa-bg);
-	border: 1px solid var(--foa-border);
-	border-radius: var(--foa-radius-card);
-	padding: var(--wp--preset--spacing--lg);
-	box-shadow: var(--foa-shadow-card);
 	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -456,23 +424,7 @@ body.foa-vibetiles-active .foa-theme-toggle,
 	border-color: var(--foa-border-strong);
 }
 
-/* Group Style: Elevated Card */
-.wp-block-group.is-style-card-elevated {
-	background-color: var(--foa-bg);
-	border: 1px solid var(--foa-border-strong);
-	border-radius: var(--foa-radius-card);
-	padding: var(--wp--preset--spacing--lg);
-	box-shadow: var(--foa-shadow-elevated);
-}
-
-/* Group Style: Dark Band */
-.wp-block-group.is-style-dark-band {
-	background-color: var(--foa-surface-elevated);
-	color: var(--foa-text-invert);
-	border-top: 1px solid var(--foa-border);
-	border-bottom: 1px solid var(--foa-border);
-}
-
+/* Contextual descendants inside Dark Band & Contrast sections */
 :is(.wp-block-group.is-style-dark-band, .has-contrast-background-color) :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--foa-text-invert);
 }
@@ -493,12 +445,6 @@ body.foa-vibetiles-active .foa-theme-toggle,
 
 :is(.wp-block-group.is-style-dark-band, .has-contrast-background-color) .is-style-overline {
 	color: #B4B0A9;
-}
-
-/* Group Style: Hairline Top */
-.wp-block-group.is-style-hairline-top {
-	border-top: 1px solid var(--foa-border);
-	padding-top: var(--wp--preset--spacing--xl);
 }
 
 /* Columns Style: Hairline Grid */

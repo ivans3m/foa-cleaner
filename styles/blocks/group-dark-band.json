@@ -6,7 +6,7 @@
 	"blockTypes": [ "core/group" ],
 	"styles": {
 		"color": {
-			"background": "var(--foa-surface-elevated)",
+			"background": "var(--foa-surface-elevated, #0F0E0C)",
 			"text": "var:preset|color|surface-dark-text"
 		},
 		"border": {

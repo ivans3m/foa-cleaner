@@ -59,8 +59,15 @@ function foa_cleaner_woocommerce_setup(): void {
 	add_theme_support( 'wc-product-gallery-lightbox' );
 	add_theme_support( 'wc-product-gallery-slider' );
 
+	$wc_editor_styles = array();
+	if ( file_exists( get_theme_file_path( 'assets/css/woocommerce-header.css' ) ) ) {
+		$wc_editor_styles[] = 'assets/css/woocommerce-header.css';
+	}
 	if ( file_exists( get_theme_file_path( 'assets/css/woocommerce.css' ) ) ) {
-		add_editor_style( 'assets/css/woocommerce.css' );
+		$wc_editor_styles[] = 'assets/css/woocommerce.css';
+	}
+	if ( ! empty( $wc_editor_styles ) ) {
+		add_editor_style( $wc_editor_styles );
 	}
 }
 add_action( 'after_setup_theme', 'foa_cleaner_woocommerce_setup', 20 );
@@ -120,7 +127,13 @@ function foa_cleaner_should_load_full_woocommerce_css(): bool {
 				false !== strpos( $content, 'wp:woocommerce/' )
 				|| false !== strpos( $content, '[woocommerce_' )
 				|| false !== strpos( $content, '[products' )
+				|| false !== strpos( $content, '[product_' )
 				|| false !== strpos( $content, '[add_to_cart' )
+				|| false !== strpos( $content, '[featured_products' )
+				|| false !== strpos( $content, '[sale_products' )
+				|| false !== strpos( $content, '[recent_products' )
+				|| false !== strpos( $content, '[best_selling_products' )
+				|| false !== strpos( $content, '[top_rated_products' )
 			) {
 				$is_wc_view = true;
 			}

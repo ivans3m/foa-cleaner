@@ -233,8 +233,19 @@ function foa_cleaner_ext_parse_cv_markdown( string $raw ) {
 	}
 	$meta['links'] = $clean_links;
 
-	// Preserve CommonMark autolinks (<https://...>, <mailto:...>) before stripping raw HTML tags,
-	// and avoid eating non-tag angle brackets like "C++ <T>" or "latency < 5ms".
+	// Protect fenced code blocks and inline code spans before stripping raw HTML tags.
+	$protected = array();
+	$body      = (string) preg_replace_callback(
+		'/```[\s\S]*?```|`[^`\n]+`/',
+		static function ( array $m ) use ( &$protected ): string {
+			$key               = '%%FOACV_PROTECT_' . count( $protected ) . '%%';
+			$protected[ $key ] = $m[0];
+			return $key;
+		},
+		$body
+	);
+
+	// Convert CommonMark autolinks (<https://...>, <mailto:...>) to explicit Markdown links before tag stripping.
 	$body = (string) preg_replace_callback(
 		'/<((?:https?:\/\/|mailto:)[^>\s]+)>/i',
 		static function ( array $m ): string {
@@ -247,7 +258,16 @@ function foa_cleaner_ext_parse_cv_markdown( string $raw ) {
 		},
 		$body
 	);
-	$body = (string) preg_replace( '/<\/?(?:script|style|iframe|object|embed|svg|form|input|button|textarea|select)\b[^>]*>/i', '', $body );
+
+	// Strip executable blocks including inner contents, then strip all remaining raw HTML tags
+	// (while preserving non-tag comparisons like "latency < 5ms" and protected code spans).
+	$body = (string) preg_replace( '/<(script|style|iframe|object|embed|svg)\b[^>]*>[\s\S]*?<\/\1>/i', '', $body );
+	$body = (string) preg_replace( '/<!--[\s\S]*?-->/', '', $body );
+	$body = (string) preg_replace( '/<\/?[a-zA-Z][a-zA-Z0-9:-]*(?:\s[^<>]*)?\/?>/', '', $body );
+
+	if ( ! empty( $protected ) ) {
+		$body = strtr( $body, $protected );
+	}
 	$body = trim( $body );
 
 	$body = (string) preg_replace_callback(
@@ -974,19 +994,103 @@ function foa_cleaner_ext_render_cv_builder_panel(): void {
 }
 
 /**
+ * Track whether the plugin itself is currently writing the managed CV page,
+ * so manual edits in the Block Editor invalidate stale cached Markdown source.
+ *
+ * @since 1.1.1
+ *
+ * @param bool|null $state Optional flag setter.
+ * @return bool Current internal-save state.
+ */
+function foa_cleaner_ext_cv_internal_save( ?bool $state = null ): bool {
+	static $active = false;
+	if ( null !== $state ) {
+		$active = $state;
+	}
+	return $active;
+}
+
+/**
+ * Clear stored CV Markdown source if the managed CV page is edited manually
+ * in the Block Editor, ensuring `?format=md` serializes the latest edits.
+ *
+ * @since 1.1.1
+ *
+ * @param int $post_id Saved page ID.
+ */
+function foa_cleaner_ext_invalidate_cv_markdown_on_manual_edit( int $post_id ): void {
+	if ( foa_cleaner_ext_cv_internal_save() || wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+		return;
+	}
+
+	$managed_id = absint( get_option( FOA_CLEANER_EXT_CV_PAGE_ID_OPTION, 0 ) );
+	if ( $managed_id > 0 && $managed_id === $post_id ) {
+		delete_post_meta( $post_id, '_foa_cleaner_cv_source_markdown' );
+	}
+}
+add_action( 'save_post_page', 'foa_cleaner_ext_invalidate_cv_markdown_on_manual_edit', 20 );
+
+/**
+ * Resolve the existing companion PDF attachment ID & URL for a managed CV page,
+ * validating that the attachment still exists and recovering legacy v1.0.0 PDFs
+ * linked directly in post content.
+ *
+ * @since 1.1.1
+ *
+ * @param WP_Post $cv_page Managed CV page post object.
+ * @return array{id: int, url: string} Validated attachment ID and URL (0 / '' if absent).
+ */
+function foa_cleaner_ext_resolve_existing_cv_pdf( WP_Post $cv_page ): array {
+	$pdf_id = absint( get_post_meta( $cv_page->ID, '_foa_cleaner_cv_pdf_attachment_id', true ) );
+	if ( $pdf_id > 0 ) {
+		$url = wp_get_attachment_url( $pdf_id );
+		if ( is_string( $url ) && '' !== $url ) {
+			return array(
+				'id'  => $pdf_id,
+				'url' => $url,
+			);
+		}
+		delete_post_meta( $cv_page->ID, '_foa_cleaner_cv_pdf_attachment_id' );
+	}
+
+	// Legacy v1.0.0 recovery: inspect the CV Header primary button URL for a stored PDF attachment.
+	if ( preg_match( '/class="wp-block-button is-style-ghost"><a[^>]+href="([^"]+\.pdf(?:\?[^"]*)?)"/i', $cv_page->post_content, $m ) ) {
+		$legacy_url = esc_url_raw( html_entity_decode( $m[1], ENT_QUOTES, 'UTF-8' ), array( 'http', 'https' ) );
+		if ( '' !== $legacy_url ) {
+			$recovered_id = function_exists( 'attachment_url_to_postid' ) ? absint( attachment_url_to_postid( $legacy_url ) ) : 0;
+			if ( $recovered_id > 0 ) {
+				update_post_meta( $cv_page->ID, '_foa_cleaner_cv_pdf_attachment_id', $recovered_id );
+			}
+			return array(
+				'id'  => $recovered_id,
+				'url' => $legacy_url,
+			);
+		}
+	}
+
+	return array(
+		'id'  => 0,
+		'url' => '',
+	);
+}
+
+/**
  * Render the native `<dialog>` CV upload modal.
  *
  * @since 1.0.0
  */
 function foa_cleaner_ext_render_cv_upload_modal(): void {
-	if ( ! current_user_can( 'publish_pages' ) ) {
+	$managed_cv = foa_cleaner_ext_get_managed_cv_page();
+	$can_create = current_user_can( 'publish_pages' );
+	$can_update = $managed_cv instanceof WP_Post && current_user_can( 'edit_post', $managed_cv->ID );
+
+	if ( ! $can_create && ! $can_update ) {
 		return;
 	}
 
 	$ref_url          = foa_cleaner_ext_get_cv_format_reference_url();
-	$managed_cv       = foa_cleaner_ext_get_managed_cv_page();
-	$has_existing_pdf = $managed_cv instanceof WP_Post
-		&& absint( get_post_meta( $managed_cv->ID, '_foa_cleaner_cv_pdf_attachment_id', true ) ) > 0;
+	$existing_pdf     = $managed_cv instanceof WP_Post ? foa_cleaner_ext_resolve_existing_cv_pdf( $managed_cv ) : array( 'id' => 0, 'url' => '' );
+	$has_existing_pdf = '' !== $existing_pdf['url'];
 	?>
 	<dialog class="foa-modal" id="foa-cv-upload-modal" aria-labelledby="foa-cv-modal-title">
 		<div class="foa-modal__header">
@@ -1166,6 +1270,7 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 
 	$content = foa_cleaner_ext_build_cv_page_blocks( $parsed, $download_url, $download_label, $secondary_md_url );
 
+	foa_cleaner_ext_cv_internal_save( true );
 	$page_id = wp_insert_post(
 		array(
 			'post_type'      => 'page',
@@ -1178,6 +1283,7 @@ function foa_cleaner_ext_ajax_create_cv_page(): void {
 		),
 		true
 	);
+	foa_cleaner_ext_cv_internal_save( false );
 
 	if ( is_wp_error( $page_id ) ) {
 		if ( $pdf_attachment_id > 0 ) {
@@ -1290,7 +1396,8 @@ function foa_cleaner_ext_ajax_update_cv_page(): void {
 	}
 
 	$old_md_id         = absint( get_post_meta( $managed->ID, '_foa_cleaner_cv_md_attachment_id', true ) );
-	$old_pdf_id        = absint( get_post_meta( $managed->ID, '_foa_cleaner_cv_pdf_attachment_id', true ) );
+	$existing_pdf      = foa_cleaner_ext_resolve_existing_cv_pdf( $managed );
+	$old_pdf_id        = (int) $existing_pdf['id'];
 	$keep_existing_pdf = ! empty( $_POST['keep_existing_pdf'] );
 	$new_pdf_id        = 0;
 	$pdf_url           = '';
@@ -1303,11 +1410,8 @@ function foa_cleaner_ext_ajax_update_cv_page(): void {
 		}
 		$new_pdf_id = (int) $pdf_result['id'];
 		$pdf_url    = (string) $pdf_result['url'];
-	} elseif ( $keep_existing_pdf && $old_pdf_id > 0 ) {
-		$existing_url = wp_get_attachment_url( $old_pdf_id );
-		if ( is_string( $existing_url ) && '' !== $existing_url ) {
-			$pdf_url = $existing_url;
-		}
+	} elseif ( $keep_existing_pdf && '' !== $existing_pdf['url'] ) {
+		$pdf_url = (string) $existing_pdf['url'];
 	}
 
 	$md_base   = pathinfo( $md_name, PATHINFO_FILENAME );
@@ -1341,6 +1445,7 @@ function foa_cleaner_ext_ajax_update_cv_page(): void {
 
 	$content = foa_cleaner_ext_build_cv_page_blocks( $parsed, $download_url, $download_label, $secondary_md_url );
 
+	foa_cleaner_ext_cv_internal_save( true );
 	$updated = wp_update_post(
 		array(
 			'ID'           => $managed->ID,
@@ -1349,6 +1454,7 @@ function foa_cleaner_ext_ajax_update_cv_page(): void {
 		),
 		true
 	);
+	foa_cleaner_ext_cv_internal_save( false );
 
 	if ( is_wp_error( $updated ) ) {
 		if ( $new_pdf_id > 0 ) {
@@ -1372,9 +1478,11 @@ function foa_cleaner_ext_ajax_update_cv_page(): void {
 		if ( $old_pdf_id > 0 && $old_pdf_id !== $new_pdf_id ) {
 			wp_delete_attachment( $old_pdf_id, true );
 		}
-	} elseif ( ! $keep_existing_pdf && $old_pdf_id > 0 ) {
+	} elseif ( '' === $pdf_url ) {
 		delete_post_meta( $managed->ID, '_foa_cleaner_cv_pdf_attachment_id' );
-		wp_delete_attachment( $old_pdf_id, true );
+		if ( ! $keep_existing_pdf && $old_pdf_id > 0 ) {
+			wp_delete_attachment( $old_pdf_id, true );
+		}
 	}
 
 	wp_send_json_success(

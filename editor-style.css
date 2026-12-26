@@ -75,27 +75,9 @@
 	background-color: var(--foa-text-muted);
 }
 
-/* Button Block Styles */
-.editor-styles-wrapper .wp-block-button.is-style-accent .wp-block-button__link {
-	background-color: var(--foa-accent-solid);
-	color: var(--foa-accent-text);
-	border: 1px solid transparent;
-}
-
-.editor-styles-wrapper .wp-block-button.is-style-ghost .wp-block-button__link {
-	background-color: transparent;
-	color: var(--foa-text);
-	border: 1px solid var(--foa-border-strong);
-}
-
-.editor-styles-wrapper .wp-block-button.is-style-light .wp-block-button__link {
-	background-color: var(--foa-text-invert);
-	color: #0F0E0C;
-	border: 1px solid var(--foa-text-invert);
-}
-
-/* Typography Block Styles */
-.editor-styles-wrapper .is-style-overline {
+/* Zero-specificity utility fallbacks & non-JSON layout rules (base JSON styles
+ * in styles/blocks/*.json load automatically via Global Styles so user edits win). */
+:where(.editor-styles-wrapper .is-style-overline) {
 	font-family: var(--wp--preset--font-family--body);
 	font-size: var(--wp--preset--font-size--xs);
 	font-weight: 500;
@@ -109,48 +91,16 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.375rem;
-	padding: 0.25rem 0.75rem;
-	border-radius: var(--foa-radius-pill);
-	border: 1px solid var(--foa-border);
-	background-color: var(--foa-surface);
-	color: var(--foa-text-secondary);
-	font-family: var(--wp--preset--font-family--mono);
-	font-size: var(--wp--preset--font-size--xs);
-	font-weight: 500;
-	line-height: 1.4;
 	width: fit-content;
 }
 
-.editor-styles-wrapper .is-style-lead {
+:where(.editor-styles-wrapper .is-style-lead) {
 	font-size: var(--wp--preset--font-size--lg);
 	line-height: 1.55;
 	color: var(--foa-text-secondary);
 }
 
-/* Container & Layout Block Styles */
-.editor-styles-wrapper .wp-block-group.is-style-card {
-	background-color: var(--foa-bg);
-	border: 1px solid var(--foa-border);
-	border-radius: var(--foa-radius-card);
-	padding: var(--wp--preset--spacing--lg);
-	box-shadow: var(--foa-shadow-card);
-}
-
-.editor-styles-wrapper .wp-block-group.is-style-card-elevated {
-	background-color: var(--foa-bg);
-	border: 1px solid var(--foa-border-strong);
-	border-radius: var(--foa-radius-card);
-	padding: var(--wp--preset--spacing--lg);
-	box-shadow: var(--foa-shadow-elevated);
-}
-
-.editor-styles-wrapper .wp-block-group.is-style-dark-band {
-	background-color: var(--foa-surface-elevated);
-	color: var(--foa-text-invert);
-	border-top: 1px solid var(--foa-border);
-	border-bottom: 1px solid var(--foa-border);
-}
-
+/* Contextual Dark Band descendants */
 .editor-styles-wrapper :is(.wp-block-group.is-style-dark-band, .has-contrast-background-color) :is(h1, h2, h3, h4, h5, h6) {
 	color: var(--foa-text-invert);
 }
@@ -177,11 +127,6 @@
 .editor-styles-wrapper :is(.has-contrast-background-color, .is-style-dark-band) .wp-block-button.is-style-ghost .wp-block-button__link {
 	color: var(--foa-text-invert);
 	border-color: rgba(246, 244, 238, 0.25);
-}
-
-.editor-styles-wrapper .wp-block-group.is-style-hairline-top {
-	border-top: 1px solid var(--foa-border);
-	padding-top: var(--wp--preset--spacing--xl);
 }
 
 .editor-styles-wrapper .wp-block-columns.is-style-hairline-grid {

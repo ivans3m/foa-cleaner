@@ -5,6 +5,8 @@
  * Categories: foa-cleaner-pages, foa-cleaner-portfolio
  * Block Types: core/post-content
  * Post Types: page
+ * Template Types: front-page, page-no-title
+ * Description: Full-canvas studio portfolio landing page (best paired with Page (No Title / Full Canvas) template).
  * Keywords: studio, portfolio, agency, work, projects, starter, full page
  * Viewport Width: 1280
  *

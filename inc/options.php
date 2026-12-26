@@ -476,6 +476,18 @@ function foa_cleaner_register_settings(): void {
 add_action( 'admin_init', 'foa_cleaner_register_settings' );
 
 /**
+ * Align options.php save capability with the Appearance → FoA Cleaner screen capability.
+ *
+ * @since 1.1.1
+ *
+ * @return string Required capability (`edit_theme_options`).
+ */
+function foa_cleaner_settings_capability(): string {
+	return 'edit_theme_options';
+}
+add_filter( 'option_page_capability_foa_cleaner_settings_group', 'foa_cleaner_settings_capability' );
+
+/**
  * Add the Appearance → FoA Cleaner submenu page.
  *
  * @since 0.1.0

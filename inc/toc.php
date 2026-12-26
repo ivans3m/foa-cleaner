@@ -115,7 +115,7 @@ function foa_cleaner_inject_post_toc( string $block_content ): string {
 				// Japanese, and accented headings produce valid Unicode HTML IDs that
 				// browsers match cleanly when clicking fragment links.
 				$slug = rawurldecode( sanitize_title( $label ) );
-				$base = preg_replace( '/[^\p{L}\p{N}_-]+/u', '-', $slug );
+				$base = preg_replace( '/[^\p{L}\p{M}\p{N}_-]+/u', '-', $slug );
 				$base = trim( (string) $base, '-' );
 				if ( '' === $base ) {
 					$base = 'section-' . $index;

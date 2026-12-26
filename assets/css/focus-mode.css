@@ -249,10 +249,10 @@ body.admin-bar .foa-reading-progress {
 	display: inline-flex;
 }
 
-/* Focus Mode Reading Preferences overrides */
-:root[data-foa-focus="on"][data-foa-read-measure="narrow"] .foa-single-article > :not(.alignwide):not(.alignfull),
+/* Focus Mode Reading Preferences overrides (consistent rem width keeps header & body aligned at all font sizes) */
+:root[data-foa-focus="on"][data-foa-read-measure="narrow"] .foa-single-article > :not(.alignwide):not(.alignfull):not(.foa-article-content),
 :root[data-foa-focus="on"][data-foa-read-measure="narrow"] .foa-article-content > :not(.alignwide):not(.alignfull) {
-	max-width: 60ch;
+	max-width: 38rem;
 }
 
 :root[data-foa-focus="on"][data-foa-read-size="sm"] .foa-article-content {

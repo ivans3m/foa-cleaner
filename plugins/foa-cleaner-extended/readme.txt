@@ -3,7 +3,7 @@ Contributors: ivans3m
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,12 @@ FoA Cleaner continues working completely standalone with zero errors. The admin 
 When active, the plugin permits `.md` and `.markdown` (`text/markdown`) uploads for users with the `upload_files` capability after verifying plain-text UTF-8 content without binary NUL bytes.
 
 == Changelog ==
+
+= 1.1.1 =
+* Hardened CV Markdown HTML sanitization to strip executable `<script>`/`<style>` blocks with contents and all raw HTML tags (including `<img onerror>`, `<details ontoggle>`, etc.) while preserving fenced/inline code spans, CommonMark autolinks, and `<` comparisons.
+* Rewrote HTML-to-Markdown export using `DOMDocument` for accurate inline multi-backtick code spans, language-tagged fenced code blocks, multi-paragraph blockquotes with `<cite>`, nested lists, GFM tables, and `<figure>/<figcaption>`.
+* Improved `/llms.txt` HTTP caching (cleared 404 `no-cache` headers and set `Cache-Control: public, max-age=3600`), honored `foa_cleaner_ext_markdown_post_types`, avoided running `the_content` per listed post, flushed cache on `transition_post_status`/`untrashed_post`, deferred Copy MD inline payload to `wp_footer` with cross-theme fallback, and invalidated cached CV Markdown source on manual Block Editor edits.
+* Fixed CV in-place update modal capability check for editors (`edit_post`), validated/recovered legacy v1.0.0 PDF attachments, and aligned `option_page_capability` to `edit_theme_options`.
 
 = 1.1.0 =
 * Added **Update from Markdown** in-place CV re-sync preserving the existing CV page ID, slug, publish status, and menu links (with option to keep or replace the companion PDF and automatic cleanup of replaced attachments).
