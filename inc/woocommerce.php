@@ -320,12 +320,20 @@ function foa_cleaner_woocommerce_checkout_header( array $parsed_block ): array {
 	if (
 		isset( $parsed_block['blockName'], $parsed_block['attrs']['slug'] )
 		&& 'core/template-part' === $parsed_block['blockName']
-		&& 'checkout-header' === $parsed_block['attrs']['slug']
 	) {
-		$parsed_block['attrs']['slug']      = 'header';
-		$parsed_block['attrs']['className'] = 'foa-site-header';
-		$parsed_block['attrs']['tagName']   = 'header';
-		unset( $parsed_block['attrs']['theme'] );
+		$slug       = (string) $parsed_block['attrs']['slug'];
+		$class_name = isset( $parsed_block['attrs']['className'] ) ? (string) $parsed_block['attrs']['className'] : '';
+
+		if ( 'checkout-header' === $slug ) {
+			$parsed_block['attrs']['slug']      = 'header';
+			$parsed_block['attrs']['className'] = trim( $class_name . ' foa-site-header' );
+			$parsed_block['attrs']['tagName']   = 'header';
+			unset( $parsed_block['attrs']['theme'] );
+		} elseif ( 'header' === $slug && false === strpos( $class_name, 'foa-site-header' ) ) {
+			$parsed_block['attrs']['className'] = trim( $class_name . ' foa-site-header' );
+		} elseif ( 'footer' === $slug && false === strpos( $class_name, 'foa-site-footer' ) ) {
+			$parsed_block['attrs']['className'] = trim( $class_name . ' foa-site-footer' );
+		}
 	}
 
 	return $parsed_block;

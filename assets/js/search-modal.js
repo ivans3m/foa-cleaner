@@ -18,6 +18,14 @@
 		return Boolean( target.closest( '[contenteditable="true"], [contenteditable=""]' ) );
 	}
 
+	function hasOpenOverlay() {
+		return Boolean(
+			document.querySelector(
+				'.wp-lightbox-overlay.active, dialog[open], #ldp-window:not([hidden]), .reading-panel.is-open, .reading-panel[open], [data-reading-panel-open][aria-expanded="true"]'
+			)
+		);
+	}
+
 	function init() {
 		var dialog = document.getElementById( 'foa-search-modal' );
 		if ( ! dialog || typeof dialog.showModal !== 'function' ) {
@@ -79,7 +87,7 @@
 					closeModal();
 					return;
 				}
-				if ( isTypingTarget( event.target ) || document.querySelector( '.wp-lightbox-overlay.active, dialog[open]' ) ) {
+				if ( isTypingTarget( event.target ) || hasOpenOverlay() ) {
 					return;
 				}
 				event.preventDefault();
@@ -88,7 +96,7 @@
 			}
 
 			if ( isSlash && ! dialog.open && ! isTypingTarget( event.target ) ) {
-				if ( document.querySelector( '.wp-lightbox-overlay.active, dialog[open]' ) ) {
+				if ( hasOpenOverlay() ) {
 					return;
 				}
 				event.preventDefault();
