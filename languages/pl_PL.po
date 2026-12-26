@@ -3,9 +3,9 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: FoA Cleaner 1.0.0\n"
+"Project-Id-Version: FoA Cleaner 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ivans3m/foa-cleaner/issues\n"
-"POT-Creation-Date: 2026-11-29 12:11+0100\n"
+"POT-Creation-Date: 2026-12-26 00:58+0100\n"
 "PO-Revision-Date: 2026-11-29 12:19+0100\n"
 "Last-Translator: Ivan Diuldia <https://ivan.diuldia.com>\n"
 "Language-Team: Polish\n"
@@ -13,71 +13,30 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && "
-"(n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
 "X-Domain: foa-cleaner\n"
 
-#: functions.php:190
+#: functions.php:214
 msgid "Switch to dark mode"
 msgstr "Przełącz na tryb ciemny"
 
-#: functions.php:191
+#: functions.php:215
 msgid "Switch to light mode"
 msgstr "Przełącz na tryb jasny"
 
-#: inc/block-styles.php:30
-msgid "FoA Blue"
-msgstr "FoA Blue"
-
-#: inc/block-styles.php:34
-msgid "Ghost"
-msgstr "Przezroczysty"
-
-#: inc/block-styles.php:38
-msgid "Light (On Dark)"
-msgstr "Jasny (na ciemnym tle)"
-
-#: inc/block-styles.php:44
-msgid "Overline"
-msgstr "Nadtytuł"
-
-#: inc/block-styles.php:48
-msgid "Pill Badge"
-msgstr "Etykieta pigułkowa"
-
-#: inc/block-styles.php:52
-msgid "Lead Text"
-msgstr "Tekst wprowadzający"
-
-#: inc/block-styles.php:58
-msgid "Clean Card"
-msgstr "Czysta karta"
-
-#: inc/block-styles.php:62
-msgid "Elevated Card"
-msgstr "Wypukła karta"
-
-#: inc/block-styles.php:66
-msgid "Dark Band"
-msgstr "Ciemny pas"
-
-#: inc/block-styles.php:70
-msgid "Hairline Top"
-msgstr "Cienka górna linia"
-
-#: inc/block-styles.php:76
+#: inc/block-styles.php:36
 msgid "Hairline Grid"
 msgstr "Cienka siatka"
 
-#: inc/block-styles.php:82
+#: inc/block-styles.php:42
 msgid "Checklist"
 msgstr "Lista kontrolna"
 
-#: inc/block-styles.php:88
+#: inc/block-styles.php:48
 msgid "Clean Accordion"
 msgstr "Czysty akordeon"
 
-#: inc/block-styles.php:94
+#: inc/block-styles.php:54
 msgid "Comparison Table"
 msgstr "Tabela porównawcza"
 
@@ -85,161 +44,135 @@ msgstr "Tabela porównawcza"
 msgid "Switch color mode"
 msgstr "Przełącz tryb kolorów"
 
-#: inc/options.php:252
+#: inc/options.php:420
 msgid "Appearance & Experience"
 msgstr "Wygląd i działanie"
 
-#: inc/options.php:259
+#: inc/options.php:427
 msgid "Default Color Mode"
 msgstr "Domyślny tryb kolorów"
 
-#: inc/options.php:268
+#: inc/options.php:436
 msgid "Micro-Animations"
 msgstr "Mikroanimacje"
 
-#: inc/options.php:277
+#: inc/options.php:445
 msgid "Table of Contents"
 msgstr "Spis treści"
 
-#: inc/options.php:286
+#: inc/options.php:454
+msgid "Quick Search Shortcut"
+msgstr "Skrót szybkiego wyszukiwania"
+
+#: inc/options.php:463
 msgid "Optional Integrations"
 msgstr "Opcjonalne integracje"
 
-#: inc/options.php:293
+#: inc/options.php:470
 msgid "Jetpack Portfolio"
 msgstr "Jetpack Portfolio"
 
-#: inc/options.php:314
+#: inc/options.php:491
 msgid "FoA Cleaner"
 msgstr "FoA Cleaner"
 
-#: inc/options.php:323 inc/options.php:478
+#: inc/options.php:500 inc/options.php:673
 msgid "FoA Cleaner Settings"
 msgstr "Ustawienia FoA Cleaner"
 
-#: inc/options.php:341
-msgid ""
-"Configure standalone appearance defaults and motion preferences. Typography, "
-"colors, and layouts are managed directly in the Site Editor."
-msgstr ""
-"Skonfiguruj domyślne ustawienia wyglądu i preferencje ruchu. Typografią, "
-"kolorami i układami zarządzasz bezpośrednio w Edytorze witryny."
+#: inc/options.php:518
+msgid "Configure standalone appearance defaults and motion preferences. Typography, colors, and layouts are managed directly in the Site Editor."
+msgstr "Skonfiguruj domyślne ustawienia wyglądu i preferencje ruchu. Typografią, kolorami i układami zarządzasz bezpośrednio w Edytorze witryny."
 
-#: inc/options.php:352
+#: inc/options.php:529
 msgid "Auto (match active style variation)"
 msgstr "Automatyczny (dopasuj do aktywnego wariantu stylu)"
 
-#: inc/options.php:353
+#: inc/options.php:530
 msgid "Light"
 msgstr "Jasny"
 
-#: inc/options.php:354
+#: inc/options.php:531
 msgid "System (follow visitor OS preference)"
 msgstr "Systemowy (zgodnie z ustawieniami systemu odwiedzającego)"
 
-#: inc/options.php:355
+#: inc/options.php:532
 msgid "Dark"
 msgstr "Ciemny"
 
-#: inc/options.php:370
-msgid ""
-"Vibetiles is currently active and manages live light/dark switching on the "
-"frontend."
-msgstr ""
-"Wtyczka Vibetiles jest obecnie aktywna i zarządza przełączaniem trybu "
-"jasnego/ciemnego na froncie."
+#: inc/options.php:547
+msgid "Vibetiles is currently active and manages live light/dark switching on the frontend."
+msgstr "Wtyczka Vibetiles jest obecnie aktywna i zarządza przełączaniem trybu jasnego/ciemnego na froncie."
 
-#: inc/options.php:372
-msgid ""
-"Applies to first-time visitors before they use the header light/dark "
-"switcher."
-msgstr ""
-"Dotyczy nowych odwiedzających, zanim użyją przełącznika trybu jasnego/"
-"ciemnego w nagłówku."
+#: inc/options.php:549
+msgid "Applies to first-time visitors before they use the header light/dark switcher."
+msgstr "Dotyczy nowych odwiedzających, zanim użyją przełącznika trybu jasnego/ciemnego w nagłówku."
 
-#: inc/options.php:389
+#: inc/options.php:566
 msgid "Enable subtle scroll-reveal and interaction micro-animations"
-msgstr ""
-"Włącz subtelne animacje odkrywania podczas przewijania i mikroanimacje "
-"interakcji"
+msgstr "Włącz subtelne animacje odkrywania podczas przewijania i mikroanimacje interakcji"
 
-#: inc/options.php:391
-msgid ""
-"Always disabled automatically for visitors who prefer reduced motion in "
-"their OS settings."
-msgstr ""
-"Zawsze automatycznie wyłączane dla odwiedzających z włączoną opcją "
-"ograniczonego ruchu w systemie."
+#: inc/options.php:568
+msgid "Always disabled automatically for visitors who prefer reduced motion in their OS settings."
+msgstr "Zawsze automatycznie wyłączane dla odwiedzających z włączoną opcją ograniczonego ruchu w systemie."
 
-#: inc/options.php:402
+#: inc/options.php:579
 msgid "Long posts only (4+ headings or 2,500+ characters)"
 msgstr "Tylko długie wpisy (min. 4 nagłówki lub 2500 znaków)"
 
-#: inc/options.php:403
+#: inc/options.php:580
 msgid "Always on (any post with 2+ headings)"
 msgstr "Zawsze włączony (każdy wpis z min. 2 nagłówkami)"
 
-#: inc/options.php:404
+#: inc/options.php:581
 msgid "Off"
 msgstr "Wyłączony"
 
-#: inc/options.php:417
-msgid ""
-"Automatically generates an H2/H3 Table of Contents on single blog posts: "
-"sticky margin rail on wide desktops (1520px+) and collapsible card on "
-"smaller screens."
-msgstr ""
-"Automatycznie generuje spis treści H2/H3 dla pojedynczych wpisów: "
-"przyklejony pasek boczny na szerokich ekranach (1520px+) oraz zwijaną kartę "
-"na mniejszych ekranach."
+#: inc/options.php:594
+msgid "Automatically generates an H2/H3 Table of Contents on single blog posts: sticky margin rail on wide desktops (1520px+) and collapsible card on smaller screens."
+msgstr "Automatycznie generuje spis treści H2/H3 dla pojedynczych wpisów: przyklejony pasek boczny na szerokich ekranach (1520px+) oraz zwijaną kartę na mniejszych ekranach."
 
-#: inc/options.php:426
-msgid ""
-"FoA Cleaner has zero required plugins. Enable optional integrations below "
-"only if you use them on your site."
-msgstr ""
-"FoA Cleaner nie wymaga żadnych wtyczek. Włącz poniższe opcjonalne integracje "
-"tylko wtedy, gdy korzystasz z nich na swojej stronie."
+#: inc/options.php:610
+msgid "Enable keyboard quick-search overlay (/ or Cmd/Ctrl+K)"
+msgstr "Włącz nakładkę szybkiego wyszukiwania z klawiatury (/ lub Cmd/Ctrl+K)"
 
-#: inc/options.php:440
+#: inc/options.php:612
+msgid "Opens a clean native dialog wrapping WordPress search when visitors press / or Cmd/Ctrl+K outside text fields."
+msgstr "Otwiera przejrzyste natywne okno wyszukiwania WordPress po naciśnięciu / lub Cmd/Ctrl+K poza polami tekstowymi."
+
+#: inc/options.php:621
+msgid "FoA Cleaner has zero required plugins. Enable optional integrations below only if you use them on your site."
+msgstr "FoA Cleaner nie wymaga żadnych wtyczek. Włącz poniższe opcjonalne integracje tylko wtedy, gdy korzystasz z nich na swojej stronie."
+
+#: inc/options.php:635
 msgid "Jetpack Inactive"
 msgstr "Jetpack nieaktywny"
 
-#: inc/options.php:442
-msgid ""
-"Install and activate Jetpack to enable Portfolio Projects, or build "
-"portfolios natively using Pages and FoA Cleaner portfolio patterns."
-msgstr ""
-"Zainstaluj i aktywuj Jetpack, aby włączyć projekty portfolio, lub twórz "
-"portfolio natywnie przy użyciu Stron i wzorców portfolio FoA Cleaner."
+#: inc/options.php:637
+msgid "Install and activate Jetpack to enable Portfolio Projects, or build portfolios natively using Pages and FoA Cleaner portfolio patterns."
+msgstr "Zainstaluj i aktywuj Jetpack, aby włączyć projekty portfolio, lub twórz portfolio natywnie przy użyciu Stron i wzorców portfolio FoA Cleaner."
 
-#: inc/options.php:449
-msgid "Enabled in Jetpack"
-msgstr "Włączone w Jetpack"
-
-#: inc/options.php:449
+#: inc/options.php:644
 msgid "Disabled in Jetpack"
 msgstr "Wyłączone w Jetpack"
 
-#: inc/options.php:451
+#: inc/options.php:644
+msgid "Enabled in Jetpack"
+msgstr "Włączone w Jetpack"
+
+#: inc/options.php:646
 msgid "Configure in Jetpack Settings → Writing →"
 msgstr "Skonfiguruj w Ustawienia Jetpack → Pisanie →"
 
-#: inc/options.php:454
-msgid ""
-"Managed in Jetpack Settings → Writing (Custom content types → Portfolios). "
-"When enabled, FoA Cleaner automatically activates its portfolio archive and "
-"single project templates."
-msgstr ""
-"Zarządzane w Ustawienia Jetpack → Pisanie (Własne typy treści → Portfolio). "
-"Po włączeniu FoA Cleaner automatycznie aktywuje szablony archiwum portfolio "
-"i pojedynczego projektu."
+#: inc/options.php:649
+msgid "Managed in Jetpack Settings → Writing (Custom content types → Portfolios). When enabled, FoA Cleaner automatically activates its portfolio archive and single project templates."
+msgstr "Zarządzane w Ustawienia Jetpack → Pisanie (Własne typy treści → Portfolio). Po włączeniu FoA Cleaner automatycznie aktywuje szablony archiwum portfolio i pojedynczego projektu."
 
-#: inc/options.php:490
+#: inc/options.php:685
 msgid "General"
 msgstr "Ogólne"
 
-#: inc/options.php:501
+#: inc/options.php:696
 msgid "Settings sections"
 msgstr "Sekcje ustawień"
 
@@ -256,23 +189,16 @@ msgid "FoA Cleaner: Sections"
 msgstr "FoA Cleaner: Sekcje"
 
 #: inc/pattern-categories.php:30
-msgid ""
-"Feature grids, spec strips, metrics, comparison tables, pricing, and FAQs."
-msgstr ""
-"Siatki funkcji, paski specyfikacji, wskaźniki, tabele porównawcze, cenniki i "
-"FAQ."
+msgid "Feature grids, spec strips, metrics, comparison tables, pricing, and FAQs."
+msgstr "Siatki funkcji, paski specyfikacji, wskaźniki, tabele porównawcze, cenniki i FAQ."
 
 #: inc/pattern-categories.php:33
 msgid "FoA Cleaner: Portfolio"
 msgstr "FoA Cleaner: Portfolio"
 
 #: inc/pattern-categories.php:34
-msgid ""
-"Minimal project grids, galleries, photo essays, video reels, and case-study "
-"showcases."
-msgstr ""
-"Minimalistyczne siatki projektów, galerie, fotoreportaże, showreele wideo i "
-"prezentacje studiów przypadków."
+msgid "Minimal project grids, galleries, photo essays, video reels, and case-study showcases."
+msgstr "Minimalistyczne siatki projektów, galerie, fotoreportaże, showreele wideo i prezentacje studiów przypadków."
 
 #: inc/pattern-categories.php:37
 msgid "FoA Cleaner: Social Proof"
@@ -298,40 +224,48 @@ msgstr "FoA Cleaner: Wezwanie do działania"
 msgid "High-impact closing bands and newsletter prompts."
 msgstr "Skuteczne sekcje zamykające i zachęty do zapisu na newsletter."
 
-#: inc/reading-features.php:43
+#: inc/pattern-categories.php:49
+msgid "FoA Cleaner: Full Pages"
+msgstr "FoA Cleaner: Pełne strony"
+
+#: inc/pattern-categories.php:50
+msgid "Complete starter page compositions for SaaS launches, portfolios, changelogs, and about pages."
+msgstr "Kompletne kompozycje stron startowych dla premier SaaS, portfolio, dzienników zmian i stron o nas."
+
+#: inc/reading-features.php:50
 msgid "Copy"
 msgstr "Kopiuj"
 
-#: inc/reading-features.php:44
+#: inc/reading-features.php:51
 msgid "Copied"
 msgstr "Skopiowano"
 
-#: inc/reading-features.php:45
+#: inc/reading-features.php:52
 msgid "Failed"
 msgstr "Błąd"
 
-#: inc/reading-features.php:79 inc/reading-features.php:210
+#: inc/reading-features.php:118 inc/reading-features.php:264
 msgid "Enter focus mode"
 msgstr "Włącz tryb skupienia"
 
-#: inc/reading-features.php:80 inc/reading-features.php:228
+#: inc/reading-features.php:119 inc/reading-features.php:314
 msgid "Exit focus mode"
 msgstr "Wyłącz tryb skupienia"
 
-#: inc/reading-features.php:81 inc/reading-features.php:213
+#: inc/reading-features.php:120 inc/reading-features.php:267
 msgid "Focus"
 msgstr "Skupienie"
 
-#: inc/reading-features.php:82 inc/reading-features.php:230
+#: inc/reading-features.php:121 inc/reading-features.php:316
 msgid "Exit focus"
 msgstr "Wyjdź ze skupienia"
 
-#: inc/reading-features.php:144
+#: inc/reading-features.php:198
 msgid "No posts published yet."
 msgstr "Nie opublikowano jeszcze żadnych wpisów."
 
 #. translators: %s: number of posts in a given year.
-#: inc/reading-features.php:162
+#: inc/reading-features.php:216
 #, php-format
 msgid "%s post"
 msgid_plural "%s posts"
@@ -339,17 +273,73 @@ msgstr[0] "%s wpis"
 msgstr[1] "%s wpisy"
 msgstr[2] "%s wpisów"
 
-#: inc/reading-features.php:173
+#: inc/reading-features.php:227
 msgctxt "yearly archive item date format"
 msgid "M j"
 msgstr "j M"
 
-#: inc/reading-features.php:178
+#: inc/reading-features.php:232
 msgid "(Untitled)"
 msgstr "(Bez tytułu)"
 
+#: inc/reading-features.php:285 inc/reading-features.php:310
+msgid "Reading preferences"
+msgstr "Preferencje czytania"
+
+#: inc/reading-features.php:287
+msgid "Width"
+msgstr "Szerokość"
+
+#: inc/reading-features.php:288
+msgid "Line measure"
+msgstr "Szerokość wiersza"
+
+#: inc/reading-features.php:289
+msgid "Narrow"
+msgstr "Wąska"
+
+#: inc/reading-features.php:290
+msgid "Standard"
+msgstr "Standardowa"
+
+#: inc/reading-features.php:294
+msgid "Size"
+msgstr "Rozmiar"
+
+#: inc/reading-features.php:295
+msgid "Text size"
+msgstr "Rozmiar tekstu"
+
+#: inc/reading-features.php:296
+msgid "Smaller text"
+msgstr "Mniejszy tekst"
+
+#: inc/reading-features.php:297
+msgid "Default text size"
+msgstr "Domyślny rozmiar tekstu"
+
+#: inc/reading-features.php:298
+msgid "Larger text"
+msgstr "Większy tekst"
+
+#: inc/reading-features.php:302
+msgid "Type"
+msgstr "Krój"
+
+#: inc/reading-features.php:303
+msgid "Typeface"
+msgstr "Krój pisma"
+
+#: inc/reading-features.php:304
+msgid "Sans"
+msgstr "Bezszeryfowy"
+
+#: inc/reading-features.php:305
+msgid "Serif"
+msgstr "Szeryfowy"
+
 #. translators: %d: estimated reading time in minutes.
-#: inc/reading-features.php:250
+#: inc/reading-features.php:339
 #, php-format
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -357,15 +347,15 @@ msgstr[0] "%d min czytania"
 msgstr[1] "%d min czytania"
 msgstr[2] "%d min czytania"
 
-#: inc/reading-features.php:297
+#: inc/reading-features.php:386
 msgid "Post navigation"
 msgstr "Nawigacja po wpisach"
 
-#: inc/reading-features.php:362
+#: inc/reading-features.php:451
 msgid "Page navigation"
 msgstr "Nawigacja po stronach"
 
-#: inc/reading-features.php:362
+#: inc/reading-features.php:451
 msgid "Pages:"
 msgstr "Strony:"
 
@@ -374,40 +364,24 @@ msgid "Vibetiles"
 msgstr "Vibetiles"
 
 #: inc/recommended-plugins.php:32
-msgid ""
-"Live color palettes, typography, and light/dark style exploration for "
-"visitors and site owners. FoA Cleaner automatically hands off color "
-"switching when active."
-msgstr ""
-"Interaktywne palety kolorów, typografia oraz podgląd trybu jasnego/ciemnego "
-"dla odwiedzających i właścicieli witryn. Po aktywacji FoA Cleaner "
-"automatycznie przekazuje jej obsługę przełączania kolorów."
+msgid "Live color palettes, typography, and light/dark style exploration for visitors and site owners. FoA Cleaner automatically hands off color switching when active."
+msgstr "Interaktywne palety kolorów, typografia oraz podgląd trybu jasnego/ciemnego dla odwiedzających i właścicieli witryn. Po aktywacji FoA Cleaner automatycznie przekazuje jej obsługę przełączania kolorów."
 
 #: inc/recommended-plugins.php:38
 msgid "Jetpack"
 msgstr "Jetpack"
 
 #: inc/recommended-plugins.php:39
-msgid ""
-"Optional companion for Portfolio Projects (jetpack-portfolio). FoA Cleaner "
-"automatically activates dedicated portfolio archive and single project "
-"templates when enabled."
-msgstr ""
-"Opcjonalna wtyczka towarzysząca dla projektów portfolio (jetpack-portfolio). "
-"Po jej włączeniu FoA Cleaner automatycznie aktywuje dedykowane szablony "
-"archiwum portfolio i pojedynczego projektu."
+msgid "Optional companion for Portfolio Projects (jetpack-portfolio). FoA Cleaner automatically activates dedicated portfolio archive and single project templates when enabled."
+msgstr "Opcjonalna wtyczka towarzysząca dla projektów portfolio (jetpack-portfolio). Po jej włączeniu FoA Cleaner automatycznie aktywuje dedykowane szablony archiwum portfolio i pojedynczego projektu."
 
 #: inc/recommended-plugins.php:45
 msgid "WooCommerce"
 msgstr "WooCommerce"
 
 #: inc/recommended-plugins.php:46
-msgid ""
-"Optional e-commerce companion. Automatically activates Clean Design styling "
-"for product grids, single products, cart, checkout, and account pages."
-msgstr ""
-"Opcjonalny dodatek e-commerce. Automatycznie aktywuje styl Clean Design dla "
-"siatek produktów, stron pojedynczych produktów, koszyka, kasy i stron konta."
+msgid "Optional e-commerce companion. Automatically activates Clean Design styling for product grids, single products, cart, checkout, and account pages."
+msgstr "Opcjonalny dodatek e-commerce. Automatycznie aktywuje styl Clean Design dla siatek produktów, stron pojedynczych produktów, koszyka, kasy i stron konta."
 
 #: inc/recommended-plugins.php:170
 msgid "Install Jetpack in Plugins →"
@@ -426,14 +400,8 @@ msgid "Recommended Companion Plugins"
 msgstr "Zalecane wtyczki towarzyszące"
 
 #: inc/recommended-plugins.php:199
-msgid ""
-"FoA Cleaner works completely standalone with zero required plugins. Install "
-"any optional companion below from WordPress Plugins if you want extra "
-"workflows."
-msgstr ""
-"FoA Cleaner działa całkowicie samodzielnie i nie wymaga żadnych wtyczek. "
-"Zainstaluj wybraną opcjonalną wtyczkę towarzyszącą poniżej w sekcji Wtyczki "
-"WordPressa, aby dodać kolejne funkcje."
+msgid "FoA Cleaner works completely standalone with zero required plugins. Install any optional companion below from WordPress Plugins if you want extra workflows."
+msgstr "FoA Cleaner działa całkowicie samodzielnie i nie wymaga żadnych wtyczek. Zainstaluj wybraną opcjonalną wtyczkę towarzyszącą poniżej w sekcji Wtyczki WordPressa, aby dodać kolejne funkcje."
 
 #: inc/recommended-plugins.php:218
 msgid "Active"
@@ -461,11 +429,40 @@ msgstr "Znajdź we Wtyczkach"
 
 #: inc/recommended-plugins.php:240
 msgid "Ask a site administrator to install or activate this plugin."
-msgstr ""
-"Poproś administratora witryny o zainstalowanie lub włączenie tej wtyczki."
+msgstr "Poproś administratora witryny o zainstalowanie lub włączenie tej wtyczki."
+
+#: inc/search-modal.php:63
+msgid "Quick search"
+msgstr "Szybkie wyszukiwanie"
+
+#: inc/search-modal.php:69
+msgid "Search the site"
+msgstr "Szukaj w witrynie"
+
+#: inc/search-modal.php:76
+msgid "Search posts, pages, and topics…"
+msgstr "Szukaj wpisów, stron i tematów…"
+
+#: inc/search-modal.php:80
+msgid "Close search"
+msgstr "Zamknij wyszukiwanie"
+
+#: inc/search-modal.php:86
+msgid "to search"
+msgstr "aby szukać"
+
+#: inc/search-modal.php:88
+msgid "to close"
+msgstr "aby zamknąć"
+
+#: inc/search-modal.php:90 patterns/hidden-404.php:31
+#: patterns/hidden-footer.php:40 patterns/hidden-footer.php:42
+#: patterns/hidden-search-results.php:17
+msgid "Search"
+msgstr "Szukaj"
 
 #. translators: %d: number of headings in the table of contents
-#: inc/toc.php:174
+#: inc/toc.php:179
 #, php-format
 msgid "%d section"
 msgid_plural "%d sections"
@@ -473,45 +470,38 @@ msgstr[0] "%d sekcja"
 msgstr[1] "%d sekcje"
 msgstr[2] "%d sekcji"
 
-#: inc/toc.php:200
+#: inc/toc.php:207
 msgid "Table of contents"
 msgstr "Spis treści"
 
-#: inc/toc.php:201
+#: inc/toc.php:208
 msgid "On this page"
 msgstr "Na tej stronie"
 
-#: inc/vibetiles.php:192
+#: inc/vibetiles.php:210
 msgid "Vibetiles Live Design"
 msgstr "Projektowanie na żywo Vibetiles"
 
 #. translators: %s: active Vibetiles site default style label
-#: inc/vibetiles.php:198
+#: inc/vibetiles.php:216
 #, php-format
 msgid "Site Default: %s"
 msgstr "Domyślny styl witryny: %s"
 
-#: inc/vibetiles.php:204
+#: inc/vibetiles.php:222
 msgid "FoA Cleaner Default"
 msgstr "Domyślny FoA Cleaner"
 
-#: inc/vibetiles.php:208
-msgid ""
-"Vibetiles is active and manages live color palettes, typography, and light/"
-"dark switching on your frontend. Open the Vibetiles panel on your live site "
-"as an administrator to publish, edit, or reset styles."
-msgstr ""
-"Vibetiles jest aktywny i zarządza paletami kolorów na żywo, typografią oraz "
-"przełączaniem trybu jasnego i ciemnego w witrynie. Otwórz panel Vibetiles na "
-"żywej stronie jako administrator, aby publikować, edytować lub resetować "
-"style."
+#: inc/vibetiles.php:226
+msgid "Vibetiles is active and manages live color palettes, typography, and light/dark switching on your frontend. Open the Vibetiles panel on your live site as an administrator to publish, edit, or reset styles."
+msgstr "Vibetiles jest aktywny i zarządza paletami kolorów na żywo, typografią oraz przełączaniem trybu jasnego i ciemnego w witrynie. Otwórz panel Vibetiles na żywej stronie jako administrator, aby publikować, edytować lub resetować style."
 
-#: inc/vibetiles.php:214
+#: inc/vibetiles.php:232
 msgid "Open Live Customizer"
 msgstr "Otwórz personalizację na żywo"
 
 #. translators: %d: number of saved Vibetiles styles
-#: inc/vibetiles.php:222
+#: inc/vibetiles.php:240
 #, php-format
 msgid "%d saved Vibetiles style configured."
 msgid_plural "%d saved Vibetiles styles configured."
@@ -519,25 +509,16 @@ msgstr[0] "Skonfigurowano %d zapisany styl Vibetiles."
 msgstr[1] "Skonfigurowano %d zapisane style Vibetiles."
 msgstr[2] "Skonfigurowano %d zapisanych stylów Vibetiles."
 
-#: inc/vibetiles.php:226
-msgid ""
-"Visitors currently see FoA Cleaner’s original Clean Design Light default."
-msgstr ""
-"Odwiedzający widzą obecnie oryginalny domyślny styl Clean Design Light "
-"motywu FoA Cleaner."
+#: inc/vibetiles.php:244
+msgid "Visitors currently see FoA Cleaner’s original Clean Design Light default."
+msgstr "Odwiedzający widzą obecnie oryginalny domyślny styl Clean Design Light motywu FoA Cleaner."
 
-#: inc/woocommerce.php:137 inc/woocommerce.php:244
+#: inc/woocommerce.php:233 inc/woocommerce.php:342
 msgid "Shopping cart"
 msgstr "Koszyk"
 
 #. translators: %d: number of items in the shopping cart.
-#: inc/woocommerce.php:139
-#, php-format
-msgid "Shopping cart (%d)"
-msgstr "Koszyk (%d)"
-
-#. translators: %d: number of items in the shopping cart.
-#: inc/woocommerce.php:241
+#: inc/woocommerce.php:235 inc/woocommerce.php:237 inc/woocommerce.php:339
 #, php-format
 msgid "Shopping cart, %d item"
 msgid_plural "Shopping cart, %d items"
@@ -560,6 +541,74 @@ msgstr "Wszystkie artykuły"
 #: patterns/blog-grid.php:53
 msgid "Publish your first post to populate this writing grid."
 msgstr "Opublikuj swój pierwszy wpis, aby wypełnić tę siatkę artykułów."
+
+#: patterns/changelog-timeline.php:26
+msgid "v1.1.0"
+msgstr "v1.1.0"
+
+#: patterns/changelog-timeline.php:29
+msgid "October 2026"
+msgstr "Październik 2026"
+
+#: patterns/changelog-timeline.php:39
+msgid "Faster asset loading, keyboard search, and reading controls."
+msgstr "Szybsze ładowanie zasobów, wyszukiwanie z klawiatury i opcje czytania."
+
+#: patterns/changelog-timeline.php:43
+msgid "A focused refinement release bringing native section styles, modular per-block CSS loading, and calmer long-form reading ergonomics."
+msgstr "Skoncentrowane wydanie ulepszające z natywnymi stylami sekcji, modułowym CSS dla bloków i wygodniejszym czytaniem długich tekstów."
+
+#: patterns/changelog-timeline.php:47
+msgid "Added"
+msgstr "Dodano"
+
+#: patterns/changelog-timeline.php:53
+msgid "Command-style quick search overlay triggered with / or Cmd/Ctrl+K."
+msgstr "Szybkie wyszukiwanie w stylu palety poleceń wywoływane przez / lub Cmd/Ctrl+K."
+
+#: patterns/changelog-timeline.php:56
+msgid "Focus Mode reading preferences popover for line width, size, and typeface."
+msgstr "Panel preferencji czytania w trybie skupienia do zmiany szerokości, rozmiaru i kroju pisma."
+
+#: patterns/changelog-timeline.php:62
+msgid "Improved"
+msgstr "Ulepszono"
+
+#: patterns/changelog-timeline.php:68
+msgid "Per-block conditional CSS delivery and cross-document view transitions."
+msgstr "Warunkowe ładowanie CSS dla poszczególnych bloków i płynne przejścia widoków między stronami."
+
+#: patterns/changelog-timeline.php:71
+msgid "Variation-aware dark mode accent preservation across all Global Style presets."
+msgstr "Zachowanie koloru akcentu wybranego wariantu w trybie ciemnym we wszystkich stylach globalnych."
+
+#: patterns/changelog-timeline.php:87
+msgid "v1.0.0"
+msgstr "v1.0.0"
+
+#: patterns/changelog-timeline.php:90
+msgid "September 2026"
+msgstr "Wrzesień 2026"
+
+#: patterns/changelog-timeline.php:100
+msgid "Initial public release."
+msgstr "Pierwsze publiczne wydanie."
+
+#: patterns/changelog-timeline.php:104
+msgid "Launched the core design system, self-hosted variable typography, standalone light/dark switcher, and complete native pattern library."
+msgstr "Premiera głównego systemu projektowego, lokalnych czcionek zmiennych, niezależnego przełącznika trybu jasnego/ciemnego i pełnej biblioteki natywnych wzorców."
+
+#: patterns/changelog-timeline.php:108
+msgid "Highlights"
+msgstr "Najważniejsze zmiany"
+
+#: patterns/changelog-timeline.php:114
+msgid "Zero-dependency core block architecture with full RTL and 12 bundled translations."
+msgstr "Architektura natywnych bloków bez zależności, z pełną obsługą RTL i 12 wbudowanymi tłumaczeniami."
+
+#: patterns/changelog-timeline.php:117
+msgid "Optional zero-dependency WooCommerce, Jetpack Portfolio, and Vibetiles harmony."
+msgstr "Opcjonalna, bezproblemowa zgodność z WooCommerce, Jetpack Portfolio i Vibetiles bez wymuszonych zależności."
 
 #: patterns/comparison-table.php:22
 msgid "Comparison"
@@ -638,12 +687,8 @@ msgid "Publish cleaner pages."
 msgstr "Publikuj przejrzystsze strony."
 
 #: patterns/cta-dark.php:30
-msgid ""
-"Start your next project with calm structure, crisp typography, and generous "
-"breathing room."
-msgstr ""
-"Rozpocznij kolejny projekt ze spokojną strukturą, wyrazistą typografią i "
-"dużą ilością oddechu."
+msgid "Start your next project with calm structure, crisp typography, and generous breathing room."
+msgstr "Rozpocznij kolejny projekt ze spokojną strukturą, wyrazistą typografią i dużą ilością oddechu."
 
 #: patterns/cta-dark.php:36
 msgid "Get Started"
@@ -662,67 +707,40 @@ msgid "Common questions."
 msgstr "Najczęstsze pytania."
 
 #: patterns/faq-accordion.php:30
-msgid ""
-"Built with native HTML details blocks so every answer is accessible without "
-"extra JavaScript."
-msgstr ""
-"Zbudowane w oparciu o natywne bloki HTML details, dzięki czemu każda "
-"odpowiedź jest dostępna bez dodatkowego JavaScriptu."
+msgid "Built with native HTML details blocks so every answer is accessible without extra JavaScript."
+msgstr "Zbudowane w oparciu o natywne bloki HTML details, dzięki czemu każda odpowiedź jest dostępna bez dodatkowego JavaScriptu."
 
 #: patterns/faq-accordion.php:38
-msgid "Does FoA Cleaner require any third-party plugins?"
-msgstr "Czy FoA Cleaner wymaga jakichkolwiek zewnętrznych wtyczek?"
+msgid "How quickly can our team get started?"
+msgstr "Jak szybko nasz zespół może zacząć?"
 
 #: patterns/faq-accordion.php:39
-msgid ""
-"No. Every template, pattern, dark-mode control, and editorial feature works "
-"completely standalone on WordPress 6.6+. Optional Vibetiles integration "
-"activates automatically if you install the plugin."
-msgstr ""
-"Nie. Każdy szablon, wzorzec, przełącznik trybu ciemnego i funkcja redakcyjna "
-"działają całkowicie samodzielnie na WordPress 6.6+. Opcjonalna integracja z "
-"Vibetiles uruchamia się automatycznie po zainstalowaniu wtyczki."
+msgid "Most teams launch within a single afternoon. Start with the default structure, invite collaborators, and tailor sections as your roadmap evolves."
+msgstr "Większość zespołów uruchamia projekt w jedno popołudnie. Zacznij od domyślnej struktury, zaproś współpracowników i dostosowuj sekcje wraz z rozwojem planów."
 
 #: patterns/faq-accordion.php:44
-msgid "Are the bundled fonts self-hosted and GDPR friendly?"
-msgstr "Czy dołączone fonty są hostowane lokalnie i zgodne z RODO?"
+msgid "Can we change plans or cancel at any time?"
+msgstr "Czy możemy zmienić plan lub anulować w dowolnym momencie?"
 
 #: patterns/faq-accordion.php:45
-msgid ""
-"Yes. Geist, DM Sans, and Geist Mono are served directly from the theme "
-"folder as SIL OFL 1.1 variable .woff2 files with zero external CDN requests."
-msgstr ""
-"Tak. Geist, DM Sans i Geist Mono są serwowane bezpośrednio z katalogu motywu "
-"jako zmienne pliki .woff2 na licencji SIL OFL 1.1 bez żadnych zewnętrznych "
-"żądań CDN."
+msgid "Yes. Upgrade, downgrade, or pause directly from your workspace billing settings with zero lock-in and prorated billing."
+msgstr "Tak. Możesz zmienić plan lub wstrzymać subskrypcję bezpośrednio w ustawieniach rozliczeń bez zobowiązań i z rozliczeniem proporcjonalnym."
 
 #: patterns/faq-accordion.php:50
-msgid "Can I turn off scroll-reveal animations?"
-msgstr "Czy mogę wyłączyć animacje odkrywania przy przewijaniu?"
+msgid "How is customer data stored and protected?"
+msgstr "Jak przechowywane i chronione są dane klientów?"
 
 #: patterns/faq-accordion.php:51
-msgid ""
-"Yes. Toggle micro-animations off anytime under Appearance → FoA Cleaner, or "
-"via the foa_cleaner_enable_motion PHP filter. Visitors with OS reduced-"
-"motion enabled always get static rendering automatically."
-msgstr ""
-"Tak. Możesz wyłączyć mikroanimacje w dowolnym momencie w Wygląd → FoA "
-"Cleaner lub za pomocą filtra PHP foa_cleaner_enable_motion. Odwiedzający z "
-"włączoną opcją ograniczonego ruchu w systemie zawsze automatycznie widzą "
-"statyczny układ."
+msgid "All workspace data is encrypted in transit and at rest, with daily automated backups and role-based access controls included on every tier."
+msgstr "Wszystkie dane są szyfrowane podczas przesyłania i przechowywania, z codziennymi automatycznymi kopiami zapasowymi oraz kontrolą dostępu opartą na rolach w każdym planie."
 
 #: patterns/faq-accordion.php:56
-msgid "What happens to my content if I switch themes later?"
-msgstr "Co stanie się z moją treścią, jeśli później zmienię motyw?"
+msgid "Do you support exporting our content later?"
+msgstr "Czy można później wyeksportować nasze treści?"
 
 #: patterns/faq-accordion.php:57
-msgid ""
-"Every pattern uses standard WordPress core blocks with zero custom theme-"
-"locked blocks or shortcodes, so your pages remain intact wherever you move."
-msgstr ""
-"Każdy wzorzec korzysta ze standardowych bloków rdzenia WordPress bez "
-"własnych bloków ani shortcode’ów przypisanych do motywu, więc Twoje strony "
-"pozostaną nienaruszone po każdej zmianie."
+msgid "Every document and asset can be exported in open standard formats at any time, ensuring your work always remains portable."
+msgstr "Każdy dokument i zasób można w dowolnym momencie wyeksportować w otwartych formatach standardowych, zapewniając pełną przenośność pracy."
 
 #: patterns/features-grid.php:24
 msgid "Capabilities"
@@ -733,84 +751,56 @@ msgid "Everything essential, nothing extraneous."
 msgstr "Wszystko, co niezbędne, nic zbędnego."
 
 #: patterns/features-grid.php:35
-msgid ""
-"Six focused capabilities built directly on native WordPress architecture — "
-"no page builders, no runtime weight."
-msgstr ""
-"Sześć dopracowanych możliwości zbudowanych bezpośrednio na natywnej "
-"architekturze WordPress — bez kreatorów stron i zbędnego balastu."
+msgid "Six focused capabilities built directly on native WordPress architecture — no page builders, no runtime weight."
+msgstr "Sześć dopracowanych możliwości zbudowanych bezpośrednio na natywnej architekturze WordPress — bez kreatorów stron i zbędnego balastu."
 
 #: patterns/features-grid.php:56
 msgid "Full Site Editing"
 msgstr "Pełna edycja witryny"
 
 #: patterns/features-grid.php:59
-msgid ""
-"Edit headers, footers, templates, and typography visually without touching "
-"PHP."
-msgstr ""
-"Edytuj nagłówki, stopki, szablony i typografię wizualnie bez dotykania kodu "
-"PHP."
+msgid "Edit headers, footers, templates, and typography visually without touching PHP."
+msgstr "Edytuj nagłówki, stopki, szablony i typografię wizualnie bez dotykania kodu PHP."
 
 #: patterns/features-grid.php:78
 msgid "Built-In Dark Mode"
 msgstr "Wbudowany tryb ciemny"
 
 #: patterns/features-grid.php:81
-msgid ""
-"Flash-free light and dark switching out of the box, with graceful Vibetiles "
-"handoff."
-msgstr ""
-"Przełączanie trybu jasnego i ciemnego bez migotania od razu po instalacji, z "
-"płynnym przekazaniem obsługi do Vibetiles."
+msgid "Flash-free light and dark switching out of the box, with graceful Vibetiles handoff."
+msgstr "Przełączanie trybu jasnego i ciemnego bez migotania od razu po instalacji, z płynnym przekazaniem obsługi do Vibetiles."
 
 #: patterns/features-grid.php:100
 msgid "Conditional Assets"
 msgstr "Warunkowe zasoby"
 
 #: patterns/features-grid.php:103
-msgid ""
-"Copy-code, Focus Mode, and motion scripts load only where they are actually "
-"used."
-msgstr ""
-"Skrypty kopiowania kodu, trybu skupienia i animacji ładują się wyłącznie "
-"tam, gdzie są faktycznie używane."
+msgid "Copy-code, Focus Mode, and motion scripts load only where they are actually used."
+msgstr "Skrypty kopiowania kodu, trybu skupienia i animacji ładują się wyłącznie tam, gdzie są faktycznie używane."
 
 #: patterns/features-grid.php:126
 msgid "Editorial Focus Mode"
 msgstr "Redakcyjny tryb skupienia"
 
 #: patterns/features-grid.php:129
-msgid ""
-"Readers can step chrome back with one click while tracking progress via a "
-"1px top bar."
-msgstr ""
-"Czytelnicy mogą jednym kliknięciem ukryć zbędny interfejs i śledzić postęp "
-"czytania za pomocą paska o grubości 1px u góry ekranu."
+msgid "Readers can step chrome back with one click while tracking progress via a 1px top bar."
+msgstr "Czytelnicy mogą jednym kliknięciem ukryć zbędny interfejs i śledzić postęp czytania za pomocą paska o grubości 1px u góry ekranu."
 
 #: patterns/features-grid.php:148
 msgid "Vibetiles Harmony"
 msgstr "Harmonia z Vibetiles"
 
 #: patterns/features-grid.php:151
-msgid ""
-"Concrete hex tokens and standard landmarks let Vibetiles dial colors and "
-"fonts seamlessly."
-msgstr ""
-"Konkretne tokeny hex i standardowe punkty orientacyjne pozwalają Vibetiles "
-"płynnie dostrajać kolory i fonty."
+msgid "Concrete hex tokens and standard landmarks let Vibetiles dial colors and fonts seamlessly."
+msgstr "Konkretne tokeny hex i standardowe punkty orientacyjne pozwalają Vibetiles płynnie dostrajać kolory i fonty."
 
 #: patterns/features-grid.php:170
 msgid "Accessible by Default"
 msgstr "Dostępny domyślnie"
 
 #: patterns/features-grid.php:173
-msgid ""
-"Semantic landmarks, crisp focus rings, keyboard flows, and reduced-motion "
-"safeguards."
-msgstr ""
-"Semantyczne punkty orientacyjne, wyraźne obramowania fokusu, obsługa "
-"klawiatury i zabezpieczenia ograniczonego ruchu."
+msgid "Semantic landmarks, crisp focus rings, keyboard flows, and reduced-motion safeguards."
+msgstr "Semantyczne punkty orientacyjne, wyraźne obramowania fokusu, obsługa klawiatury i zabezpieczenia ograniczonego ruchu."
 
 #: patterns/hero-centered.php:22
 msgid "Version 1.0 · WordPress 6.6+ Block Theme"
@@ -821,13 +811,8 @@ msgid "Software crafted for teams that read between the lines."
 msgstr "Oprogramowanie stworzone dla zespołów, które czytają między wierszami."
 
 #: patterns/hero-centered.php:30
-msgid ""
-"Replace bloated page builders with a restrained system of core block "
-"patterns, self-hosted variable fonts, and instant light and dark modes."
-msgstr ""
-"Zastąp ociężałe kreatory stron powściągliwym systemem wzorców opartych na "
-"natywnych blokach, lokalnie hostowanych zmiennych fontach oraz błyskawicznym "
-"trybie jasnym i ciemnym."
+msgid "Replace bloated page builders with a restrained system of core block patterns, self-hosted variable fonts, and instant light and dark modes."
+msgstr "Zastąp ociężałe kreatory stron powściągliwym systemem wzorców opartych na natywnych blokach, lokalnie hostowanych zmiennych fontach oraz błyskawicznym trybie jasnym i ciemnym."
 
 #: patterns/hero-centered.php:36
 msgid "Start building"
@@ -858,13 +843,8 @@ msgid "Clarity scales. Clutter does not."
 msgstr "Przejrzystość się skaluje. Chaos nie."
 
 #: patterns/hero-display.php:34
-msgid ""
-"A quiet, typographically sharp foundation for product pages, editorial "
-"writing, and studio portfolios — engineered with zero runtime bloat."
-msgstr ""
-"Spokojny, typograficznie precyzyjny fundament dla stron produktowych, "
-"publikacji redakcyjnych i portfolio studiów — zaprojektowany bez zbędnego "
-"narzutu."
+msgid "A quiet, typographically sharp foundation for product pages, editorial writing, and studio portfolios — engineered with zero runtime bloat."
+msgstr "Spokojny, typograficznie precyzyjny fundament dla stron produktowych, publikacji redakcyjnych i portfolio studiów — zaprojektowany bez zbędnego narzutu."
 
 #: patterns/hero-display.php:44
 msgid "Download Free"
@@ -883,17 +863,8 @@ msgid "This page could not be found."
 msgstr "Nie znaleziono tej strony."
 
 #: patterns/hidden-404.php:26
-msgid ""
-"The address may have moved, or the link might be outdated. Search the site "
-"or head back to the homepage."
-msgstr ""
-"Adres mógł ulec zmianie lub odnośnik jest nieaktualny. Przeszukaj witrynę "
-"lub wróć na stronę główną."
-
-#: patterns/hidden-404.php:31 patterns/hidden-footer.php:40
-#: patterns/hidden-footer.php:42 patterns/hidden-search-results.php:17
-msgid "Search"
-msgstr "Szukaj"
+msgid "The address may have moved, or the link might be outdated. Search the site or head back to the homepage."
+msgstr "Adres mógł ulec zmianie lub odnośnik jest nieaktualny. Przeszukaj witrynę lub wróć na stronę główną."
 
 #: patterns/hidden-404.php:31
 msgid "Search the site…"
@@ -948,11 +919,8 @@ msgid "No portfolio projects published yet."
 msgstr "Nie opublikowano jeszcze żadnych projektów w portfolio."
 
 #: patterns/hidden-portfolio-loop.php:45
-msgid ""
-"Publish your first project to populate this showcase grid automatically."
-msgstr ""
-"Opublikuj swój pierwszy projekt, aby automatycznie wypełnić tę siatkę "
-"prezentacji."
+msgid "Publish your first project to populate this showcase grid automatically."
+msgstr "Opublikuj swój pierwszy projekt, aby automatycznie wypełnić tę siatkę prezentacji."
 
 #: patterns/hidden-post-loop.php:31
 msgid "Read article →"
@@ -995,11 +963,8 @@ msgid "No results found."
 msgstr "Nie znaleziono wyników."
 
 #: patterns/hidden-search-results.php:52
-msgid ""
-"Try a different keyword or return to the homepage to browse recent writing."
-msgstr ""
-"Spróbuj innego słowa kluczowego lub wróć na stronę główną, aby przejrzeć "
-"najnowsze teksty."
+msgid "Try a different keyword or return to the homepage to browse recent writing."
+msgstr "Spróbuj innego słowa kluczowego lub wróć na stronę główną, aby przejrzeć najnowsze teksty."
 
 #: patterns/portfolio-case-study.php:24
 #: patterns/portfolio-video-case-study.php:46
@@ -1044,14 +1009,8 @@ msgid "Unifying three fragmented product surfaces."
 msgstr "Ujednolicenie trzech rozproszonych obszarów produktu."
 
 #: patterns/portfolio-case-study.php:80
-msgid ""
-"Marketing pages, telemetry dashboards, and developer documentation had "
-"drifted into separate stylesheets, slowing releases and creating "
-"inconsistent reading hierarchy across devices."
-msgstr ""
-"Strony marketingowe, panele telemetrii i dokumentacja dla programistów "
-"rozeszły się w osobne arkusze stylów, spowalniając wdrożenia i tworząc "
-"niespójną hierarchię czytania na różnych urządzeniach."
+msgid "Marketing pages, telemetry dashboards, and developer documentation had drifted into separate stylesheets, slowing releases and creating inconsistent reading hierarchy across devices."
+msgstr "Strony marketingowe, panele telemetrii i dokumentacja dla programistów rozeszły się w osobne arkusze stylów, spowalniając wdrożenia i tworząc niespójną hierarchię czytania na różnych urządzeniach."
 
 #: patterns/portfolio-case-study.php:88
 msgid "02 · Approach"
@@ -1062,15 +1021,8 @@ msgid "One restrained token system, zero lock-in."
 msgstr "Jeden powściągliwy system tokenów, zero uzależnienia."
 
 #: patterns/portfolio-case-study.php:94
-msgid ""
-"We audited every typography role and surface contrast ratio, consolidated "
-"into a single semantic palette, and shipped reusable editorial patterns "
-"built strictly on native primitives."
-msgstr ""
-"Przeprowadziliśmy audyt każdej roli typograficznej i kontrastu powierzchni, "
-"skonsolidowaliśmy wszystko w jedną semantyczną paletę i wdrożyliśmy "
-"wielokrotnego użytku wzorce redakcyjne oparte wyłącznie na natywnych "
-"komponentach."
+msgid "We audited every typography role and surface contrast ratio, consolidated into a single semantic palette, and shipped reusable editorial patterns built strictly on native primitives."
+msgstr "Przeprowadziliśmy audyt każdej roli typograficznej i kontrastu powierzchni, skonsolidowaliśmy wszystko w jedną semantyczną paletę i wdrożyliśmy wielokrotnego użytku wzorce redakcyjne oparte wyłącznie na natywnych komponentach."
 
 #: patterns/portfolio-case-study.php:104
 msgid "Replace with wide project visual or gallery"
@@ -1261,12 +1213,8 @@ msgid "Northwind Analytics Platform"
 msgstr "Platforma analityczna Northwind"
 
 #: patterns/portfolio-grid.php:69
-msgid ""
-"Unified design tokens and documentation architecture across web, marketing, "
-"and telemetry dashboards."
-msgstr ""
-"Ujednolicone tokeny projektowe i architektura dokumentacji dla stron "
-"internetowych, marketingu i paneli telemetrii."
+msgid "Unified design tokens and documentation architecture across web, marketing, and telemetry dashboards."
+msgstr "Ujednolicone tokeny projektowe i architektura dokumentacji dla stron internetowych, marketingu i paneli telemetrii."
 
 #: patterns/portfolio-grid.php:90
 msgid "Editorial · WordPress"
@@ -1277,12 +1225,8 @@ msgid "Monograph Publishing House"
 msgstr "Wydawnictwo Monograph"
 
 #: patterns/portfolio-grid.php:101
-msgid ""
-"A distraction-free long-form journal with chronological archives, Focus "
-"Mode, and zero third-party scripts."
-msgstr ""
-"Dziennik do długich form pozbawiony rozpraszaczy, z chronologicznym "
-"archiwum, trybem skupienia i zerem zewnętrznych skryptów."
+msgid "A distraction-free long-form journal with chronological archives, Focus Mode, and zero third-party scripts."
+msgstr "Dziennik do długich form pozbawiony rozpraszaczy, z chronologicznym archiwum, trybem skupienia i zerem zewnętrznych skryptów."
 
 #: patterns/portfolio-image-series.php:24
 msgid "Series"
@@ -1321,19 +1265,8 @@ msgid "01 · Sequence Notes"
 msgstr "01 · Notatki do sekwencji"
 
 #: patterns/portfolio-image-series.php:75
-msgid ""
-"Photographed over four winter mornings along the southern basalt coast. Each "
-"plate is sequenced from first light to overcast noon to preserve the tonal "
-"shift between sea mist, volcanic stone, and wet timber. Replace any frame "
-"below with a native Image block and enable Expand on click for built-in "
-"lightbox viewing."
-msgstr ""
-"Sfotografowano podczas czterech zimowych poranków wzdłuż południowego "
-"bazaltowego wybrzeża. Każda plansza została ułożona od pierwszego światła po "
-"pochmurne południe, aby zachować przejście tonalne między morską mgłą, "
-"wulkanicznym kamieniem a mokrym drewnem. Zastąp dowolny kadr poniżej "
-"natywnym blokiem Obrazek i włącz opcję powiększania po kliknięciu, aby "
-"uzyskać wbudowany podgląd lightbox."
+msgid "Photographed over four winter mornings along the southern basalt coast. Each plate is sequenced from first light to overcast noon to preserve the tonal shift between sea mist, volcanic stone, and wet timber. Replace any frame below with a native Image block and enable Expand on click for built-in lightbox viewing."
+msgstr "Sfotografowano podczas czterech zimowych poranków wzdłuż południowego bazaltowego wybrzeża. Każda plansza została ułożona od pierwszego światła po pochmurne południe, aby zachować przejście tonalne między morską mgłą, wulkanicznym kamieniem a mokrym drewnem. Zastąp dowolny kadr poniżej natywnym blokiem Obrazek i włącz opcję powiększania po kliknięciu, aby uzyskać wbudowany podgląd lightbox."
 
 #: patterns/portfolio-image-series.php:85
 msgid "Plate 01 · 16:10 Lead Image (Enable Lightbox)"
@@ -1496,25 +1429,21 @@ msgstr "Kinetyczna identyfikacja kroju Forma"
 msgid "03 · Brand Motion · 01:12"
 msgstr "03 · Animacja marki · 01:12"
 
-#: patterns/portfolio-query-grid.php:27
+#: patterns/portfolio-query-grid.php:30
 msgid "Portfolio"
 msgstr "Portfolio"
 
-#: patterns/portfolio-query-grid.php:30
+#: patterns/portfolio-query-grid.php:33
 msgid "Selected projects."
 msgstr "Wybrane projekty."
 
-#: patterns/portfolio-query-grid.php:38
+#: patterns/portfolio-query-grid.php:41
 msgid "All projects"
 msgstr "Wszystkie projekty"
 
-#: patterns/portfolio-query-grid.php:64
-msgid ""
-"No projects found yet. Adjust the Query Loop post type or publish a project "
-"to display items here."
-msgstr ""
-"Nie znaleziono jeszcze żadnych projektów. Zmień typ wpisu w Pętli zapytań "
-"lub opublikuj projekt, aby wyświetlić tutaj elementy."
+#: patterns/portfolio-query-grid.php:67
+msgid "No projects found yet. Adjust the Query Loop post type or publish a project to display items here."
+msgstr "Nie znaleziono jeszcze żadnych projektów. Zmień typ wpisu w Pętli zapytań lub opublikuj projekt, aby wyświetlić tutaj elementy."
 
 #: patterns/portfolio-video-case-study.php:22
 msgid "16:9 Video Stage · Replace with core/video or core/embed"
@@ -1557,14 +1486,8 @@ msgid "Translating acoustic precision into kinetic stillness."
 msgstr "Przełożenie precyzji akustycznej na kinetyczny bezruch."
 
 #: patterns/portfolio-video-case-study.php:102
-msgid ""
-"Rather than rapid commercial cuts, the launch film holds long macro frames "
-"on anodized aluminum surfaces and lets typography move only on the beat of "
-"the custom sound design."
-msgstr ""
-"Zamiast szybkich cięć reklamowych film premierowy zatrzymuje się na długich "
-"ujęciach makro anodowanego aluminium i pozwala typografii poruszać się "
-"wyłącznie w rytm autorskiego udźwiękowienia."
+msgid "Rather than rapid commercial cuts, the launch film holds long macro frames on anodized aluminum surfaces and lets typography move only on the beat of the custom sound design."
+msgstr "Zamiast szybkich cięć reklamowych film premierowy zatrzymuje się na długich ujęciach makro anodowanego aluminium i pozwala typografii poruszać się wyłącznie w rytm autorskiego udźwiękowienia."
 
 #: patterns/portfolio-video-case-study.php:110
 msgid "02 · Motion System"
@@ -1572,18 +1495,11 @@ msgstr "02 · System ruchu"
 
 #: patterns/portfolio-video-case-study.php:113
 msgid "Built for 4K cinema and silent web loops alike."
-msgstr ""
-"Zaprojektowany zarówno do kina 4K, jak i bezdźwięcznych pętli internetowych."
+msgstr "Zaprojektowany zarówno do kina 4K, jak i bezdźwięcznych pętli internetowych."
 
 #: patterns/portfolio-video-case-study.php:116
-msgid ""
-"Every transition follows a shared easing curve and grid alignment so "
-"individual scenes can be exported as lightweight MP4 product loops without "
-"losing visual continuity."
-msgstr ""
-"Każde przejście korzysta ze wspólnej krzywej przyspieszenia i wyrównania do "
-"siatki, dzięki czemu poszczególne sceny można eksportować jako lekkie pętle "
-"produktowe MP4 bez utraty ciągłości wizualnej."
+msgid "Every transition follows a shared easing curve and grid alignment so individual scenes can be exported as lightweight MP4 product loops without losing visual continuity."
+msgstr "Każde przejście korzysta ze wspólnej krzywej przyspieszenia i wyrównania do siatki, dzięki czemu poszczególne sceny można eksportować jako lekkie pętle produktowe MP4 bez utraty ciągłości wizualnej."
 
 #: patterns/portfolio-video-case-study.php:128
 msgid "03 · Selected Stills & Timecodes"
@@ -1635,9 +1551,7 @@ msgstr "0 $"
 
 #: patterns/pricing.php:47
 msgid "For solo makers, personal workspaces, and early-stage projects."
-msgstr ""
-"Dla samodzielnych twórców, osobistych przestrzeni roboczych i projektów na "
-"wczesnym etapie."
+msgstr "Dla samodzielnych twórców, osobistych przestrzeni roboczych i projektów na wczesnym etapie."
 
 #: patterns/pricing.php:55
 msgid "Up to 3 active workspaces"
@@ -1669,9 +1583,7 @@ msgstr "49 $"
 
 #: patterns/pricing.php:98
 msgid "For growing product teams and independent design studios."
-msgstr ""
-"Dla rozwijających się zespołów produktowych i niezależnych studiów "
-"projektowych."
+msgstr "Dla rozwijających się zespołów produktowych i niezależnych studiów projektowych."
 
 #: patterns/pricing.php:106
 msgid "Everything in Starter"
@@ -1699,8 +1611,7 @@ msgstr "Indywidualny"
 
 #: patterns/pricing.php:142
 msgid "For multi-brand organizations with custom compliance needs."
-msgstr ""
-"Dla organizacji wielomarkowych o niestandardowych wymaganiach zgodności."
+msgstr "Dla organizacji wielomarkowych o niestandardowych wymaganiach zgodności."
 
 #: patterns/pricing.php:150
 msgid "Single sign-on & audit logs"
@@ -1727,12 +1638,8 @@ msgid "Three rules that do all the work."
 msgstr "Trzy zasady, które robią całą robotę."
 
 #: patterns/principles-dark.php:35
-msgid ""
-"A clean theme is small on purpose. Three principles, applied honestly, are "
-"enough to lift any WordPress site above the template baseline."
-msgstr ""
-"Czysty motyw jest celowo oszczędny. Trzy konsekwentnie stosowane zasady "
-"wystarczą, aby wynieść każdą witrynę WordPress ponad szablonową przeciętność."
+msgid "A clean theme is small on purpose. Three principles, applied honestly, are enough to lift any WordPress site above the template baseline."
+msgstr "Czysty motyw jest celowo oszczędny. Trzy konsekwentnie stosowane zasady wystarczą, aby wynieść każdą witrynę WordPress ponad szablonową przeciętność."
 
 #: patterns/principles-dark.php:51
 msgid "01"
@@ -1748,12 +1655,8 @@ msgid "Whitespace is structure"
 msgstr "Światło to struktura"
 
 #: patterns/principles-dark.php:65
-msgid ""
-"Empty space groups, separates, and breathes. Let generous rhythm replace "
-"heavy borders, shadows, and decorative boxes."
-msgstr ""
-"Pusta przestrzeń grupuje, rozdziela i daje oddech. Pozwól, by hojny rytm "
-"zastąpił ciężkie obramowania, cienie i ozdobne ramki."
+msgid "Empty space groups, separates, and breathes. Let generous rhythm replace heavy borders, shadows, and decorative boxes."
+msgstr "Pusta przestrzeń grupuje, rozdziela i daje oddech. Pozwól, by hojny rytm zastąpił ciężkie obramowania, cienie i ozdobne ramki."
 
 #: patterns/principles-dark.php:81
 msgid "02"
@@ -1764,12 +1667,8 @@ msgid "Type does the heavy lifting"
 msgstr "Typografia wykonuje główną pracę"
 
 #: patterns/principles-dark.php:95
-msgid ""
-"Crisp scale contrast between Geist headings, DM Sans prose, and Geist Mono "
-"labels lets reading order carry the interface."
-msgstr ""
-"Wyraźny kontrast skali między nagłówkami Geist, tekstem głównym DM Sans i "
-"etykietami Geist Mono sprawia, że porządek czytania prowadzi cały interfejs."
+msgid "Crisp scale contrast between Geist headings, DM Sans prose, and Geist Mono labels lets reading order carry the interface."
+msgstr "Wyraźny kontrast skali między nagłówkami Geist, tekstem głównym DM Sans i etykietami Geist Mono sprawia, że porządek czytania prowadzi cały interfejs."
 
 #: patterns/principles-dark.php:111
 msgid "03"
@@ -1780,24 +1679,16 @@ msgid "Content stays portable"
 msgstr "Treść pozostaje przenośna"
 
 #: patterns/principles-dark.php:125
-msgid ""
-"Pure WordPress core blocks guarantee your pages remain clean, fast, and "
-"intact across every future update."
-msgstr ""
-"Czyste bloki rdzenia WordPress gwarantują, że Twoje strony pozostaną "
-"przejrzyste, szybkie i nienaruszone przy każdej kolejnej aktualizacji."
-
-#: patterns/pull-quote.php:20
-msgid ""
-"Good typography is invisible until you remove the noise around it — then the "
-"writing carries the entire page."
-msgstr ""
-"Dobra typografia jest niewidoczna, dopóki nie usuniesz szumu wokół niej — "
-"wtedy sam tekst niesie całą stronę."
+msgid "Pure WordPress core blocks guarantee your pages remain clean, fast, and intact across every future update."
+msgstr "Czyste bloki rdzenia WordPress gwarantują, że Twoje strony pozostaną przejrzyste, szybkie i nienaruszone przy każdej kolejnej aktualizacji."
 
 #: patterns/pull-quote.php:20
 msgid "Elena Kovacs · Principal Designer at Northwind"
 msgstr "Elena Kovacs · Główna projektantka w Northwind"
+
+#: patterns/pull-quote.php:20
+msgid "Good typography is invisible until you remove the noise around it — then the writing carries the entire page."
+msgstr "Dobra typografia jest niewidoczna, dopóki nie usuniesz szumu wokół niej — wtedy sam tekst niesie całą stronę."
 
 #: patterns/spec-strip.php:24
 msgid "Architecture"
@@ -1832,12 +1723,8 @@ msgid "Lighthouse performance"
 msgstr "Wydajność w Lighthouse"
 
 #: patterns/stats-grid.php:30
-msgid ""
-"Self-hosted variable fonts and conditional vanilla scripts keep payloads "
-"thin."
-msgstr ""
-"Lokalnie hostowane zmienne fonty i warunkowe czyste skrypty utrzymują "
-"minimalny rozmiar zasobów."
+msgid "Self-hosted variable fonts and conditional vanilla scripts keep payloads thin."
+msgstr "Lokalnie hostowane zmienne fonty i warunkowe czyste skrypty utrzymują minimalny rozmiar zasobów."
 
 #: patterns/stats-grid.php:38
 msgid "0"
@@ -1848,11 +1735,8 @@ msgid "third-party trackers"
 msgstr "zewnętrznych trackerów"
 
 #: patterns/stats-grid.php:44
-msgid ""
-"No external font CDNs, no icon fonts, and no external JavaScript frameworks."
-msgstr ""
-"Bez zewnętrznych CDN-ów fontów, bez fontów ikonowych i bez zewnętrznych "
-"frameworków JavaScript."
+msgid "No external font CDNs, no icon fonts, and no external JavaScript frameworks."
+msgstr "Bez zewnętrznych CDN-ów fontów, bez fontów ikonowych i bez zewnętrznych frameworków JavaScript."
 
 #: patterns/stats-grid.php:52
 msgid "15+"
@@ -1863,12 +1747,8 @@ msgid "core block patterns"
 msgstr "natywnych wzorców bloków"
 
 #: patterns/stats-grid.php:58
-msgid ""
-"Every layout is built exclusively from native WordPress blocks with zero "
-"lock-in."
-msgstr ""
-"Każdy układ jest zbudowany wyłącznie z natywnych bloków WordPress bez "
-"żadnego uzależnienia."
+msgid "Every layout is built exclusively from native WordPress blocks with zero lock-in."
+msgstr "Każdy układ jest zbudowany wyłącznie z natywnych bloków WordPress bez żadnego uzależnienia."
 
 #: patterns/testimonials.php:22
 msgid "Testimonials"
@@ -1879,14 +1759,8 @@ msgid "Trusted by studios and writers."
 msgstr "Zaufany przez studia i autorów."
 
 #: patterns/testimonials.php:37
-msgid ""
-"“We migrated our entire product site off a heavy page builder in an "
-"afternoon. Lighthouse jumped to 100 and our editorial team loves the Site "
-"Editor.”"
-msgstr ""
-"„Przenieśliśmy całą naszą stronę produktową z ciężkiego kreatora stron w "
-"jedno popołudnie. Wynik Lighthouse skoczył do 100, a nasz zespół redakcyjny "
-"uwielbia Edytor witryny.”"
+msgid "“We migrated our entire product site off a heavy page builder in an afternoon. Lighthouse jumped to 100 and our editorial team loves the Site Editor.”"
+msgstr "„Przenieśliśmy całą naszą stronę produktową z ciężkiego kreatora stron w jedno popołudnie. Wynik Lighthouse skoczył do 100, a nasz zespół redakcyjny uwielbia Edytor witryny.”"
 
 #: patterns/testimonials.php:42
 msgid "Marek Nowak"
@@ -1897,12 +1771,8 @@ msgid "CTO · Relay Systems"
 msgstr "CTO · Relay Systems"
 
 #: patterns/testimonials.php:59
-msgid ""
-"“Finally a WordPress theme that treats long-form reading and SaaS landing "
-"pages with the same level of typographic restraint.”"
-msgstr ""
-"„Wreszcie motyw WordPress, który traktuje długie teksty do czytania i strony "
-"produktowe SaaS z tym samym poziomem typograficznej powściągliwości.”"
+msgid "“Finally a WordPress theme that treats long-form reading and SaaS landing pages with the same level of typographic restraint.”"
+msgstr "„Wreszcie motyw WordPress, który traktuje długie teksty do czytania i strony produktowe SaaS z tym samym poziomem typograficznej powściągliwości.”"
 
 #: patterns/testimonials.php:64
 msgid "Hannah Lindqvist"
@@ -1913,13 +1783,8 @@ msgid "Independent Writer"
 msgstr "Niezależna autorka"
 
 #: patterns/testimonials.php:81
-msgid ""
-"“The dark mode is cohesive, the yearly archive is effortless, and pairing it "
-"with Vibetiles made client approvals ten times faster.”"
-msgstr ""
-"„Tryb ciemny jest spójny, roczne archiwum działa bez wysiłku, a połączenie z "
-"Vibetiles sprawiło, że akceptacje klientów przebiegają dziesięć razy "
-"szybciej.”"
+msgid "“The dark mode is cohesive, the yearly archive is effortless, and pairing it with Vibetiles made client approvals ten times faster.”"
+msgstr "„Tryb ciemny jest spójny, roczne archiwum działa bez wysiłku, a połączenie z Vibetiles sprawiło, że akceptacje klientów przebiegają dziesięć razy szybciej.”"
 
 #: patterns/testimonials.php:86
 msgid "David Chen"
@@ -1936,3 +1801,61 @@ msgstr "Indeks"
 #: patterns/yearly-archive.php:25
 msgid "All writing by year."
 msgstr "Wszystkie teksty według lat."
+
+#~ msgid "FoA Blue"
+#~ msgstr "FoA Blue"
+
+#~ msgid "Ghost"
+#~ msgstr "Przezroczysty"
+
+#~ msgid "Light (On Dark)"
+#~ msgstr "Jasny (na ciemnym tle)"
+
+#~ msgid "Overline"
+#~ msgstr "Nadtytuł"
+
+#~ msgid "Pill Badge"
+#~ msgstr "Etykieta pigułkowa"
+
+#~ msgid "Lead Text"
+#~ msgstr "Tekst wprowadzający"
+
+#~ msgid "Clean Card"
+#~ msgstr "Czysta karta"
+
+#~ msgid "Elevated Card"
+#~ msgstr "Wypukła karta"
+
+#~ msgid "Dark Band"
+#~ msgstr "Ciemny pas"
+
+#~ msgid "Hairline Top"
+#~ msgstr "Cienka górna linia"
+
+#, php-format
+#~ msgid "Shopping cart (%d)"
+#~ msgstr "Koszyk (%d)"
+
+#~ msgid "Does FoA Cleaner require any third-party plugins?"
+#~ msgstr "Czy FoA Cleaner wymaga jakichkolwiek zewnętrznych wtyczek?"
+
+#~ msgid "No. Every template, pattern, dark-mode control, and editorial feature works completely standalone on WordPress 6.6+. Optional Vibetiles integration activates automatically if you install the plugin."
+#~ msgstr "Nie. Każdy szablon, wzorzec, przełącznik trybu ciemnego i funkcja redakcyjna działają całkowicie samodzielnie na WordPress 6.6+. Opcjonalna integracja z Vibetiles uruchamia się automatycznie po zainstalowaniu wtyczki."
+
+#~ msgid "Are the bundled fonts self-hosted and GDPR friendly?"
+#~ msgstr "Czy dołączone fonty są hostowane lokalnie i zgodne z RODO?"
+
+#~ msgid "Yes. Geist, DM Sans, and Geist Mono are served directly from the theme folder as SIL OFL 1.1 variable .woff2 files with zero external CDN requests."
+#~ msgstr "Tak. Geist, DM Sans i Geist Mono są serwowane bezpośrednio z katalogu motywu jako zmienne pliki .woff2 na licencji SIL OFL 1.1 bez żadnych zewnętrznych żądań CDN."
+
+#~ msgid "Can I turn off scroll-reveal animations?"
+#~ msgstr "Czy mogę wyłączyć animacje odkrywania przy przewijaniu?"
+
+#~ msgid "Yes. Toggle micro-animations off anytime under Appearance → FoA Cleaner, or via the foa_cleaner_enable_motion PHP filter. Visitors with OS reduced-motion enabled always get static rendering automatically."
+#~ msgstr "Tak. Możesz wyłączyć mikroanimacje w dowolnym momencie w Wygląd → FoA Cleaner lub za pomocą filtra PHP foa_cleaner_enable_motion. Odwiedzający z włączoną opcją ograniczonego ruchu w systemie zawsze automatycznie widzą statyczny układ."
+
+#~ msgid "What happens to my content if I switch themes later?"
+#~ msgstr "Co stanie się z moją treścią, jeśli później zmienię motyw?"
+
+#~ msgid "Every pattern uses standard WordPress core blocks with zero custom theme-locked blocks or shortcodes, so your pages remain intact wherever you move."
+#~ msgstr "Każdy wzorzec korzysta ze standardowych bloków rdzenia WordPress bez własnych bloków ani shortcode’ów przypisanych do motywu, więc Twoje strony pozostaną nienaruszone po każdej zmianie."

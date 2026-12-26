@@ -1,0 +1,534 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Ivan Diuldia
+# This file is distributed under the same license as the FoA Cleaner Extended package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: FoA Cleaner Extended 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/ivans3m/foa-cleaner/issues\n"
+"POT-Creation-Date: 2026-12-26 00:58+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:51
+#: plugins/foa-cleaner-extended/inc/admin-page.php:62
+#: plugins/foa-cleaner-extended/inc/admin-page.php:219
+#: plugins/foa-cleaner-extended/inc/admin-page.php:220
+#: plugins/foa-cleaner-extended/inc/admin-page.php:247
+msgid "FoA Cleaner Extended"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:74
+msgid "Extended"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:89
+msgid "Markdown Media Uploads"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:91
+msgid "Enabled (.md / text/markdown)"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:93
+msgid "Blocked by server filter"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:97
+msgid ""
+"Allows authorized editors to upload plain-text UTF-8 .md and .markdown files "
+"directly into the WordPress Media Library. Works with any active theme."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:116
+msgid "Markdown Export & AI Discovery"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:118
+msgid "Active"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:120
+msgid "Opt-in"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:124
+msgid ""
+"Optionally expose clean CommonMark versions of public posts and pages for "
+"readers, scripts, and AI agents."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:141
+msgid "Enable ?format=md Markdown endpoint"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:142
+msgid ""
+"Serves public posts, pages, and portfolio projects as text/markdown with "
+"YAML frontmatter when ?format=md is requested, and adds a <link "
+"rel=\"alternate\" type=\"text/markdown\"> discovery tag."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:155
+msgid "Serve /llms.txt discovery index"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:157
+msgid ""
+"Generates a cached plain-text index of published pages, articles, and "
+"portfolio projects at /llms.txt."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:159
+msgid "Preview /llms.txt →"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:174
+msgid "Show subtle \"Copy MD\" button on single posts"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:175
+msgid ""
+"Adds a minimal Copy MD button next to the single-post Focus Mode control so "
+"readers can copy the clean Markdown version in one click."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:180
+msgid "Save Extended Settings"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:243
+msgid "Activate FoA Cleaner in Themes"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:244
+msgid "Install FoA Cleaner Theme"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:253
+msgid "Theme-Dependent Features Paused"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:258
+msgid "FoA Cleaner Inactive"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:259
+msgid "FoA Cleaner Not Installed"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:266
+msgid ""
+"Features that rely on the FoA Cleaner design system and block templates are "
+"automatically disabled until FoA Cleaner (or a child theme of FoA Cleaner) "
+"is active."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:275
+msgid "CV / Resume Block Template, Pattern & Styles"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:276
+msgid "Requires FoA Cleaner template parts, design tokens, and block styles."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:279
+msgid "CV Page Builder (cv-md/1.1)"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:280
+msgid ""
+"Generates pages targeting the CV / Resume template and FoA Cleaner styles. "
+"Existing CV pages remain standard readable core blocks."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:340
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:993
+msgid "Create CV Page from Markdown"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:341
+msgid "Update CV Page from Markdown"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:342
+msgid "Creating Draft…"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:343
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1047
+msgid "Create Draft CV Page"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:344
+msgid "Updating CV…"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:345
+msgid "Update CV Page"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:346
+msgid "Could not create CV page. Check that your Markdown file is valid UTF-8."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:347
+msgid "Could not update CV page. Check that your Markdown file is valid UTF-8."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:348
+msgid "Publishing…"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:349
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:933
+msgid "Publish"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:350
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:906
+msgid "Published"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:351
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:943
+msgid "View"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:352
+msgid "Could not publish the CV page."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:353
+msgid ""
+"Move this CV page to Trash? You can restore it from Pages → Trash or upload "
+"a new CV immediately."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:354
+msgid "Moving to Trash…"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:355
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:953
+msgid "Delete"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/admin-page.php:356
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1484
+msgid "Could not move the CV page to Trash."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:105
+msgid "The uploaded Markdown file is empty."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:109
+msgid ""
+"Binary files are not allowed. Please upload a plain-text UTF-8 Markdown (.md "
+"or .txt) file."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:117
+msgid "The uploaded file is not valid UTF-8 text."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:138
+msgid ""
+"Malformed YAML frontmatter: found opening \"---\" without a matching closing "
+"\"---\" delimiter."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:273
+msgid ""
+"No CV body content found after the frontmatter. Include at least one "
+"Markdown section (e.g. ## Experience)."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:635
+msgid "You do not have permission to upload files."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:659
+msgid "Could not save the Markdown file to the uploads directory."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:713
+msgid "Curriculum Vitae"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:756
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1151
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1326
+#: plugins/foa-cleaner-extended/inc/cv-template.php:94
+msgid "Download PDF"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:770
+#: plugins/foa-cleaner-extended/inc/cv-template.php:99
+msgid "Download CV.md"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:812
+msgid "You do not have permission to upload PDF files."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:816
+msgid "PDF upload failed. Please try again."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:821
+msgid "PDF file must be smaller than 10 MB."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:826
+msgid "Invalid PDF upload."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:831
+msgid "The uploaded PDF file is not a valid PDF document."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:850
+msgid "Could not store PDF file."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:893
+msgid "Edit CV Page"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:894
+msgid "Create CV Page"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:908
+msgid "Draft"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:913
+msgid ""
+"Import a canonical Markdown CV (cv-md/1.1) to generate a print-ready CV page "
+"using native WordPress core blocks — no Jetpack or third-party block plugins "
+"required."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:914
+msgid "CV Markdown format reference →"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:938
+msgid "Update from Markdown"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:943
+msgid "Preview"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:948
+msgid "Edit"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:962
+msgid "Upload CV Markdown"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:964
+msgid "Creates a Draft page at /cv/ using the CV / Resume template."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:966
+msgid "You need permission to publish pages to create a CV page."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:994
+msgid "Close modal"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1000
+msgid ""
+"Upload a UTF-8 Markdown file following the cv-md/1.1 schema. Frontmatter "
+"populates the CV Header; the body is converted into clean native WordPress "
+"core blocks."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1001
+msgid "View format reference →"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1006
+msgid "CV Markdown File (.md, .markdown, or .txt)"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1017
+msgid ""
+"UTF-8 plain-text Markdown, max 512 KB. Trailing ## Facts sections are hidden "
+"automatically on the frontend and stripped from the downloadable public "
+"cv.md copy."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1022
+msgid "Companion PDF File (optional)"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1024
+msgid ""
+"Uploaded to the Media Library and linked to the \"Download PDF\" button in "
+"the CV Header, with a subtle \"Download CV.md\" link right beneath it. If "
+"left blank, the button becomes \"Download CV.MD\"."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1031
+msgid "Keep current companion PDF if no replacement PDF is uploaded"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1037
+msgid "Page Slug"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1039
+msgid ""
+"Defaults to /cv/. The page is created as a Draft so you can preview it "
+"before publishing."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1046
+msgid "Cancel"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1064
+msgid "You do not have permission to create CV pages."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1071
+msgid "A CV page already exists. Delete it first before uploading a new one."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1081
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1250
+msgid "Please select a Markdown (.md, .markdown, or .txt) file to upload."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1088
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1257
+msgid "File upload failed. Please try again."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1096
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1265
+msgid "Markdown file must be between 1 byte and 512 KB."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1105
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1274
+msgid "Only .md, .markdown, or .txt files are allowed."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1113
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1282
+msgid "Could not read the uploaded Markdown file."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1155
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1330
+msgid "Download CV.MD"
+msgstr ""
+
+#. translators: %s: candidate name from CV frontmatter
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1162
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1337
+#, php-format
+msgid "%s — CV"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1165
+msgid "CV"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1226
+msgid "You do not have permission to update CV pages."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1234
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1411
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1469
+msgid "Managed CV page not found."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1241
+msgid "You do not have permission to edit this CV page."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1401
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1418
+msgid "You do not have permission to publish this page."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1455
+#: plugins/foa-cleaner-extended/inc/cv-importer.php:1476
+msgid "You do not have permission to delete this page."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:52
+#: plugins/foa-cleaner-extended/inc/cv-template.php:141
+#: plugins/foa-cleaner-extended/inc/cv-template.php:168
+msgid "CV / Resume"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:53
+#: plugins/foa-cleaner-extended/inc/cv-template.php:169
+msgid ""
+"Print-ready resume and CV layout styled for structured cv-md/1.1 documents "
+"and native core blocks."
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:66
+msgid "CV Document"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:82
+msgid "Jane Doe"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:85
+msgid "Senior Backend Engineer"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:106
+msgid "Amsterdam, Netherlands · EU Citizen · 1 month notice ·"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/cv-template.php:116
+msgid "CV Header & Contact Strip"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:361
+msgid "(Untitled)"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:526
+msgid "Markdown version"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:567
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:614
+msgid "Copy MD"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:568
+msgid "Copied MD"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:569
+msgid "Copy failed"
+msgstr ""
+
+#: plugins/foa-cleaner-extended/inc/markdown-export.php:613
+msgid "Copy post as Markdown"
+msgstr ""

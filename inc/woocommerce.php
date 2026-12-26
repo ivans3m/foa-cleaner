@@ -232,9 +232,9 @@ function foa_cleaner_enqueue_woocommerce_assets(): void {
 					'labels'       => array(
 						'empty'    => __( 'Shopping cart', 'foa-cleaner' ),
 						/* translators: %d: number of items in the shopping cart. */
-						'singular' => __( 'Shopping cart, %d item', 'foa-cleaner' ),
+						'singular' => _n( 'Shopping cart, %d item', 'Shopping cart, %d items', 1, 'foa-cleaner' ),
 						/* translators: %d: number of items in the shopping cart. */
-						'plural'   => __( 'Shopping cart, %d items', 'foa-cleaner' ),
+						'plural'   => _n( 'Shopping cart, %d item', 'Shopping cart, %d items', 2, 'foa-cleaner' ),
 					),
 				)
 			) . ';',

@@ -3,7 +3,7 @@ Contributors: ivans3m
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,13 @@ FoA Cleaner continues working completely standalone with zero errors. The admin 
 When active, the plugin permits `.md` and `.markdown` (`text/markdown`) uploads for users with the `upload_files` capability after verifying plain-text UTF-8 content without binary NUL bytes.
 
 == Changelog ==
+
+= 1.1.0 =
+* Added **Update from Markdown** in-place CV re-sync preserving the existing CV page ID, slug, publish status, and menu links (with option to keep or replace the companion PDF and automatic cleanup of replaced attachments).
+* Added opt-in **Markdown Export & AI Discovery** panel in Appearance > FoA Cleaner Extended: `?format=md` CommonMark endpoint with YAML frontmatter & `<link rel="alternate">`, cached `/llms.txt` discovery index, and optional single-post "Copy MD" button.
+* Hardened AJAX capability checks, fixed double-escaped CV summary titles, added CommonMark autolinks, nested lists, blockquotes, and fenced code blocks to the CV Markdown parser, and cleaned up orphaned uploads on error.
+* Added `load_plugin_textdomain()` on `init` and generated `languages/foa-cleaner-extended.pot`.
+* Updated `Tested up to` to WordPress 7.1.
 
 = 1.0.0 =
 * Initial release extracted from FoA Cleaner.
